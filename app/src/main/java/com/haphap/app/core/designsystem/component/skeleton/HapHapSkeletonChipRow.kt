@@ -10,9 +10,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.haphap.app.core.designsystem.theme.HapHapTheme
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun HapHapSkeletonChipRow(
@@ -32,5 +35,15 @@ fun HapHapSkeletonChipRow(
                 shape = CircleShape,
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HapHapSkeletonChipRowPreview() {
+    HapHapTheme {
+        HapHapSkeletonChipRow(
+            chipWidths = persistentListOf(36.dp, 41.dp, 41.dp, 53.dp, 41.dp, 41.dp, 82.dp, 70.dp),
+        )
     }
 }
