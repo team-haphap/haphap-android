@@ -37,4 +37,6 @@ data class VerificationItemResponseDto(
     val resubmittable: Boolean,
     @SerialName("submittedImageUrls")
     val submittedImageUrls: List<String> = emptyList(),
+    @SerialName("rejectReason")
+    val rejectReason: String? = null,
 )
