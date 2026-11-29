@@ -129,15 +129,20 @@ private fun PassCertificationAddedImage(
             )
         }
 
-        Icon(
-            imageVector = ImageVector.vectorResource(id = R.drawable.ic_delete_circle_17),
-            contentDescription = null,
-            tint = Color.Unspecified,
+        Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(top = 3.dp, end = 2.dp)
+                .size(32.dp)
                 .noRippleClickable(onClick = onDeleteClick),
-        )
+            contentAlignment = Alignment.TopEnd,
+        ) {
+            Icon(
+                imageVector = ImageVector.vectorResource(id = R.drawable.ic_delete_circle_17),
+                contentDescription = null,
+                tint = Color.Unspecified,
+                modifier = Modifier.padding(top = 3.dp, end = 2.dp),
+            )
+        }
     }
 }
 
