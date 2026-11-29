@@ -46,6 +46,7 @@ import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.presentation.search.SearchContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.search.component.SearchDefaultSection
 import com.haphap.app.presentation.search.component.SearchResultSection
+import com.haphap.app.presentation.search.component.SearchSkeleton
 import com.haphap.app.presentation.search.component.SearchingSection
 
 @Composable
@@ -177,16 +178,22 @@ private fun SearchScreen(
 
         when (uiState.section) {
             SearchSection.Default ->
-                SearchDefaultSection(
-                    recentSearchUiState = uiState.recentSearchListUiState,
-                    popularSearchUiState = uiState.popularSearchListUiState,
-                    recentSearchList = uiState.recentSearchList,
-                    popularSearchList = uiState.popularSearchList,
-                    onRecentItemClick = onRecentItemClick,
-                    onPopularItemClick = onPopularItemClick,
-                    onDeleteClick = onDeleteClick,
-                    modifier = Modifier.weight(1f),
-                )
+                if (uiState.isDefaultSectionLoading) {
+                    SearchSkeleton(
+                        modifier = Modifier.weight(1f),
+                    )
+                } else {
+                    SearchDefaultSection(
+                        recentSearchUiState = uiState.recentSearchListUiState,
+                        popularSearchUiState = uiState.popularSearchListUiState,
+                        recentSearchList = uiState.recentSearchList,
+                        popularSearchList = uiState.popularSearchList,
+                        onRecentItemClick = onRecentItemClick,
+                        onPopularItemClick = onPopularItemClick,
+                        onDeleteClick = onDeleteClick,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
 
             SearchSection.Searching ->
                 SearchingSection(

@@ -126,6 +126,9 @@ class SearchViewModel @Inject constructor(
             }
         }.onFailure {
             Timber.e("$it 불러오기 실패했습니다.")
+            _uiState.update { state ->
+                state.copy(recentSearchListUiState = SearchUiState.Failure("$it"))
+            }
         }
     }
 
