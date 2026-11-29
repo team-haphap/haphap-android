@@ -1,6 +1,7 @@
 package com.haphap.app.presentation.passcertification.detail.component
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,11 +30,10 @@ import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.extensions.dashedBorder
 import com.haphap.app.core.extensions.noRippleClickable
+import com.haphap.app.presentation.passcertification.model.MAX_CERTIFICATION_IMAGE_COUNT
 import com.haphap.app.presentation.passcertification.model.PassCertificationImageModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-
-private const val MaxImageCount = 3
 
 @Composable
 fun PassCertificationAddImageSection(
@@ -57,7 +57,7 @@ fun PassCertificationAddImageSection(
             )
 
             Text(
-                text = "$validImageCount/$MaxImageCount",
+                text = "$validImageCount/$MAX_CERTIFICATION_IMAGE_COUNT",
                 style = HapHapTheme.typography.body.b14,
                 color = HapHapTheme.colors.gray600,
             )
@@ -73,7 +73,7 @@ fun PassCertificationAddImageSection(
                 )
             }
 
-            if (images.size < MaxImageCount) {
+            if (images.size < MAX_CERTIFICATION_IMAGE_COUNT) {
                 PassCertificationAddImageButton(onClick = onAddImageClick)
             }
         }
@@ -94,11 +94,18 @@ private fun PassCertificationAddedImage(
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val shape = RoundedCornerShape(6.dp)
+
     Box(
         modifier = modifier
             .size(100.dp)
-            .clip(shape = RoundedCornerShape(6.dp))
-            .background(color = HapHapTheme.colors.white),
+            .clip(shape = shape)
+            .background(color = HapHapTheme.colors.white)
+            .border(
+                width = 1.dp,
+                color = HapHapTheme.colors.gray200,
+                shape = shape,
+            ),
     ) {
         UrlImage(
             url = image.uri,
@@ -108,25 +115,29 @@ private fun PassCertificationAddedImage(
         )
 
         if (image.isError) {
-            Icon(
-                imageVector = ImageVector.vectorResource(id = R.drawable.ic_alert_red_20),
-                contentDescription = null,
-                tint = Color.Unspecified,
+            Box(
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(48.dp),
+                    .fillMaxSize()
+                    .background(color = HapHapTheme.colors.black.copy(alpha = 0.2f)),
             )
-        } else {
+
             Icon(
-                imageVector = ImageVector.vectorResource(id = R.drawable.ic_delete_circle_17),
+                imageVector = ImageVector.vectorResource(id = R.drawable.ic_alert_red_48),
                 contentDescription = null,
                 tint = Color.Unspecified,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 3.dp, end = 2.dp)
-                    .noRippleClickable(onClick = onDeleteClick),
+                modifier = Modifier.align(Alignment.Center),
             )
         }
+
+        Icon(
+            imageVector = ImageVector.vectorResource(id = R.drawable.ic_delete_circle_17),
+            contentDescription = null,
+            tint = Color.Unspecified,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 3.dp, end = 2.dp)
+                .noRippleClickable(onClick = onDeleteClick),
+        )
     }
 }
 
