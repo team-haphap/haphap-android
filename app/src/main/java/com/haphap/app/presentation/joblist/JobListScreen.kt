@@ -27,6 +27,7 @@ import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.data.model.list.JobItemModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
 import com.haphap.app.presentation.joblist.component.IconEmptyComponent
+import com.haphap.app.presentation.joblist.component.JobListSkeleton
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
@@ -64,6 +65,14 @@ private fun JobListScreen(
     onCardClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (uiState.jobListUiState is JobListUiState.Idle
+        || uiState.jobListUiState is JobListUiState.Loading) {
+        JobListSkeleton(
+            modifier = modifier,
+        )
+        return
+    }
+
     Column(
         modifier = modifier
             .background(color = HapHapTheme.colors.white)
