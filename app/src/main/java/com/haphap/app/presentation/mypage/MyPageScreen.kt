@@ -237,7 +237,32 @@ private fun MyPageScreenPreview() {
                         logoImageUrl = "",
                     ),
                 ),
+                myPageUiState = MyPageUiState.Success,
             ),
+            onBackClick = {},
+            onSettingClick = {},
+            onAlarmClick = {},
+            onProfileEditClick = {},
+            onPointClick = {},
+            onAnnouncementClick = {},
+            onSubmitCertificationClick = {},
+            onDisabledCertificationClick = {},
+            onPassCardClick = {},
+            onApplicationClick = {},
+            onApplicationMoreClick = {},
+            onBookmarkedJobClick = {},
+            onPassCardStorageClick = {},
+            onMyContentClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun MyPageScreenLoadingPreview() {
+    HapHapTheme {
+        MyPageScreen(
+            uiState = MyPageContract.State(),
             onBackClick = {},
             onSettingClick = {},
             onAlarmClick = {},

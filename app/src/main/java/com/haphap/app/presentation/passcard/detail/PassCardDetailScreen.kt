@@ -270,7 +270,24 @@ private fun PassCardDetailScreenPreview() {
                     PassCardDetailChipListModel(id = 106, stageName = "최종"),
                 ),
                 selectedChip = 101,
+                isLoading = false,
             ),
+            onBackClick = {},
+            onStageClick = {},
+            onHomeClick = {},
+            onBackgroundLoaded = {},
+            onLogoLoaded = {},
+            onSaveClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PassCardDetailScreenLoadingPreview() {
+    HapHapTheme {
+        PassCardDetailScreen(
+            uiState = PassCardDetailContract.State(),
             onBackClick = {},
             onStageClick = {},
             onHomeClick = {},

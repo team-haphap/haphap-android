@@ -179,8 +179,23 @@ private fun JobListScreenPreview() {
                         title = "카카오",
                         content = "공고 설명",
                     ),
-                )
+                ),
+                jobListUiState = JobListUiState.Success,
             ),
+            gridState = rememberLazyGridState(),
+            onSearchBarClick = {},
+            onFilterClick = {},
+            onCardClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun JobListScreenLoadingPreview() {
+    HapHapTheme {
+        JobListScreen(
+            uiState = JobListContract.State(),
             gridState = rememberLazyGridState(),
             onSearchBarClick = {},
             onFilterClick = {},

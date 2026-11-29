@@ -227,6 +227,32 @@ private fun SearchScreenPreview() {
     HapHapTheme {
         SearchScreen(
             state = rememberTextFieldState(),
+            uiState = SearchContract.State(
+                recentSearchListUiState = SearchUiState.Empty,
+                popularSearchListUiState = SearchUiState.Empty,
+            ),
+            gridState = rememberLazyGridState(),
+            focusRequester = remember { FocusRequester() },
+            onRecentItemClick = {},
+            onPopularItemClick = {},
+            onBackClick = {},
+            onSearchClick = {},
+            onAutoCompleteItemClick = {},
+            onFilterClick = {},
+            onRelatedItemClick = {},
+            onResultCardClick = {},
+            onDeleteClick = {},
+            onLoadMoreSearchList = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SearchScreenLoadingPreview() {
+    HapHapTheme {
+        SearchScreen(
+            state = rememberTextFieldState(),
             uiState = SearchContract.State(),
             gridState = rememberLazyGridState(),
             focusRequester = remember { FocusRequester() },

@@ -316,7 +316,26 @@ private fun HomeScreenPreview() {
                         companyName = "카카오",
                     ),
                 ),
+                isLoading = false,
             ),
+            onProfileClick = {},
+            onSearchBarClick = {},
+            onBannerClick = {},
+            onFilterClick = {},
+            onRecentCardClick = {},
+            onListCardClick = {},
+            onMyApplicationMoreClick = {},
+            onPopularCardClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HomeScreenLoadingPreview() {
+    HapHapTheme {
+        HomeScreen(
+            uiState = HomeContract.State(),
             onProfileClick = {},
             onSearchBarClick = {},
             onBannerClick = {},
