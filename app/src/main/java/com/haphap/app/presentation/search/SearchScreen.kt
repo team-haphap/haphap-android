@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
@@ -39,6 +40,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.R
+import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonBox
 import com.haphap.app.core.designsystem.component.textfield.HapHapSearchTextField
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -64,6 +66,13 @@ fun SearchRoute(
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
     var hasRequestedInitialFocus by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.isSearchBarLoading) {
+        if (!uiState.isSearchBarLoading && !hasRequestedInitialFocus) {
+            focusRequester.requestFocus()
+            hasRequestedInitialFocus = true
+        }
+    }
 
     LaunchedEffect(Unit) {
         if (!hasRequestedInitialFocus) {
@@ -166,12 +175,21 @@ private fun SearchScreen(
 
             Spacer(modifier = Modifier.width(10.dp))
 
-            HapHapSearchTextField(
-                state = state,
-                placeholder = "공고명을 검색해보세요!",
-                onSearch = onSearchClick,
-                modifier = Modifier.focusRequester(focusRequester),
-            )
+            if (uiState.isSearchBarLoading) {
+                HapHapSkeletonBox(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(42.dp),
+                    shape = RoundedCornerShape(8.dp),
+                )
+            } else {
+                HapHapSearchTextField(
+                    state = state,
+                    placeholder = "공고명을 검색해보세요!",
+                    onSearch = onSearchClick,
+                    modifier = Modifier.focusRequester(focusRequester),
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(10.dp))
