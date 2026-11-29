@@ -29,7 +29,7 @@ fun JobListSkeleton(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(HapHapTheme.colors.white)
+            .background(color = HapHapTheme.colors.white)
             .padding(top = 10.dp),
     ) {
         HapHapSkeletonBox(

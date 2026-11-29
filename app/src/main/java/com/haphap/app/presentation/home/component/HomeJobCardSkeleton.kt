@@ -31,11 +31,10 @@ fun HomeJobCardSkeleton(
             shape = RoundedCornerShape(4.dp),
         )
 
-        Spacer(Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
         HapHapSkeletonBox(
-            modifier = Modifier
-                .size(width = 123.dp, height = 17.dp),
+            modifier = Modifier.size(width = 123.dp, height = 17.dp),
             shape = CircleShape,
         )
 

@@ -25,7 +25,7 @@ fun HapHapSkeletonChipRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .horizontalScroll(rememberScrollState(), enabled = false)
+            .horizontalScroll(state = rememberScrollState(), enabled = false)
             .padding(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

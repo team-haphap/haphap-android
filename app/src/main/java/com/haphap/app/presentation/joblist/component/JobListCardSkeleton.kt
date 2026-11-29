@@ -19,7 +19,7 @@ import com.haphap.app.core.designsystem.theme.HapHapTheme
 
 @Composable
 fun JobListCardSkeleton(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier.padding(bottom = 11.dp),
