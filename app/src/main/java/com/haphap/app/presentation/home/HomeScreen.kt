@@ -38,6 +38,7 @@ import com.haphap.app.presentation.home.component.HomeRecentJobSection
 import com.haphap.app.presentation.home.component.HomeTopBar
 import kotlinx.collections.immutable.persistentListOf
 import androidx.core.net.toUri
+import com.haphap.app.presentation.home.component.HomeSkeleton
 
 @Composable
 fun HomeRoute(
@@ -117,6 +118,14 @@ private fun HomeScreen(
     onPopularCardClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (uiState.isLoading) {
+        HomeSkeleton(
+            onProfileClick = onProfileClick,
+            modifier = modifier,
+        )
+        return
+    }
+
     Box(
         modifier = modifier
             .fillMaxSize()
