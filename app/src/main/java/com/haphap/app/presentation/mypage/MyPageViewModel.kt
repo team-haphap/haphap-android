@@ -33,7 +33,9 @@ class MyPageViewModel @Inject constructor(
     }
 
     private fun getMyPageSummary() {
-        _uiState.update { it.copy(myPageUiState = MyPageUiState.Loading) }
+        if (_uiState.value.myPageUiState !is MyPageUiState.Success) {
+            _uiState.update { it.copy(myPageUiState = MyPageUiState.Loading) }
+        }
 
         viewModelScope.launch {
             myPageRepository.getMyPageSummary()

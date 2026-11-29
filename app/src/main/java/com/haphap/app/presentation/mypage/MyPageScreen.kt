@@ -33,6 +33,7 @@ import com.haphap.app.presentation.mypage.component.MyPageApplicationSection
 import com.haphap.app.presentation.mypage.component.MyPageMenuItem
 import com.haphap.app.presentation.mypage.component.MyPagePassCertificationCard
 import com.haphap.app.presentation.mypage.component.MyPageProfileSection
+import com.haphap.app.presentation.mypage.component.MyPageSkeleton
 import com.haphap.app.presentation.mypage.component.MyPageTopBar
 import com.haphap.app.presentation.mypage.type.PassCertificationType
 import kotlinx.collections.immutable.persistentListOf
@@ -128,76 +129,80 @@ private fun MyPageScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 50.dp),
         ) {
-            MyPageProfileSection(
-                profileImageUrl = uiState.profileUrl,
-                nickName = uiState.nickNameText,
-                point = uiState.point,
-                onProfileEditClick = onProfileEditClick,
-                onPointClick = onPointClick,
-            )
+            if (uiState.isLoading) {
+                MyPageSkeleton()
+            } else {
+                MyPageProfileSection(
+                    profileImageUrl = uiState.profileUrl,
+                    nickName = uiState.nickNameText,
+                    point = uiState.point,
+                    onProfileEditClick = onProfileEditClick,
+                    onPointClick = onPointClick,
+                )
 
-            if (uiState.hasUpcomingAnnouncement) {
-                MyPageAnnouncementBanner(
-                    onBannerClick = onAnnouncementClick,
+                if (uiState.hasUpcomingAnnouncement) {
+                    MyPageAnnouncementBanner(
+                        onBannerClick = onAnnouncementClick,
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min)
+                        .padding(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    MyPagePassCertificationCard(
+                        type = PassCertificationType.REJECTED,
+                        count = uiState.rejectedCertificationCount,
+                        onEnabledButtonClick = onSubmitCertificationClick,
+                        onDisabledButtonClick = onDisabledCertificationClick,
+                        modifier = Modifier.weight(1f),
+                    )
+
+                    MyPagePassCertificationCard(
+                        type = PassCertificationType.APPROVED,
+                        count = uiState.approvedCertificationCount,
+                        onEnabledButtonClick = onPassCardClick,
+                        onDisabledButtonClick = onDisabledCertificationClick,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                if (uiState.applicationList.isNotEmpty()) {
+                    MyPageApplicationSection(
+                        applicationList = uiState.applicationList,
+                        onApplicationClick = onApplicationClick,
+                        onMoreClick = onApplicationMoreClick,
+                    )
+
+                    Spacer(modifier = Modifier.height(22.dp))
+                }
+
+                MyPageMenuItem(
+                    text = "내가 찜한 공고",
+                    onClick = onBookmarkedJobClick,
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
-            }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Min)
-                    .padding(horizontal = 20.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                MyPagePassCertificationCard(
-                    type = PassCertificationType.REJECTED,
-                    count = uiState.rejectedCertificationCount,
-                    onEnabledButtonClick = onSubmitCertificationClick,
-                    onDisabledButtonClick = onDisabledCertificationClick,
-                    modifier = Modifier.weight(1f),
+                MyPageMenuItem(
+                    text = "합격카드 보관함",
+                    onClick = onPassCardStorageClick,
                 )
 
-                MyPagePassCertificationCard(
-                    type = PassCertificationType.APPROVED,
-                    count = uiState.approvedCertificationCount,
-                    onEnabledButtonClick = onPassCardClick,
-                    onDisabledButtonClick = onDisabledCertificationClick,
-                    modifier = Modifier.weight(1f),
+                Spacer(modifier = Modifier.height(12.dp))
+
+                MyPageMenuItem(
+                    text = "내가 작성한 콘텐츠",
+                    onClick = onMyContentClick,
                 )
             }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            if (uiState.applicationList.isNotEmpty()) {
-                MyPageApplicationSection(
-                    applicationList = uiState.applicationList,
-                    onApplicationClick = onApplicationClick,
-                    onMoreClick = onApplicationMoreClick,
-                )
-
-                Spacer(modifier = Modifier.height(22.dp))
-            }
-
-            MyPageMenuItem(
-                text = "내가 찜한 공고",
-                onClick = onBookmarkedJobClick,
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            MyPageMenuItem(
-                text = "합격카드 보관함",
-                onClick = onPassCardStorageClick,
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            MyPageMenuItem(
-                text = "내가 작성한 콘텐츠",
-                onClick = onMyContentClick,
-            )
         }
     }
 }
