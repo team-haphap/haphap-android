@@ -40,24 +40,20 @@ private fun HapHapSkeletonBoxPreview() {
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // sk_text
             HapHapSkeletonBox(
                 modifier = Modifier.size(width = 131.dp, height = 10.dp),
             )
 
-            // sk_chip
             HapHapSkeletonBox(
                 modifier = Modifier.size(width = 53.dp, height = 36.dp),
                 shape = CircleShape,
             )
 
-            // sk_circle
             HapHapSkeletonBox(
                 modifier = Modifier.size(50.dp),
                 shape = CircleShape,
             )
 
-            // sk_image
             HapHapSkeletonBox(
                 modifier = Modifier
                     .width(155.dp)
@@ -65,7 +61,6 @@ private fun HapHapSkeletonBoxPreview() {
                 shape = RoundedCornerShape(8.dp),
             )
 
-            // sk_block
             HapHapSkeletonBox(
                 modifier = Modifier
                     .fillMaxWidth()

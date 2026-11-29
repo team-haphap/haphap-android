@@ -40,11 +40,11 @@ fun JobListSkeleton(
             shape = RoundedCornerShape(8.dp),
         )
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         HapHapSkeletonChipRow(chipWidths = jobListChipWidths)
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
