@@ -4,14 +4,17 @@ import androidx.compose.runtime.Immutable
 import com.haphap.app.data.model.calendar.CalendarPostingModel
 import com.haphap.app.data.model.calendar.CalendarModel
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import java.time.LocalDate
+import java.time.YearMonth
 
 sealed interface CalendarContract {
     @Immutable
     data class State(
         val selectedDate: LocalDate? = null,
-        val calendarModel: ImmutableList<CalendarModel> = persistentListOf(),
+        val calendarByMonth: PersistentMap<YearMonth, ImmutableList<CalendarModel>> = persistentMapOf(),
         val calendarCardList: ImmutableList<CalendarPostingModel> = persistentListOf(),
         val calendarUiState: CalendarUiState<List<CalendarModel>> = CalendarUiState.Idle,
         val calendarPostingsUiState: CalendarUiState<List<CalendarPostingModel>> = CalendarUiState.Idle,
