@@ -11,7 +11,6 @@ sealed interface PassCardDetailContract {
         val logoUrl: String = "",
         val backgroundImageUrl: String = "",
         val stageName: String = "",
-        val selectedChip: Int = 0,
         val isBackgroundLoaded: Boolean = false,
         val isLogoLoaded: Boolean = false,
     ) {

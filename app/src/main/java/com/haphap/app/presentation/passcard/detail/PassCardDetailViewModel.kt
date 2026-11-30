@@ -12,7 +12,6 @@ import com.haphap.app.data.repository.api.passcard.PassCardRepository
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.passcard.navigation.PassCardDetail
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,18 +35,16 @@ class PassCardDetailViewModel @Inject constructor(
     val sideEffect = _sideEffect.receiveAsFlow()
 
     private val registrationId = savedStateHandle.toRoute<PassCardDetail>().id
-    private var fetchCardInfoJob: Job? = null
 
     private var isConfirmRequested = false
 
     init {
-        fetchCardInfo(registrationId)
+        fetchCardInfo()
     }
 
-    private fun fetchCardInfo(id: Int) {
-        fetchCardInfoJob?.cancel()
-        fetchCardInfoJob = viewModelScope.launch {
-            passCardRepository.getPassCardDetail(id)
+    private fun fetchCardInfo() {
+        viewModelScope.launch {
+            passCardRepository.getPassCardDetail(registrationId)
                 .onSuccess { model ->
                     _uiState.update {
                         it.copy(
@@ -57,9 +54,6 @@ class PassCardDetailViewModel @Inject constructor(
                             logoUrl = model.logoUrl,
                             backgroundImageUrl = model.backgroundImageUrl,
                             stageName = model.stageName,
-                            selectedChip = model.id,
-                            isBackgroundLoaded = it.isBackgroundLoaded && it.backgroundImageUrl == model.backgroundImageUrl,
-                            isLogoLoaded = it.isLogoLoaded && it.logoUrl == model.logoUrl,
                         )
                     }
                 }
