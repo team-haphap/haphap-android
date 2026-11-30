@@ -127,7 +127,6 @@ fun SearchRoute(
     )
 }
 
-
 @Composable
 private fun SearchScreen(
     state: TextFieldState,
@@ -214,7 +213,6 @@ private fun SearchScreen(
         }
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable

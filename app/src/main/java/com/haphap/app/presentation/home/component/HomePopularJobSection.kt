@@ -98,7 +98,6 @@ fun HomePopularJobSection(
     }
 }
 
-
 @Preview(showBackground = true)
 @Composable
 private fun HomePopularJobSectionPreview() {

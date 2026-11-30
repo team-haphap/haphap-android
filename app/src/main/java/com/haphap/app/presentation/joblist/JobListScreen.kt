@@ -22,14 +22,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.core.designsystem.component.card.HapHapCard
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
+import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.data.model.list.JobItemModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
+import com.haphap.app.presentation.common.component.HapHapCategoryChipListSkeleton
 import com.haphap.app.presentation.joblist.component.IconEmptyComponent
-import com.haphap.app.presentation.joblist.component.JobListChipRowSkeleton
 import com.haphap.app.presentation.joblist.component.JobListGridSkeleton
-import com.haphap.app.presentation.joblist.component.JobListSearchBarSkeleton
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
@@ -73,7 +73,7 @@ private fun JobListScreen(
             .padding(top = 10.dp),
     ) {
         if (uiState.isInitialLoading) {
-            JobListSearchBarSkeleton(
+            HapHapSkeletonSearchBar(
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
         } else {
@@ -87,7 +87,7 @@ private fun JobListScreen(
         Spacer(modifier = Modifier.height(22.dp))
 
         if (uiState.isInitialLoading) {
-            JobListChipRowSkeleton()
+            HapHapCategoryChipListSkeleton()
         } else {
             HapHapCategoryChipList(
                 chipList = uiState.categoryChipState.chipList,
@@ -143,7 +143,6 @@ private fun JobListScreen(
         }
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable

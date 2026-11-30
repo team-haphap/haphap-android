@@ -128,7 +128,6 @@ fun SearchDefaultSection(
     }
 }
 
-
 @Composable
 private fun RecentSearchItem(
     keyword: String,
