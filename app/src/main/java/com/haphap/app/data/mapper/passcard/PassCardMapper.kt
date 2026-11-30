@@ -5,6 +5,7 @@ import com.haphap.app.data.model.passcard.PassCardDetailModel
 import com.haphap.app.data.model.passcard.PassCardStorageModel
 import com.haphap.app.data.remote.dto.passcard.PassCardDetailResponseDto
 import com.haphap.app.data.remote.dto.passcard.PassCardStorageItemResponseDto
+import java.time.LocalDateTime
 
 fun PassCardStorageItemResponseDto.toModel(): PassCardStorageModel =
     PassCardStorageModel(
@@ -13,6 +14,7 @@ fun PassCardStorageItemResponseDto.toModel(): PassCardStorageModel =
         companyName = companyName,
         category = category,
         title = title,
+        approvedAt = LocalDateTime.parse(confirmedAt),
     )
 
 fun PassCardDetailResponseDto.toModel(): PassCardDetailModel =
