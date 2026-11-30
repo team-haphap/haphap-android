@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,7 +19,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.R
-import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonBox
+import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonPointChip
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.extensions.noRippleClickable
 
@@ -48,10 +47,7 @@ fun HomeTopBar(
         Spacer(modifier = Modifier.weight(1f))
 
         if (isPointLoading) {
-            HapHapSkeletonBox(
-                modifier = Modifier.size(width = 65.dp, height = 24.dp),
-                shape = CircleShape,
-            )
+            HapHapSkeletonPointChip()
         } else {
             HomePointChip(
                 point = point,
