@@ -27,7 +27,9 @@ import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.data.model.list.JobItemModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
 import com.haphap.app.presentation.joblist.component.IconEmptyComponent
-import com.haphap.app.presentation.joblist.component.JobListSkeleton
+import com.haphap.app.presentation.joblist.component.JobListChipRowSkeleton
+import com.haphap.app.presentation.joblist.component.JobListGridSkeleton
+import com.haphap.app.presentation.joblist.component.JobListSearchBarSkeleton
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
@@ -65,36 +67,44 @@ private fun JobListScreen(
     onCardClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (uiState.jobListUiState is JobListUiState.Idle
-        || uiState.jobListUiState is JobListUiState.Loading) {
-        JobListSkeleton(
-            modifier = modifier,
-        )
-        return
-    }
-
     Column(
         modifier = modifier
             .background(color = HapHapTheme.colors.white)
             .padding(top = 10.dp),
     ) {
-        HapHapSearchBar(
-            placeholder = "공고명을 검색해보세요!",
-            onSearchBarClick = onSearchBarClick,
-            modifier = Modifier.padding(horizontal = 20.dp)
-        )
+        if (uiState.isInitialLoading) {
+            JobListSearchBarSkeleton(
+                modifier = Modifier.padding(horizontal = 20.dp),
+            )
+        } else {
+            HapHapSearchBar(
+                placeholder = "공고명을 검색해보세요!",
+                onSearchBarClick = onSearchBarClick,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+        }
 
         Spacer(modifier = Modifier.height(22.dp))
 
-        HapHapCategoryChipList(
-            chipList = uiState.categoryChipState.chipList,
-            selectedChips = uiState.categoryChipState.selectedChips,
-            onFilterClick = onFilterClick,
-        )
+        if (uiState.isInitialLoading) {
+            JobListChipRowSkeleton()
+        } else {
+            HapHapCategoryChipList(
+                chipList = uiState.categoryChipState.chipList,
+                selectedChips = uiState.categoryChipState.selectedChips,
+                onFilterClick = onFilterClick,
+            )
+        }
 
         Spacer(modifier = Modifier.height(10.dp))
 
         when (uiState.jobListUiState) {
+            JobListUiState.Idle, JobListUiState.Loading -> {
+                JobListGridSkeleton(
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
+
             JobListUiState.Success -> {
                 LazyVerticalGrid(
                     columns = Fixed(2),
@@ -129,8 +139,7 @@ private fun JobListScreen(
                 )
             }
 
-            is JobListUiState.Failure, JobListUiState.Idle, JobListUiState.Loading -> {}
-
+            is JobListUiState.Failure -> {}
         }
     }
 }
@@ -192,10 +201,27 @@ private fun JobListScreenPreview() {
 
 @Preview(showBackground = true)
 @Composable
-private fun JobListScreenLoadingPreview() {
+private fun JobListScreenInitialLoadingPreview() {
     HapHapTheme {
         JobListScreen(
             uiState = JobListContract.State(),
+            gridState = rememberLazyGridState(),
+            onSearchBarClick = {},
+            onFilterClick = {},
+            onCardClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun JobListScreenFilterLoadingPreview() {
+    HapHapTheme {
+        JobListScreen(
+            uiState = JobListContract.State(
+                jobListUiState = JobListUiState.Loading,
+                isInitialLoading = false,
+            ),
             gridState = rememberLazyGridState(),
             onSearchBarClick = {},
             onFilterClick = {},
