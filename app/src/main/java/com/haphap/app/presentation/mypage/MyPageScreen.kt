@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -166,7 +167,6 @@ private fun MyPageScreen(
                         .fillMaxWidth()
                         .height(IntrinsicSize.Min)
                         .padding(horizontal = 20.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     MyPagePassCertificationCard(
                         type = PassCertificationType.REJECTED,
@@ -175,6 +175,8 @@ private fun MyPageScreen(
                         onDisabledButtonClick = onDisabledCertificationClick,
                         modifier = Modifier.weight(1f),
                     )
+
+                    Spacer(modifier = Modifier.width(8.dp))
 
                     MyPagePassCertificationCard(
                         type = PassCertificationType.APPROVED,
@@ -202,35 +204,35 @@ private fun MyPageScreen(
                 Spacer(modifier = Modifier.height(22.dp))
             }
 
-            if (uiState.isLoading) {
-                MyPageMenuSkeletonItem(textWidth = 88.dp)
-            } else {
-                MyPageMenuItem(
-                    text = "내가 찜한 공고",
-                    onClick = onBookmarkedJobClick,
-                )
-            }
+            Column(
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                if (uiState.isLoading) {
+                    MyPageMenuSkeletonItem(textWidth = 88.dp)
+                } else {
+                    MyPageMenuItem(
+                        text = "내가 찜한 공고",
+                        onClick = onBookmarkedJobClick,
+                    )
+                }
 
-            Spacer(modifier = Modifier.height(12.dp))
+                if (uiState.isLoading) {
+                    MyPageMenuSkeletonItem(textWidth = 97.dp)
+                } else {
+                    MyPageMenuItem(
+                        text = "합격카드 보관함",
+                        onClick = onPassCardStorageClick,
+                    )
+                }
 
-            if (uiState.isLoading) {
-                MyPageMenuSkeletonItem(textWidth = 97.dp)
-            } else {
-                MyPageMenuItem(
-                    text = "합격카드 보관함",
-                    onClick = onPassCardStorageClick,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            if (uiState.isLoading) {
-                MyPageMenuSkeletonItem(textWidth = 114.dp)
-            } else {
-                MyPageMenuItem(
-                    text = "내가 작성한 콘텐츠",
-                    onClick = onMyContentClick,
-                )
+                if (uiState.isLoading) {
+                    MyPageMenuSkeletonItem(textWidth = 114.dp)
+                } else {
+                    MyPageMenuItem(
+                        text = "내가 작성한 콘텐츠",
+                        onClick = onMyContentClick,
+                    )
+                }
             }
         }
     }

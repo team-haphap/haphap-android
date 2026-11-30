@@ -1,10 +1,11 @@
 package com.haphap.app.presentation.passcard.detail.component
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -24,16 +25,22 @@ fun PassCardDetailBottomBarSkeleton(
             .padding(horizontal = 20.dp)
             .padding(top = 14.dp, bottom = 9.dp)
             .toastBottomInset(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        repeat(2) {
-            HapHapSkeletonBox(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(49.dp),
-                shape = RoundedCornerShape(8.dp),
-            )
-        }
+        HapHapSkeletonBox(
+            modifier = Modifier
+                .weight(1f)
+                .height(49.dp),
+            shape = RoundedCornerShape(8.dp),
+        )
+
+        Spacer(modifier = Modifier.width(12.dp))
+
+        HapHapSkeletonBox(
+            modifier = Modifier
+                .weight(1f)
+                .height(49.dp),
+            shape = RoundedCornerShape(8.dp),
+        )
     }
 }
 
