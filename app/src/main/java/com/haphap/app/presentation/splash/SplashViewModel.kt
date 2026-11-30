@@ -25,12 +25,11 @@ class SplashViewModel @Inject constructor(
     private val _isLoggedIn = MutableStateFlow<Boolean?>(null)
     val isLoggedIn: StateFlow<Boolean?> = _isLoggedIn
 
-    private val _unconfirmedPassCard = MutableStateFlow<PassCardUnconfirmedModel?>(null)
-    val unconfirmedPassCard: StateFlow<PassCardUnconfirmedModel?> = _unconfirmedPassCard
+    private val _recentUnconfirmedPassCard = MutableStateFlow<PassCardUnconfirmedModel?>(null)
+    val recentUnconfirmedPassCard: StateFlow<PassCardUnconfirmedModel?> = _recentUnconfirmedPassCard
 
     private val _hasUnconfirmedPassCard = MutableStateFlow(false)
     val hasUnconfirmedPassCard: StateFlow<Boolean> = _hasUnconfirmedPassCard
-
 
     init {
         checkLoginState()
@@ -55,7 +54,7 @@ class SplashViewModel @Inject constructor(
             .onSuccess { passCards ->
                 val sevenDaysAgo = LocalDateTime.now().minus(RECENT_DAYS, ChronoUnit.DAYS)
 
-                _unconfirmedPassCard.value = passCards
+                _recentUnconfirmedPassCard.value = passCards
                     .filter { LocalDateTime.parse(it.approvedAt).isAfter(sevenDaysAgo) }
                     .maxByOrNull { LocalDateTime.parse(it.approvedAt) }
                 _hasUnconfirmedPassCard.value = passCards.isNotEmpty()

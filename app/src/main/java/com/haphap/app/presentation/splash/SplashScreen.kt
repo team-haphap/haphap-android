@@ -36,7 +36,7 @@ fun SplashRoute(
     LaunchedEffect(isLoggedIn) {
         when (isLoggedIn) {
             true -> {
-                val passCard = viewModel.unconfirmedPassCard.value
+                val passCard = viewModel.recentUnconfirmedPassCard.value
                 when {
                     passCard != null -> navigateToPassCardDetail(passCard.id)
                     viewModel.hasUnconfirmedPassCard.value -> navigateToPassCardStorage()
