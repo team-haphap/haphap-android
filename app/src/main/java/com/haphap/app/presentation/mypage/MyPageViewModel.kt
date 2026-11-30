@@ -8,6 +8,7 @@ import com.haphap.app.presentation.mypage.MyPageContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.mypage.type.PassCertificationType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toPersistentList
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +31,8 @@ class MyPageViewModel @Inject constructor(
 
     private val _sideEffect = Channel<MyPageContract.SideEffect>()
     val sideEffect = _sideEffect.receiveAsFlow()
+
+    private var passCardClickJob: Job? = null
 
     fun loadMyPage() {
         getMyPageSummary()
@@ -80,7 +83,8 @@ class MyPageViewModel @Inject constructor(
     }
 
     fun onPassCardClick() {
-        viewModelScope.launch {
+        if (passCardClickJob?.isActive == true) return
+        passCardClickJob = viewModelScope.launch {
             passCardRepository.getPassCardStorage()
                 .onSuccess { passCards ->
                     val sevenDaysAgo = LocalDateTime.now().minus(RECENT_DAYS, ChronoUnit.DAYS)
