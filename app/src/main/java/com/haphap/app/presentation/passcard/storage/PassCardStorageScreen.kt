@@ -30,6 +30,7 @@ import com.haphap.app.presentation.passcard.storage.component.PassCardStorageEmp
 import com.haphap.app.presentation.passcard.storage.component.PassCardStorageItem
 import com.haphap.app.presentation.passcard.storage.component.PassCardStorageTopBar
 import kotlinx.collections.immutable.persistentListOf
+import java.time.LocalDateTime
 
 @Composable
 fun PassCardStorageRoute(
@@ -135,6 +136,7 @@ private fun PassCardStorageScreenPreview() {
                         companyName = "카카오",
                         category = "개발/데이터",
                         title = "AI 서비스 기획",
+                        approvedAt = LocalDateTime.now(),
                     ),
                     PassCardStorageModel(
                         id = 2,
@@ -142,6 +144,7 @@ private fun PassCardStorageScreenPreview() {
                         companyName = "카카오",
                         category = "개발/데이터",
                         title = "AI 서비스 기획",
+                        approvedAt = LocalDateTime.now(),
                     ),
                 ),
             ),

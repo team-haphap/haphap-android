@@ -3,6 +3,7 @@ package com.haphap.app.presentation.mypage
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.haphap.app.data.repository.api.mypage.MyPageRepository
+import com.haphap.app.data.repository.api.passcard.PassCardRepository
 import com.haphap.app.presentation.mypage.MyPageContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.mypage.type.PassCertificationType
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -15,11 +16,14 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 
 @HiltViewModel
 class MyPageViewModel @Inject constructor(
     private val myPageRepository: MyPageRepository,
+    private val passCardRepository: PassCardRepository,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(MyPageContract.State())
     val uiState: StateFlow<MyPageContract.State> = _uiState.asStateFlow()
@@ -75,7 +79,35 @@ class MyPageViewModel @Inject constructor(
         }
     }
 
+    fun onPassCardClick() {
+        viewModelScope.launch {
+            passCardRepository.getPassCardStorage()
+                .onSuccess { passCards ->
+                    val sevenDaysAgo = LocalDateTime.now().minus(RECENT_DAYS, ChronoUnit.DAYS)
+                    val recentPassCard = passCards
+                        .filter { it.approvedAt.isAfter(sevenDaysAgo) }
+                        .maxByOrNull { it.approvedAt }
+                    if (recentPassCard != null) {
+                        _sideEffect.send(
+                            MyPageContract.SideEffect.NavigateToPassCardDetail(
+                                recentPassCard.id
+                            )
+                        )
+                    } else {
+                        _sideEffect.send(MyPageContract.SideEffect.NavigateToPassCardStorage)
+                    }
+                }
+                .onFailure { error ->
+                    Timber.e("$error 합격카드 보관함 조회에 실패했습니다")
+                }
+        }
+    }
+
     fun onDisabledCertificationClick(type: PassCertificationType) = viewModelScope.launch {
         _sideEffect.send(OnShowToast(message = type.disabledToastMessage))
+    }
+
+    companion object {
+        private const val RECENT_DAYS = 7L
     }
 }

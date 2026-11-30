@@ -24,6 +24,9 @@ sealed interface MyPageContract {
             val message: String,
             val isAlarm: Boolean = false,
         ) : SideEffect()
+
+        data class NavigateToPassCardDetail(val id: Int) : SideEffect()
+        data object NavigateToPassCardStorage : SideEffect()
     }
 }
 

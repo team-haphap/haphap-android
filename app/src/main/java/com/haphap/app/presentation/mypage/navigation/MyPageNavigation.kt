@@ -13,6 +13,7 @@ import com.haphap.app.presentation.jobdetail.navigation.navigateToJobDetail
 import com.haphap.app.presentation.myapplication.navigation.navigateToMyApplication
 import com.haphap.app.presentation.mypage.MyPageRoute
 import com.haphap.app.presentation.mypage.profile.ProfileRoute
+import com.haphap.app.presentation.passcard.navigation.navigateToPassCardDetail
 import com.haphap.app.presentation.passcard.navigation.navigateToPassCardStorage
 import com.haphap.app.presentation.passcertification.navigation.navigateToPassCertification
 import com.haphap.app.presentation.scrap.navigation.navigateToScrapList
@@ -39,6 +40,7 @@ fun NavGraphBuilder.myPageGraph(
             navigateToJobDetail = navController::navigateToJobDetail,
             navigateToProfile = navController::navigateToProfile,
             navigateToPassCertification = navController::navigateToPassCertification,
+            navigateToPassCardDetail = { id -> navController.navigateToPassCardDetail(id) },
             navigateToPassCardStorage = navController::navigateToPassCardStorage,
             navigateToMyApplication = navController::navigateToMyApplication,
             navigateToScrapList = navController::navigateToScrapList,

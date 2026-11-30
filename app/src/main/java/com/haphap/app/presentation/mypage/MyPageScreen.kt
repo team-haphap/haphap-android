@@ -45,6 +45,7 @@ fun MyPageRoute(
     navigateToJobDetail: (Int) -> Unit,
     navigateToProfile: () -> Unit,
     navigateToPassCertification: () -> Unit,
+    navigateToPassCardDetail: (Int) -> Unit,
     navigateToPassCardStorage: () -> Unit,
     navigateToMyApplication: () -> Unit,
     navigateToScrapList: () -> Unit,
@@ -64,6 +65,8 @@ fun MyPageRoute(
             viewModel.sideEffect.collect { sideEffect ->
                 when (sideEffect) {
                     is OnShowToast -> showToast(sideEffect.message, sideEffect.isAlarm)
+                    is MyPageContract.SideEffect.NavigateToPassCardDetail -> navigateToPassCardDetail(sideEffect.id)
+                    MyPageContract.SideEffect.NavigateToPassCardStorage -> navigateToPassCardStorage()
                 }
             }
         }
@@ -80,7 +83,7 @@ fun MyPageRoute(
         onAnnouncementClick = navigateToCalendar,
         onSubmitCertificationClick = navigateToPassCertification,
         onDisabledCertificationClick = viewModel::onDisabledCertificationClick,
-        onPassCardClick = navigateToPassCardStorage,
+        onPassCardClick = viewModel::onPassCardClick,
         onApplicationClick = navigateToJobDetail,
         onApplicationMoreClick = navigateToMyApplication,
         onBookmarkedJobClick = navigateToScrapList,
