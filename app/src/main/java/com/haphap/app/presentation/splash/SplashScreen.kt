@@ -24,6 +24,7 @@ import com.haphap.app.core.designsystem.theme.HapHapTheme
 
 @Composable
 fun SplashRoute(
+    isFromPush: Boolean,
     navigateToHome: () -> Unit,
     navigateToLogin: () -> Unit,
     navigateToPassCardDetail: (Int) -> Unit,
@@ -38,6 +39,7 @@ fun SplashRoute(
             true -> {
                 val passCard = viewModel.recentUnconfirmedPassCard.value
                 when {
+                    isFromPush -> navigateToHome()
                     passCard != null -> navigateToPassCardDetail(passCard.id)
                     viewModel.hasUnconfirmedPassCard.value -> navigateToPassCardStorage()
                     else -> navigateToHome()

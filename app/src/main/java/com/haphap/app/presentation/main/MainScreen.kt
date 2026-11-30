@@ -154,6 +154,7 @@ fun MainScreen(
                 MainNavHost(
                     appState = appState,
                     innerPadding = contentPadding,
+                    isFromPush = extractedPostingId != null || extractedRegistrationId != null,
                 )
             }
 

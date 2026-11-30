@@ -23,9 +23,11 @@ fun NavController.navigateToSplash(
 fun NavGraphBuilder.splashGraph(
     innerPadding: PaddingValues,
     navController: NavController,
+    isFromPush: Boolean,
 ) {
     composable<Splash> {
         SplashRoute(
+            isFromPush = isFromPush,
             navigateToHome = {
                 navController.navigateToHome(
                     navOptions = navController.clearBackStackNavOptions(),
