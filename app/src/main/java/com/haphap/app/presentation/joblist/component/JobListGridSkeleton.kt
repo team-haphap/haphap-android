@@ -10,6 +10,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 
+private const val JOB_LIST_CARD_SKELETON_COUNT = 6
+
 @Composable
 fun JobListGridSkeleton(
     modifier: Modifier = Modifier,
@@ -21,7 +23,9 @@ fun JobListGridSkeleton(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         userScrollEnabled = false,
     ) {
-        items(6) { JobListCardSkeleton() }
+        items(count = JOB_LIST_CARD_SKELETON_COUNT) {
+            JobListCardSkeleton()
+        }
     }
 }
 

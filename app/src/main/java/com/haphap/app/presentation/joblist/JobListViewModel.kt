@@ -44,9 +44,11 @@ class JobListViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             jobList = result.toImmutableList(),
-                            jobListUiState =
-                                if (result.isEmpty()) JobListUiState.Empty
-                                else JobListUiState.Success,
+                            jobListUiState = if (result.isEmpty()) {
+                                JobListUiState.Empty
+                            } else {
+                                JobListUiState.Success
+                            },
                             isInitialLoading = false,
                         )
                     }
@@ -55,7 +57,7 @@ class JobListViewModel @Inject constructor(
                     Timber.e("$error 공고 리스트 조회에 실패했습니다.")
                     _uiState.update {
                         it.copy(
-                            jobListUiState = JobListUiState.Failure("$error"),
+                            jobListUiState = JobListUiState.Failure(msg = "$error"),
                             isInitialLoading = false,
                         )
                     }
