@@ -54,7 +54,9 @@ import com.haphap.app.presentation.passcard.detail.component.PassCardDetailChipL
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.NavigateToHome
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.passcard.detail.component.PassCardDetailBottomBarSkeleton
-import com.haphap.app.presentation.passcard.detail.component.PassCardDetailContentSkeleton
+import com.haphap.app.presentation.passcard.detail.component.PassCardDetailCardSkeleton
+import com.haphap.app.presentation.passcard.detail.component.PassCardDetailChipListSkeleton
+import com.haphap.app.presentation.passcard.detail.component.PassCardDetailTitleSkeleton
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 
@@ -121,7 +123,7 @@ fun PassCardDetailScreen(
             )
         },
         bottomBar = {
-            if (uiState.isLoading) {
+            if (uiState.isInitialLoading) {
                 PassCardDetailBottomBarSkeleton()
             } else {
                 Row(
@@ -156,19 +158,17 @@ fun PassCardDetailScreen(
             }
         },
     ) { innerPadding ->
-        if (uiState.isLoading) {
-            PassCardDetailContentSkeleton(
-                modifier = Modifier.padding(innerPadding)
-            )
-        } else {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .verticalScroll(rememberScrollState())
-            ) {
-                Spacer(modifier = Modifier.height(12.dp))
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+        ) {
+            Spacer(modifier = Modifier.height(12.dp))
 
+            if (uiState.isInitialLoading) {
+                PassCardDetailTitleSkeleton()
+            } else {
                 Text(
                     text = "${uiState.userName}님의 합격을 축하드려요!",
                     style = HapHapTheme.typography.subtitle.b22,
@@ -184,17 +184,25 @@ fun PassCardDetailScreen(
                     color = HapHapTheme.colors.gray400,
                     modifier = Modifier.padding(horizontal = 20.dp),
                 )
+            }
 
-                Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
+            if (uiState.isInitialLoading) {
+                PassCardDetailChipListSkeleton()
+            } else {
                 PassCardDetailChipList(
                     chipList = uiState.chipList,
                     selectedChip = uiState.selectedChip,
                     onStageClick = onStageClick,
                 )
+            }
 
-                Spacer(modifier = Modifier.height(22.dp))
+            Spacer(modifier = Modifier.height(22.dp))
 
+            if (uiState.isInitialLoading || uiState.isCardLoading) {
+                PassCardDetailCardSkeleton()
+            } else {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -270,7 +278,7 @@ private fun PassCardDetailScreenPreview() {
                     PassCardDetailChipListModel(id = 106, stageName = "최종"),
                 ),
                 selectedChip = 101,
-                isLoading = false,
+                isInitialLoading = false,
             ),
             onBackClick = {},
             onStageClick = {},
@@ -284,10 +292,36 @@ private fun PassCardDetailScreenPreview() {
 
 @Preview(showBackground = true)
 @Composable
-private fun PassCardDetailScreenLoadingPreview() {
+private fun PassCardDetailScreenInitialLoadingPreview() {
     HapHapTheme {
         PassCardDetailScreen(
             uiState = PassCardDetailContract.State(),
+            onBackClick = {},
+            onStageClick = {},
+            onHomeClick = {},
+            onBackgroundLoaded = {},
+            onLogoLoaded = {},
+            onSaveClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PassCardDetailScreenCardLoadingPreview() {
+    HapHapTheme {
+        PassCardDetailScreen(
+            uiState = PassCardDetailContract.State(
+                userName = "박연수",
+                chipList = persistentListOf(
+                    PassCardDetailChipListModel(id = 101, stageName = "서류"),
+                    PassCardDetailChipListModel(id = 102, stageName = "인적성"),
+                    PassCardDetailChipListModel(id = 103, stageName = "최종"),
+                ),
+                selectedChip = 101,
+                isInitialLoading = false,
+                isCardLoading = true,
+            ),
             onBackClick = {},
             onStageClick = {},
             onHomeClick = {},

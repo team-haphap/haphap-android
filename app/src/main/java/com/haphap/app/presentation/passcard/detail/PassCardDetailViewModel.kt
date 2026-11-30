@@ -60,13 +60,19 @@ class PassCardDetailViewModel @Inject constructor(
                             selectedChip = model.id,
                             isBackgroundLoaded = it.isBackgroundLoaded && it.backgroundImageUrl == model.backgroundImageUrl,
                             isLogoLoaded = it.isLogoLoaded && it.logoUrl == model.logoUrl,
-                            isLoading = false,
+                            isInitialLoading = false,
+                            isCardLoading = false,
                         )
                     }
                 }
                 .onFailure { error ->
                     Timber.e("$error 합격카드 상세 조회에 실패했습니다")
-                    _uiState.update { it.copy(isLoading = false) }
+                    _uiState.update {
+                        it.copy(
+                            isInitialLoading = false,
+                            isCardLoading = false,
+                        )
+                    }
                 }
         }
     }
@@ -97,8 +103,10 @@ class PassCardDetailViewModel @Inject constructor(
     fun onStageClick(stageId: Int) {
         if (stageId == _uiState.value.selectedChip) {
             fetchCardInfoJob?.cancel()
+            _uiState.update { it.copy(isCardLoading = false) }
             return
         }
+        _uiState.update { it.copy(isCardLoading = true) }
         fetchCardInfo(stageId)
     }
 

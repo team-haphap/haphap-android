@@ -39,7 +39,7 @@ fun PassCardDetailBottomBarSkeleton(
 
 @Preview(showBackground = true)
 @Composable
-private fun PassCardDetailContentSkeletonPreview() {
+private fun PassCardDetailBottomBarSkeletonPreview() {
     HapHapTheme {
         PassCardDetailBottomBarSkeleton()
     }
