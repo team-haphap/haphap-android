@@ -42,7 +42,7 @@ class HomeViewModel @Inject constructor(
                 fetchMyApplications(),
                 fetchRecentViews(),
             )
-            _uiState.update { it.copy(isLoading = false) }
+            _uiState.update { it.copy(isInitialLoading = false) }
         }
     }
 
@@ -55,6 +55,7 @@ class HomeViewModel @Inject constructor(
                 .onFailure { e ->
                     Timber.e(e, "배너 목록 조회 실패")
                 }
+            _uiState.update { it.copy(isBannerLoading = false) }
         }
 
     private fun fetchMyApplications(): Job =
@@ -81,6 +82,7 @@ class HomeViewModel @Inject constructor(
                 .onFailure { e ->
                     Timber.e(e, "최근 조회한 공고 조회 실패")
                 }
+            _uiState.update { it.copy(isRecentJobLoading = false) }
         }
 
     private fun fetchPopularPostings(): Job {
@@ -106,12 +108,21 @@ class HomeViewModel @Inject constructor(
                         )
                     }
                 }
+            _uiState.update {
+                it.copy(
+                    isPopularJobLoading = false,
+                    isPopularJobCardLoading = false,
+                )
+            }
         }.also { popularPostingsJob = it }
     }
 
     fun updateSelectedChips(category: String) {
         _uiState.update {
-            it.copy(categoryChipState = it.categoryChipState.toggle(category))
+            it.copy(
+                categoryChipState = it.categoryChipState.toggle(category),
+                isPopularJobCardLoading = true,
+            )
         }
         fetchPopularPostings()
     }
@@ -136,7 +147,7 @@ class HomeViewModel @Inject constructor(
     }
 
     fun refreshUserSections() {
-        if (_uiState.value.isLoading) return
+        if (_uiState.value.isInitialLoading) return
 
         fetchMyApplications()
         fetchRecentViews()
