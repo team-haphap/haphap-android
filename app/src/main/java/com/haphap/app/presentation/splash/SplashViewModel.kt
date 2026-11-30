@@ -55,8 +55,8 @@ class SplashViewModel @Inject constructor(
                 val sevenDaysAgo = LocalDateTime.now().minus(RECENT_DAYS, ChronoUnit.DAYS)
 
                 _recentUnconfirmedPassCard.value = passCards
-                    .filter { LocalDateTime.parse(it.approvedAt).isAfter(sevenDaysAgo) }
-                    .maxByOrNull { LocalDateTime.parse(it.approvedAt) }
+                    .filter { it.approvedAt.isAfter(sevenDaysAgo) }
+                    .maxByOrNull { it.approvedAt }
                 _hasUnconfirmedPassCard.value = passCards.isNotEmpty()
             }
             .onFailure { error ->

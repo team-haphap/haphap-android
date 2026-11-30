@@ -6,6 +6,7 @@ import com.haphap.app.data.model.passcard.PassCardUnconfirmedModel
 import com.haphap.app.data.remote.dto.passcard.PassCardDetailResponseDto
 import com.haphap.app.data.remote.dto.passcard.PassCardStorageItemResponseDto
 import com.haphap.app.data.remote.dto.passcard.PassCardUnconfirmedItemResponseDto
+import java.time.LocalDateTime
 
 fun PassCardStorageItemResponseDto.toModel(): PassCardStorageModel =
     PassCardStorageModel(
@@ -35,6 +36,6 @@ fun PassCardUnconfirmedItemResponseDto.toModel(): PassCardUnconfirmedModel =
         recruitName = title,
         logoUrl = companyCardLogoImageUrl,
         backgroundImageUrl = cardImageUrl,
-        approvedAt = approvedAt,
+        approvedAt = LocalDateTime.parse(approvedAt),
     )
 
