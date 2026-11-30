@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonBox
+import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonPointChip
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 
 @Composable
@@ -54,10 +55,7 @@ fun MyPageProfileSkeleton(
             )
         }
 
-        HapHapSkeletonBox(
-            modifier = Modifier.size(width = 65.dp, height = 24.dp),
-            shape = CircleShape,
-        )
+        HapHapSkeletonPointChip()
     }
 }
 

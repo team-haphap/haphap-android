@@ -9,11 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonChipRow
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import kotlinx.collections.immutable.persistentListOf
-
-private val homeChipWidths = persistentListOf(36.dp, 41.dp, 41.dp, 53.dp, 41.dp, 41.dp, 70.dp)
+import com.haphap.app.presentation.common.component.HapHapCategoryChipListSkeleton
 
 @Composable
 fun HomePopularJobSectionSkeleton(
@@ -31,7 +28,7 @@ fun HomePopularJobSectionSkeleton(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        HapHapSkeletonChipRow(chipWidths = homeChipWidths)
+        HapHapCategoryChipListSkeleton()
 
         Spacer(modifier = Modifier.height(14.dp))
 

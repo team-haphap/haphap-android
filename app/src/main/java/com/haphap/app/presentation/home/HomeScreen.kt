@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.R
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
+import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.home.BannerItemModel
 import com.haphap.app.data.model.home.MyApplicationCardModel
@@ -42,7 +43,6 @@ import com.haphap.app.presentation.home.component.HomeBannerSkeleton
 import com.haphap.app.presentation.home.component.HomeBottomBannerSkeleton
 import com.haphap.app.presentation.home.component.HomePopularJobSectionSkeleton
 import com.haphap.app.presentation.home.component.HomeRecentJobSectionSkeleton
-import com.haphap.app.presentation.home.component.HomeSearchBarSkeleton
 
 @Composable
 fun HomeRoute(
@@ -136,7 +136,7 @@ private fun HomeScreen(
             )
 
             if (uiState.isBannerLoading) {
-                HomeSearchBarSkeleton(
+                HapHapSkeletonSearchBar(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
                 )
             } else {
