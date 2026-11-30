@@ -66,13 +66,29 @@ class MyPageViewModel @Inject constructor(
     }
 
     private fun getMyRegistrationsPreview() {
+        if (_uiState.value.applicationListUiState !is MyPageUiState.Success) {
+            _uiState.update { it.copy(applicationListUiState = MyPageUiState.Loading) }
+        }
+
         viewModelScope.launch {
             myPageRepository.getMyRegistrationsPreview()
                 .onSuccess { models ->
-                    _uiState.update { it.copy(applicationList = models.toPersistentList()) }
+                    _uiState.update {
+                        it.copy(
+                            applicationList = models.toPersistentList(),
+                            applicationListUiState = MyPageUiState.Success,
+                        )
+                    }
                 }
                 .onFailure { error ->
                     Timber.e(error)
+                    _uiState.update {
+                        it.copy(
+                            applicationListUiState = MyPageUiState.Failure(
+                                error.message ?: "오류"
+                            )
+                        )
+                    }
                 }
         }
     }

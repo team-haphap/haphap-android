@@ -33,7 +33,11 @@ import com.haphap.app.presentation.mypage.component.MyPageApplicationSection
 import com.haphap.app.presentation.mypage.component.MyPageMenuItem
 import com.haphap.app.presentation.mypage.component.MyPagePassCertificationCard
 import com.haphap.app.presentation.mypage.component.MyPageProfileSection
-import com.haphap.app.presentation.mypage.component.MyPageSkeleton
+import com.haphap.app.presentation.mypage.component.MyPageAnnouncementSkeleton
+import com.haphap.app.presentation.mypage.component.MyPageApplicationSectionSkeleton
+import com.haphap.app.presentation.mypage.component.MyPageMenuSkeletonItem
+import com.haphap.app.presentation.mypage.component.MyPagePassCertificationSkeleton
+import com.haphap.app.presentation.mypage.component.MyPageProfileSkeleton
 import com.haphap.app.presentation.mypage.component.MyPageTopBar
 import com.haphap.app.presentation.mypage.type.PassCertificationType
 import kotlinx.collections.immutable.persistentListOf
@@ -131,7 +135,7 @@ private fun MyPageScreen(
                 .padding(bottom = 50.dp),
         ) {
             if (uiState.isLoading) {
-                MyPageSkeleton()
+                MyPageProfileSkeleton()
             } else {
                 MyPageProfileSection(
                     profileImageUrl = uiState.profileUrl,
@@ -140,15 +144,23 @@ private fun MyPageScreen(
                     onProfileEditClick = onProfileEditClick,
                     onPointClick = onPointClick,
                 )
+            }
 
-                if (uiState.hasUpcomingAnnouncement) {
-                    MyPageAnnouncementBanner(
-                        onBannerClick = onAnnouncementClick,
-                    )
+            if (uiState.isLoading) {
+                MyPageAnnouncementSkeleton()
 
-                    Spacer(modifier = Modifier.height(12.dp))
-                }
+                Spacer(modifier = Modifier.height(12.dp))
+            } else if (uiState.hasUpcomingAnnouncement) {
+                MyPageAnnouncementBanner(
+                    onBannerClick = onAnnouncementClick,
+                )
 
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            if (uiState.isLoading) {
+                MyPagePassCertificationSkeleton()
+            } else {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -172,33 +184,49 @@ private fun MyPageScreen(
                         modifier = Modifier.weight(1f),
                     )
                 }
+            }
 
-                Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-                if (uiState.applicationList.isNotEmpty()) {
-                    MyPageApplicationSection(
-                        applicationList = uiState.applicationList,
-                        onApplicationClick = onApplicationClick,
-                        onMoreClick = onApplicationMoreClick,
-                    )
+            if (uiState.isApplicationLoading) {
+                MyPageApplicationSectionSkeleton()
 
-                    Spacer(modifier = Modifier.height(22.dp))
-                }
+                Spacer(modifier = Modifier.height(22.dp))
+            } else if (uiState.applicationList.isNotEmpty()) {
+                MyPageApplicationSection(
+                    applicationList = uiState.applicationList,
+                    onApplicationClick = onApplicationClick,
+                    onMoreClick = onApplicationMoreClick,
+                )
 
+                Spacer(modifier = Modifier.height(22.dp))
+            }
+
+            if (uiState.isLoading) {
+                MyPageMenuSkeletonItem(textWidth = 88.dp)
+            } else {
                 MyPageMenuItem(
                     text = "내가 찜한 공고",
                     onClick = onBookmarkedJobClick,
                 )
+            }
 
-                Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
+            if (uiState.isLoading) {
+                MyPageMenuSkeletonItem(textWidth = 97.dp)
+            } else {
                 MyPageMenuItem(
                     text = "합격카드 보관함",
                     onClick = onPassCardStorageClick,
                 )
+            }
 
-                Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
+            if (uiState.isLoading) {
+                MyPageMenuSkeletonItem(textWidth = 114.dp)
+            } else {
                 MyPageMenuItem(
                     text = "내가 작성한 콘텐츠",
                     onClick = onMyContentClick,
@@ -239,6 +267,7 @@ private fun MyPageScreenPreview() {
                     ),
                 ),
                 myPageUiState = MyPageUiState.Success,
+                applicationListUiState = MyPageUiState.Success,
             ),
             onBackClick = {},
             onSettingClick = {},
@@ -264,6 +293,37 @@ private fun MyPageScreenLoadingPreview() {
     HapHapTheme {
         MyPageScreen(
             uiState = MyPageContract.State(),
+            onBackClick = {},
+            onSettingClick = {},
+            onAlarmClick = {},
+            onProfileEditClick = {},
+            onPointClick = {},
+            onAnnouncementClick = {},
+            onSubmitCertificationClick = {},
+            onDisabledCertificationClick = {},
+            onPassCardClick = {},
+            onApplicationClick = {},
+            onApplicationMoreClick = {},
+            onBookmarkedJobClick = {},
+            onPassCardStorageClick = {},
+            onMyContentClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun MyPageScreenApplicationLoadingPreview() {
+    HapHapTheme {
+        MyPageScreen(
+            uiState = MyPageContract.State(
+                nickNameText = "익명의 조르디",
+                point = 300,
+                approvedCertificationCount = 2,
+                hasUpcomingAnnouncement = true,
+                myPageUiState = MyPageUiState.Success,
+                applicationListUiState = MyPageUiState.Loading,
+            ),
             onBackClick = {},
             onSettingClick = {},
             onAlarmClick = {},
