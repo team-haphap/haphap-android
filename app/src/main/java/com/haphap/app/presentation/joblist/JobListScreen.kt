@@ -32,6 +32,8 @@ import com.haphap.app.presentation.joblist.component.IconEmptyComponent
 import com.haphap.app.presentation.joblist.component.JobListGridSkeleton
 import kotlinx.collections.immutable.persistentListOf
 
+private val jobListChipSkeletonWidths = persistentListOf(36.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp)
+
 @Composable
 fun JobListRoute(
     navigateToSearch: () -> Unit,
@@ -87,7 +89,9 @@ private fun JobListScreen(
         Spacer(modifier = Modifier.height(22.dp))
 
         if (uiState.isInitialLoading) {
-            HapHapCategoryChipListSkeleton()
+            HapHapCategoryChipListSkeleton(
+                chipWidths = jobListChipSkeletonWidths,
+            )
         } else {
             HapHapCategoryChipList(
                 chipList = uiState.categoryChipState.chipList,

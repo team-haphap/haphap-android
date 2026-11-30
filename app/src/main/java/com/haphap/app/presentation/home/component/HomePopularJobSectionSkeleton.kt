@@ -19,14 +19,14 @@ fun HomePopularJobSectionSkeleton(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 12.dp),
+            .padding(top = 21.dp, bottom = 15.dp),
     ) {
         HomeSectionTitleSkeleton(
             titleWidth = 244.dp,
             subtitleWidth = 199.dp,
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(15.dp))
 
         HapHapCategoryChipListSkeleton()
 

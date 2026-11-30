@@ -19,7 +19,9 @@ private const val RECENT_KEYWORD_SKELETON_COUNT = 3
 fun SearchRecentKeywordSectionSkeleton(
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier.padding(top = 4.dp, bottom = 14.dp),
+    ) {
         HapHapSkeletonBox(
             modifier = Modifier.size(width = 60.dp, height = 10.dp),
         )

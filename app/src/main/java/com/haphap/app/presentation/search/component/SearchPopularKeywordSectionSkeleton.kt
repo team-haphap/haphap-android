@@ -18,7 +18,9 @@ private const val POPULAR_KEYWORD_SKELETON_COUNT = 10
 fun SearchPopularKeywordSectionSkeleton(
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier.padding(top = 4.dp),
+    ) {
         HapHapSkeletonBox(
             modifier = Modifier
                 .padding(horizontal = 20.dp)

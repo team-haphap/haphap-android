@@ -22,7 +22,9 @@ import com.haphap.app.core.designsystem.theme.HapHapTheme
 fun MyPageApplicationSectionSkeleton(
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier.padding(top = 4.dp, bottom = 28.dp),
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -40,7 +42,7 @@ fun MyPageApplicationSectionSkeleton(
             )
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(18.dp))
 
         Row(
             modifier = Modifier

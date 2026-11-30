@@ -18,14 +18,14 @@ fun HomeRecentJobSectionSkeleton(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 12.dp),
+            .padding(top = 18.dp, bottom = 12.dp),
     ) {
         HomeSectionTitleSkeleton(
             titleWidth = 135.dp,
             subtitleWidth = 154.dp,
         )
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(17.dp))
 
         HomeJobCardRowSkeleton()
     }

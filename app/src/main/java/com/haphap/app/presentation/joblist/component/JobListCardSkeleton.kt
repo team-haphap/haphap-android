@@ -22,7 +22,7 @@ fun JobListCardSkeleton(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.padding(bottom = 11.dp),
+        modifier = modifier.padding(bottom = 8.dp),
     ) {
         HapHapSkeletonBox(
             modifier = Modifier
@@ -40,11 +40,11 @@ fun JobListCardSkeleton(
             shape = CircleShape,
         )
 
-        Spacer(modifier = Modifier.height(5.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         HapHapSkeletonBox(
             modifier = Modifier
-                .padding(start = 12.dp)
+                .padding(start = 10.dp)
                 .size(width = 36.dp, height = 13.dp),
         )
 
@@ -52,7 +52,7 @@ fun JobListCardSkeleton(
 
         HapHapSkeletonBox(
             modifier = Modifier
-                .padding(start = 12.dp, end = 20.dp)
+                .padding(start = 10.dp, end = 22.dp)
                 .fillMaxWidth()
                 .height(11.dp),
         )
