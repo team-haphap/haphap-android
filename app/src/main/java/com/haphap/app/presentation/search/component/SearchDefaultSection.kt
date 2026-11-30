@@ -37,6 +37,8 @@ import kotlinx.collections.immutable.toImmutableList
 fun SearchDefaultSection(
     recentSearchUiState: SearchUiState,
     popularSearchUiState: SearchUiState,
+    isRecentSearchLoading: Boolean,
+    isPopularSearchLoading: Boolean,
     recentSearchList: ImmutableList<RecentSearchItemModel>,
     popularSearchList: ImmutableList<PopularSearchItemModel>,
     onRecentItemClick: (String) -> Unit,
@@ -52,67 +54,76 @@ fun SearchDefaultSection(
         Column(
             modifier = Modifier.padding(horizontal = 20.dp),
         ) {
-            Text(
-                text = "최근 검색어",
-                color = HapHapTheme.colors.gray400,
-                style = HapHapTheme.typography.caption.m12,
-            )
+            if (isRecentSearchLoading) {
+                SearchRecentKeywordSectionSkeleton()
+            } else {
+                Text(
+                    text = "최근 검색어",
+                    color = HapHapTheme.colors.gray400,
+                    style = HapHapTheme.typography.caption.m12,
+                )
 
-            Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-            when (recentSearchUiState) {
-                SearchUiState.Success -> {
-                    recentSearchList.forEach { item ->
-                        RecentSearchItem(
-                            keyword = item.keyword,
-                            date = item.date,
-                            onRecentItemClick = { onRecentItemClick(item.keyword) },
-                            onDeleteClick = { onDeleteClick(item.id) },
-                        )
+                when (recentSearchUiState) {
+                    SearchUiState.Success -> {
+                        recentSearchList.forEach { item ->
+                            RecentSearchItem(
+                                keyword = item.keyword,
+                                date = item.date,
+                                onRecentItemClick = { onRecentItemClick(item.keyword) },
+                                onDeleteClick = { onDeleteClick(item.id) },
+                            )
 
-                        HorizontalDivider(
-                            modifier = Modifier.fillMaxWidth(),
-                            thickness = 1.dp,
-                            color = HapHapTheme.colors.gray100,
-                        )
+                            HorizontalDivider(
+                                modifier = Modifier.fillMaxWidth(),
+                                thickness = 1.dp,
+                                color = HapHapTheme.colors.gray100,
+                            )
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
                     }
-                }
 
-                SearchUiState.Empty -> {
-                    IconEmptyComponent(
-                        text = "최근 검색어가 없습니다",
-                        modifier = Modifier.padding(top = 24.dp, bottom = 49.dp),
-                    )
-                }
+                    SearchUiState.Empty -> {
+                        IconEmptyComponent(
+                            text = "최근 검색어가 없습니다",
+                            modifier = Modifier.padding(top = 24.dp, bottom = 49.dp),
+                        )
+                    }
 
-                is SearchUiState.Failure, SearchUiState.Idle, SearchUiState.Loading -> {}
+                    is SearchUiState.Failure, SearchUiState.Idle, SearchUiState.Loading -> {}
+                }
             }
 
             Spacer(modifier = Modifier.height(12.dp))
+        }
 
+        if (isPopularSearchLoading) {
+            SearchPopularKeywordSectionSkeleton()
+        } else {
             Text(
                 text = "인기 실시간 검색어",
                 color = HapHapTheme.colors.gray400,
                 style = HapHapTheme.typography.caption.m12,
+                modifier = Modifier.padding(horizontal = 20.dp),
             )
 
             Spacer(modifier = Modifier.height(8.dp))
-        }
 
-        when (popularSearchUiState) {
-            SearchUiState.Success -> {
-                popularSearchList.forEach { item ->
-                    PopularKeywordItem(
-                        rank = item.rank,
-                        keyword = item.keyword,
-                        onPopularItemClick = { onPopularItemClick(item.keyword) },
-                    )
+            when (popularSearchUiState) {
+                SearchUiState.Success -> {
+                    popularSearchList.forEach { item ->
+                        PopularKeywordItem(
+                            rank = item.rank,
+                            keyword = item.keyword,
+                            onPopularItemClick = { onPopularItemClick(item.keyword) },
+                        )
+                    }
                 }
-            }
 
-            else -> {}
+                else -> {}
+            }
         }
     }
 }
@@ -200,6 +211,8 @@ private fun SearchDefaultSectionPreview() {
         SearchDefaultSection(
             recentSearchUiState = SearchUiState.Success,
             popularSearchUiState = SearchUiState.Success,
+            isRecentSearchLoading = false,
+            isPopularSearchLoading = false,
             recentSearchList = persistentListOf(
                 RecentSearchItemModel(
                     id = 1,
@@ -223,6 +236,24 @@ private fun SearchDefaultSectionPreview() {
                     keyword = "2026 신입 공개채용",
                 )
             }.toImmutableList(),
+            onRecentItemClick = {},
+            onPopularItemClick = {},
+            onDeleteClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SearchDefaultSectionPopularLoadingPreview() {
+    HapHapTheme {
+        SearchDefaultSection(
+            recentSearchUiState = SearchUiState.Empty,
+            popularSearchUiState = SearchUiState.Loading,
+            isRecentSearchLoading = false,
+            isPopularSearchLoading = true,
+            recentSearchList = persistentListOf(),
+            popularSearchList = persistentListOf(),
             onRecentItemClick = {},
             onPopularItemClick = {},
             onDeleteClick = {},

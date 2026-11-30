@@ -37,10 +37,13 @@ sealed interface SearchContract {
                 else -> SearchSection.Default
             }
 
-        val isDefaultSectionLoading: Boolean
-            get() = listOf(recentSearchListUiState, popularSearchListUiState).any {
-                it is SearchUiState.Idle || it is SearchUiState.Loading
-            }
+        val isRecentSearchLoading: Boolean
+            get() = recentSearchListUiState is SearchUiState.Idle ||
+                recentSearchListUiState is SearchUiState.Loading
+
+        val isPopularSearchLoading: Boolean
+            get() = popularSearchListUiState is SearchUiState.Idle ||
+                popularSearchListUiState is SearchUiState.Loading
     }
 
     sealed class SideEffect {
