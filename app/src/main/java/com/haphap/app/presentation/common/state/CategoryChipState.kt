@@ -9,24 +9,46 @@ import kotlinx.collections.immutable.persistentListOf
 @Immutable
 data class CategoryChipState(
     val chipList: ImmutableList<ChipListModel> = DEFAULT_CHIP_LIST,
-    val selectedChips: PersistentList<String> = persistentListOf("전체"),
+    val selectedChips: PersistentList<String> = persistentListOf(ALL_CATEGORY),
 ) {
     val queryCategoryList: List<String>?
-        get() = selectedChips.takeUnless { it.singleOrNull() == "전체" }
+        get() = selectedChips.takeUnless { it.isAllSelected() }
+
+    val isAllSelected: Boolean
+        get() = selectedChips.isAllSelected()
+
+    val orderedSelectedChips: List<String>
+        get() = chipList.map { it.category }.filter { it in selectedChips }
+
+    val appliedToastMessage: String
+        get() {
+            val chips = orderedSelectedChips
+            return when {
+                isAllSelected -> "모든 직군의 공고를 볼 수 있어요"
+                chips.size <= 2 -> "${chips.joinToString(", ")} 직군의 공고를 볼 수 있어요"
+                else -> "선택한 ${chips.size}개 직군의 공고를 볼 수 있어요"
+            }
+        }
 
     fun toggle(category: String): CategoryChipState =
         copy(
             selectedChips = when {
-                category == "전체" -> persistentListOf("전체")
-                selectedChips.size == 1 && selectedChips.contains(category) -> selectedChips
+                category == ALL_CATEGORY -> persistentListOf(ALL_CATEGORY)
+                selectedChips.size == 1 && selectedChips.contains(category) -> persistentListOf(ALL_CATEGORY)
                 selectedChips.contains(category) -> selectedChips.remove(category)
-                else -> selectedChips.remove("전체").add(category)
+                else -> selectedChips.remove(ALL_CATEGORY).add(category)
             }
         )
 
+    fun reset(): CategoryChipState = copy(selectedChips = persistentListOf(ALL_CATEGORY))
+
     companion object {
+        const val ALL_CATEGORY = "전체"
+
+        private fun List<String>.isAllSelected(): Boolean = singleOrNull() == ALL_CATEGORY
+
         val DEFAULT_CHIP_LIST: ImmutableList<ChipListModel> = persistentListOf(
-            ChipListModel(id = 1, category = "전체"),
+            ChipListModel(id = 1, category = ALL_CATEGORY),
             ChipListModel(id = 2, category = "기획"),
             ChipListModel(id = 3, category = "디자인"),
             ChipListModel(id = 4, category = "인사"),
