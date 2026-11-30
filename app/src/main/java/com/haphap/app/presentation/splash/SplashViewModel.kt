@@ -37,15 +37,15 @@ class SplashViewModel @Inject constructor(
 
     private fun checkLoginState() {
         viewModelScope.launch {
-            val tokenDelay = async {
-                suspendRunCatching { localTokenDataSource.getAccessToken() }.getOrNull()
+            val loginCheck = async {
+                val accessToken = suspendRunCatching { localTokenDataSource.getAccessToken() }.getOrNull()
+                val isLoggedIn = !accessToken.isNullOrBlank()
+                if (isLoggedIn) fetchUnconfirmedPassCards()
+                isLoggedIn
             }
             delay(MIN_SPLASH_DELAY_MS)
 
-            val accessToken = tokenDelay.await()
-            val isLoggedIn = !accessToken.isNullOrBlank()
-            if (isLoggedIn) fetchUnconfirmedPassCards()
-            _isLoggedIn.value = isLoggedIn
+            _isLoggedIn.value = loginCheck.await()
         }
     }
 
