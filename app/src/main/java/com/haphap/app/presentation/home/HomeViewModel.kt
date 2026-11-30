@@ -3,6 +3,7 @@ package com.haphap.app.presentation.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.haphap.app.data.repository.api.home.HomeRepository
+import com.haphap.app.presentation.common.state.CategoryChipState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -109,6 +110,31 @@ class HomeViewModel @Inject constructor(
             it.copy(categoryChipState = it.categoryChipState.toggle(category))
         }
         fetchPopularPostings()
+    }
+
+    fun showFilterBottomSheet() {
+        _uiState.update { it.copy(isFilterBottomSheetVisible = true) }
+    }
+
+    fun dismissFilterBottomSheet() {
+        _uiState.update { it.copy(isFilterBottomSheetVisible = false) }
+    }
+
+    fun applyFilter(chipState: CategoryChipState) {
+        val isChanged = _uiState.value.categoryChipState.selectedChips != chipState.selectedChips
+
+        _uiState.update {
+            it.copy(
+                categoryChipState = chipState,
+                isFilterBottomSheetVisible = false,
+                isFilterApplied = true,
+            )
+        }
+        if (isChanged) fetchPopularPostings()
+
+        viewModelScope.launch {
+            _sideEffect.send(HomeContract.SideEffect.ShowToast(chipState.appliedToastMessage))
+        }
     }
 
     fun onProfileClick() = viewModelScope.launch {

@@ -34,8 +34,10 @@ fun HomePopularJobSection(
     isError: Boolean,
     categoryChipState: CategoryChipState,
     onFilterClick: (String) -> Unit,
+    onFilterIconClick: () -> Unit,
     onPopularCardClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    appliedFilterCount: Int? = null,
 ) {
     val lazyListState = rememberLazyListState()
 
@@ -60,6 +62,8 @@ fun HomePopularJobSection(
             chipList = categoryChipState.chipList,
             selectedChips = categoryChipState.selectedChips,
             onFilterClick = onFilterClick,
+            onIconFilterClick = onFilterIconClick,
+            appliedFilterCount = appliedFilterCount,
         )
 
         Spacer(modifier = Modifier.height(14.dp))
@@ -143,6 +147,7 @@ private fun HomePopularJobSectionPreview() {
             isError = false,
             categoryChipState = CategoryChipState(),
             onFilterClick = {},
+            onFilterIconClick = {},
             onPopularCardClick = {},
         )
     }
