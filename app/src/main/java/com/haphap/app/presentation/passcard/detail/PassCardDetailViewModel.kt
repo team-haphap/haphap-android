@@ -81,6 +81,7 @@ class PassCardDetailViewModel @Inject constructor(
         viewModelScope.launch {
             passCardRepository.patchPassCardConfirm(registrationId)
                 .onFailure { error ->
+                    isConfirmRequested = false
                     Timber.e("$error 합격카드 확인 처리에 실패했습니다")
                 }
         }
