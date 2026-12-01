@@ -53,9 +53,7 @@ import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEf
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailBottomBarSkeleton
 import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailCardSkeleton
-import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailChipListSkeleton
 import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailTitleSkeleton
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 
 @Composable
