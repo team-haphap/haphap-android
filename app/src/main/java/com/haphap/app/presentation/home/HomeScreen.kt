@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.R
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
+import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.home.BannerItemModel
 import com.haphap.app.data.model.home.MyApplicationCardModel
@@ -38,11 +39,16 @@ import com.haphap.app.presentation.home.component.HomeRecentJobSection
 import com.haphap.app.presentation.home.component.HomeTopBar
 import kotlinx.collections.immutable.persistentListOf
 import androidx.core.net.toUri
+import com.haphap.app.presentation.home.component.skeleton.HomeBannerSkeleton
+import com.haphap.app.presentation.home.component.skeleton.HomeBottomBannerSkeleton
+import com.haphap.app.presentation.home.component.skeleton.HomePopularJobSectionSkeleton
+import com.haphap.app.presentation.home.component.skeleton.HomeRecentJobSectionSkeleton
 
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
     navigateToMyPage: () -> Unit,
+    navigateToMyApplication: () -> Unit,
     navigateToSearch: () -> Unit,
     navigateToJobList: () -> Unit,
     navigateToJobDetail: (Int) -> Unit,
@@ -85,7 +91,7 @@ fun HomeRoute(
         }
     }
 
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
         viewModel.refreshUserSections()
     }
 
@@ -97,6 +103,7 @@ fun HomeRoute(
         onFilterClick = { viewModel.updateSelectedChips(it) },
         onRecentCardClick = viewModel::onCardClick,
         onListCardClick = viewModel::onCardClick,
+        onMyApplicationMoreClick = navigateToMyApplication,
         onPopularCardClick = viewModel::onCardClick,
         modifier = modifier,
     )
@@ -111,6 +118,7 @@ private fun HomeScreen(
     onFilterClick: (String) -> Unit,
     onRecentCardClick: (Int) -> Unit,
     onListCardClick: (Int) -> Unit,
+    onMyApplicationMoreClick: () -> Unit,
     onPopularCardClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -124,13 +132,20 @@ private fun HomeScreen(
                 point = 100, //Todo: 추후 마이페이지 개발 후 연결
                 onPointClick = {},
                 onProfileClick = onProfileClick,
+                isPointLoading = uiState.isInitialLoading,
             )
 
-            HapHapSearchBar(
-                placeholder = "공고명을 검색해보세요!",
-                onSearchBarClick = onSearchBarClick,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
-            )
+            if (uiState.isBannerLoading) {
+                HapHapSkeletonSearchBar(
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
+                )
+            } else {
+                HapHapSearchBar(
+                    placeholder = "공고명을 검색해보세요!",
+                    onSearchBarClick = onSearchBarClick,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+                )
+            }
 
             LazyColumn(
                 modifier = Modifier.fillMaxWidth(),
@@ -138,10 +153,14 @@ private fun HomeScreen(
                 item {
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    HomeBannerSection(
-                        bannerList = uiState.bannerList,
-                        onBannerClick = onBannerClick,
-                    )
+                    if (uiState.isBannerLoading) {
+                        HomeBannerSkeleton()
+                    } else {
+                        HomeBannerSection(
+                            bannerList = uiState.bannerList,
+                            onBannerClick = onBannerClick,
+                        )
+                    }
                 }
 
                 if (uiState.myApplicationCardList.isNotEmpty()) {
@@ -151,12 +170,18 @@ private fun HomeScreen(
                         HomeMyApplicationSection(
                             myApplicationCardList = uiState.myApplicationCardList,
                             onListCardClick = onListCardClick,
-                            onMoreClick = {}, //Todo: 추후 마이페이지 개발 후 연결
+                            onMoreClick = onMyApplicationMoreClick,
                         )
                     }
                 }
 
-                if (uiState.recentJobCardList.isNotEmpty()) {
+                if (uiState.isRecentJobLoading) {
+                    item {
+                        HomeRecentJobSectionSkeleton()
+
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
+                } else if (uiState.recentJobCardList.isNotEmpty()) {
                     item {
                         HomeRecentJobSection(
                             recentJobCardList = uiState.recentJobCardList,
@@ -168,23 +193,32 @@ private fun HomeScreen(
                 }
 
                 item {
-                    HomePopularJobSection(
-                        popularJobCardList = uiState.popularJobCardList,
-                        categoryChipState = uiState.categoryChipState,
-                        onFilterClick = onFilterClick,
-                        onPopularCardClick = onPopularCardClick,
-
+                    if (uiState.isPopularJobLoading) {
+                        HomePopularJobSectionSkeleton()
+                    } else {
+                        HomePopularJobSection(
+                            popularJobCardList = uiState.popularJobCardList,
+                            isError = uiState.isPopularJobError,
+                            isCardLoading = uiState.isPopularJobCardLoading,
+                            categoryChipState = uiState.categoryChipState,
+                            onFilterClick = onFilterClick,
+                            onPopularCardClick = onPopularCardClick,
                         )
+                    }
                 }
 
                 item {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_home_banner), //Todo: 추후 핸드오프 예정, 커뮤니티 화면으로 연결
-                        contentDescription = null,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 12.dp),
-                    )
+                    if (uiState.isInitialLoading) {
+                        HomeBottomBannerSkeleton()
+                    } else {
+                        Image(
+                            painter = painterResource(id = R.drawable.img_home_banner), //Todo: 추후 핸드오프 예정, 커뮤니티 화면으로 연결
+                            contentDescription = null,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 20.dp, vertical = 12.dp),
+                        )
+                    }
 
                     Spacer(modifier = Modifier.height(64.dp))
                 }
@@ -192,7 +226,6 @@ private fun HomeScreen(
         }
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable
@@ -213,7 +246,6 @@ private fun HomeScreenPreview() {
                         id = 1,
                         logoImageUrl = "",
                         title = "2026 신입 공개채용",
-                        category = "개발/데이터",
                         currentStageStatus = "서류 발표 중",
                         dDayLabel = "D-2",
                         companyName = "카카오",
@@ -222,7 +254,6 @@ private fun HomeScreenPreview() {
                         id = 2,
                         logoImageUrl = "",
                         title = "2026 신입 공개채용",
-                        category = "개발/데이터",
                         currentStageStatus = "서류 발표 중",
                         dDayLabel = "D-2",
                         companyName = "카카오",
@@ -306,6 +337,10 @@ private fun HomeScreenPreview() {
                         companyName = "카카오",
                     ),
                 ),
+                isInitialLoading = false,
+                isBannerLoading = false,
+                isRecentJobLoading = false,
+                isPopularJobLoading = false,
             ),
             onProfileClick = {},
             onSearchBarClick = {},
@@ -313,6 +348,49 @@ private fun HomeScreenPreview() {
             onFilterClick = {},
             onRecentCardClick = {},
             onListCardClick = {},
+            onMyApplicationMoreClick = {},
+            onPopularCardClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HomeScreenInitialLoadingPreview() {
+    HapHapTheme {
+        HomeScreen(
+            uiState = HomeContract.State(),
+            onProfileClick = {},
+            onSearchBarClick = {},
+            onBannerClick = {},
+            onFilterClick = {},
+            onRecentCardClick = {},
+            onListCardClick = {},
+            onMyApplicationMoreClick = {},
+            onPopularCardClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HomeScreenPopularCardLoadingPreview() {
+    HapHapTheme {
+        HomeScreen(
+            uiState = HomeContract.State(
+                isInitialLoading = false,
+                isBannerLoading = false,
+                isRecentJobLoading = false,
+                isPopularJobLoading = false,
+                isPopularJobCardLoading = true,
+            ),
+            onProfileClick = {},
+            onSearchBarClick = {},
+            onBannerClick = {},
+            onFilterClick = {},
+            onRecentCardClick = {},
+            onListCardClick = {},
+            onMyApplicationMoreClick = {},
             onPopularCardClick = {},
         )
     }
