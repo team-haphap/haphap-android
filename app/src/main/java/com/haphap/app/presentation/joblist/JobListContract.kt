@@ -3,7 +3,6 @@ package com.haphap.app.presentation.joblist
 import androidx.compose.runtime.Immutable
 import com.haphap.app.data.model.list.JobItemModel
 import com.haphap.app.presentation.common.state.CategoryChipState
-import com.haphap.app.presentation.jobdetail.JobDetailUiState
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -14,6 +13,7 @@ sealed interface JobListContract {
         val categoryChipState: CategoryChipState = CategoryChipState(),
         val jobList: ImmutableList<JobItemModel> = persistentListOf(),
         val jobListUiState: JobListUiState = JobListUiState.Idle,
+        val isInitialLoading: Boolean = true,
     )
 }
 

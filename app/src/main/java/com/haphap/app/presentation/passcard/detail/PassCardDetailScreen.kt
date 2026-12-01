@@ -51,6 +51,11 @@ import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.core.extensions.toastBottomInset
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.NavigateToHome
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.OnShowToast
+import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailBottomBarSkeleton
+import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailCardSkeleton
+import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailChipListSkeleton
+import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailTitleSkeleton
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 
 @Composable
@@ -114,34 +119,38 @@ fun PassCardDetailScreen(
             )
         },
         bottomBar = {
-            Row(
-                modifier = Modifier
-                    .padding(horizontal = 20.dp)
-                    .padding(top = 14.dp, bottom = 9.dp)
-                    .toastBottomInset(),
-            ) {
-                HapHapBasicButton(
-                    text = "홈으로",
-                    textStyle = HapHapTheme.typography.body.b18,
-                    colorType = ButtonType.UnSelected,
-                    onClick = onHomeClick,
-                    modifier = Modifier.weight(1f),
-                )
+            if (uiState.isInitialLoading) {
+                PassCardDetailBottomBarSkeleton()
+            } else {
+                Row(
+                    modifier = Modifier
+                        .padding(horizontal = 20.dp)
+                        .padding(top = 14.dp, bottom = 9.dp)
+                        .toastBottomInset(),
+                ) {
+                    HapHapBasicButton(
+                        text = "홈으로",
+                        textStyle = HapHapTheme.typography.body.b18,
+                        colorType = ButtonType.UnSelected,
+                        onClick = onHomeClick,
+                        modifier = Modifier.weight(1f),
+                    )
 
-                Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
 
-                HapHapBasicButton(
-                    text = "저장하기",
-                    textStyle = HapHapTheme.typography.body.b18,
-                    colorType = ButtonType.Primary(enabled = uiState.isSaveEnabled),
-                    onClick = {
-                        coroutineScope.launch {
-                            val bitmap = graphicsLayer.toImageBitmap()
-                            onSaveClick(bitmap)
-                        }
-                    },
-                    modifier = Modifier.weight(1f),
-                )
+                    HapHapBasicButton(
+                        text = "저장하기",
+                        textStyle = HapHapTheme.typography.body.b18,
+                        colorType = ButtonType.Primary(enabled = uiState.isSaveEnabled),
+                        onClick = {
+                            coroutineScope.launch {
+                                val bitmap = graphicsLayer.toImageBitmap()
+                                onSaveClick(bitmap)
+                            }
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         },
     ) { innerPadding ->
@@ -154,70 +163,80 @@ fun PassCardDetailScreen(
         ) {
             Spacer(modifier = Modifier.height(12.dp))
 
-            Text(
-                text = "${uiState.userName}님의 합격을 축하드려요!",
-                style = HapHapTheme.typography.subtitle.b22,
-                color = HapHapTheme.colors.gray800,
-            )
+            if (uiState.isInitialLoading) {
+                PassCardDetailTitleSkeleton()
+            } else {
+                Text(
+                    text = "${uiState.userName}님의 합격을 축하드려요!",
+                    style = HapHapTheme.typography.subtitle.b22,
+                    color = HapHapTheme.colors.gray800,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
 
-            Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(2.dp))
 
-            Text(
-                text = "기다려온 순간, 진심으로 축하드려요",
-                style = HapHapTheme.typography.body.sb13,
-                color = HapHapTheme.colors.gray400,
-            )
+                Text(
+                    text = "기다려온 순간, 진심으로 축하드려요",
+                    style = HapHapTheme.typography.body.sb13,
+                    color = HapHapTheme.colors.gray400,
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp)
-                    .padding(bottom = 20.dp)
-                    .aspectRatio(296f / 524f)
-                    .drawWithContent {
-                        graphicsLayer.record {
-                            this@drawWithContent.drawContent()
-                        }
-                        drawLayer(graphicsLayer)
-                    }
-                    .clip(RoundedCornerShape(18.dp))
-            ) {
-                UrlImage(
-                    url = uiState.backgroundImageUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    crossfade = false,
-                    onSuccess = onBackgroundLoaded,
-                    modifier = Modifier.fillMaxSize(),
-                )
-
-                Column(
+            if (uiState.isInitialLoading || uiState.isCardLoading) {
+                PassCardDetailCardSkeleton()
+            } else {
+                Box(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(start = 22.dp, end = 22.dp, top = 26.dp),
-                    horizontalAlignment = Alignment.Start,
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp)
+                        .padding(bottom = 20.dp)
+                        .aspectRatio(296f / 524f)
+                        .drawWithContent {
+                            graphicsLayer.record {
+                                this@drawWithContent.drawContent()
+                            }
+                            drawLayer(graphicsLayer)
+                        }
+                        .clip(RoundedCornerShape(18.dp))
                 ) {
                     UrlImage(
-                        url = uiState.logoUrl,
+                        url = uiState.backgroundImageUrl,
                         contentDescription = null,
-                        contentScale = ContentScale.Fit,
+                        contentScale = ContentScale.Crop,
                         crossfade = false,
-                        onSuccess = onLogoLoaded,
-                        modifier = Modifier.height(44.dp),
+                        onSuccess = onBackgroundLoaded,
+                        modifier = Modifier.fillMaxSize(),
                     )
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(start = 22.dp, end = 22.dp, top = 26.dp),
+                        horizontalAlignment = Alignment.Start,
+                    ) {
+                        UrlImage(
+                            url = uiState.logoUrl,
+                            contentDescription = null,
+                            contentScale = ContentScale.Fit,
+                            crossfade = false,
+                            onSuccess = onLogoLoaded,
+                            modifier = Modifier.height(44.dp),
+                        )
 
-                    Text(
-                        text = "${uiState.companyName} ${uiState.recruitName}",
-                        style = HapHapTheme.typography.body.b18,
-                        color = HapHapTheme.colors.primary100,
-                        textAlign = TextAlign.Start,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Text(
+                            text = "${uiState.companyName} ${uiState.recruitName}",
+                            style = HapHapTheme.typography.body.b18,
+                            color = HapHapTheme.colors.primary100,
+                            textAlign = TextAlign.Start,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
         }
@@ -235,6 +254,41 @@ private fun PassCardDetailScreenPreview() {
                 companyName = "카카오",
                 logoUrl = "",
                 backgroundImageUrl = "",
+                isInitialLoading = false,
+            ),
+            onBackClick = {},
+            onHomeClick = {},
+            onBackgroundLoaded = {},
+            onLogoLoaded = {},
+            onSaveClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PassCardDetailScreenInitialLoadingPreview() {
+    HapHapTheme {
+        PassCardDetailScreen(
+            uiState = PassCardDetailContract.State(),
+            onBackClick = {},
+            onHomeClick = {},
+            onBackgroundLoaded = {},
+            onLogoLoaded = {},
+            onSaveClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PassCardDetailScreenCardLoadingPreview() {
+    HapHapTheme {
+        PassCardDetailScreen(
+            uiState = PassCardDetailContract.State(
+                userName = "박연수",
+                isInitialLoading = false,
+                isCardLoading = true,
             ),
             onBackClick = {},
             onHomeClick = {},

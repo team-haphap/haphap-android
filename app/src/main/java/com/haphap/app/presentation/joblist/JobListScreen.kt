@@ -22,12 +22,17 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.core.designsystem.component.card.HapHapCard
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
+import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.data.model.list.JobItemModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
+import com.haphap.app.presentation.common.component.HapHapCategoryChipListSkeleton
 import com.haphap.app.presentation.joblist.component.IconEmptyComponent
+import com.haphap.app.presentation.joblist.component.skeleton.JobListGridSkeleton
 import kotlinx.collections.immutable.persistentListOf
+
+private val jobListChipSkeletonWidths = persistentListOf(36.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp)
 
 @Composable
 fun JobListRoute(
@@ -69,28 +74,47 @@ private fun JobListScreen(
             .background(color = HapHapTheme.colors.white)
             .padding(top = 10.dp),
     ) {
-        HapHapSearchBar(
-            placeholder = "공고명을 검색해보세요!",
-            onSearchBarClick = onSearchBarClick,
-            modifier = Modifier.padding(horizontal = 20.dp)
-        )
+        if (uiState.isInitialLoading) {
+            HapHapSkeletonSearchBar(
+                modifier = Modifier.padding(horizontal = 20.dp),
+            )
+        } else {
+            HapHapSearchBar(
+                placeholder = "공고명을 검색해보세요!",
+                onSearchBarClick = onSearchBarClick,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+        }
 
         Spacer(modifier = Modifier.height(22.dp))
 
-        HapHapCategoryChipList(
-            chipList = uiState.categoryChipState.chipList,
-            selectedChips = uiState.categoryChipState.selectedChips,
-            onFilterClick = onFilterClick,
-        )
+        if (uiState.isInitialLoading) {
+            HapHapCategoryChipListSkeleton(
+                chipWidths = jobListChipSkeletonWidths,
+            )
+        } else {
+            HapHapCategoryChipList(
+                chipList = uiState.categoryChipState.chipList,
+                selectedChips = uiState.categoryChipState.selectedChips,
+                onFilterClick = onFilterClick,
+            )
+        }
 
         Spacer(modifier = Modifier.height(10.dp))
 
         when (uiState.jobListUiState) {
+            JobListUiState.Idle, JobListUiState.Loading -> {
+                JobListGridSkeleton(
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                )
+            }
+
             JobListUiState.Success -> {
                 LazyVerticalGrid(
                     columns = Fixed(2),
+                    modifier = Modifier.padding(horizontal = 20.dp),
                     state = gridState,
-                    contentPadding = PaddingValues(vertical = 2.dp, horizontal = 20.dp),
+                    contentPadding = PaddingValues(bottom = 74.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
@@ -119,12 +143,10 @@ private fun JobListScreen(
                 )
             }
 
-            is JobListUiState.Failure, JobListUiState.Idle, JobListUiState.Loading -> {}
-
+            is JobListUiState.Failure -> {}
         }
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable
@@ -169,7 +191,39 @@ private fun JobListScreenPreview() {
                         title = "카카오",
                         content = "공고 설명",
                     ),
-                )
+                ),
+                jobListUiState = JobListUiState.Success,
+            ),
+            gridState = rememberLazyGridState(),
+            onSearchBarClick = {},
+            onFilterClick = {},
+            onCardClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun JobListScreenInitialLoadingPreview() {
+    HapHapTheme {
+        JobListScreen(
+            uiState = JobListContract.State(),
+            gridState = rememberLazyGridState(),
+            onSearchBarClick = {},
+            onFilterClick = {},
+            onCardClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun JobListScreenFilterLoadingPreview() {
+    HapHapTheme {
+        JobListScreen(
+            uiState = JobListContract.State(
+                jobListUiState = JobListUiState.Loading,
+                isInitialLoading = false,
             ),
             gridState = rememberLazyGridState(),
             onSearchBarClick = {},

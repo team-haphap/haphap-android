@@ -54,11 +54,19 @@ class PassCardDetailViewModel @Inject constructor(
                             logoUrl = model.logoUrl,
                             backgroundImageUrl = model.backgroundImageUrl,
                             stageName = model.stageName,
+                            isInitialLoading = false,
+                            isCardLoading = false,
                         )
                     }
                 }
                 .onFailure { error ->
                     Timber.e("$error 합격카드 상세 조회에 실패했습니다")
+                    _uiState.update {
+                        it.copy(
+                            isInitialLoading = false,
+                            isCardLoading = false,
+                        )
+                    }
                 }
         }
     }
