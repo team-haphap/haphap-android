@@ -18,9 +18,7 @@ fun PassCardDetailTitleSkeleton(
 ) {
     Column(
         modifier = modifier.padding(
-            start = 20.dp,
             top = 6.dp,
-            end = 20.dp,
             bottom = 3.dp,
         ),
     ) {
