@@ -6,6 +6,7 @@ import com.haphap.app.data.repository.api.joblist.JobListRepository
 import com.haphap.app.presentation.common.state.CategoryChipState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,6 +26,7 @@ class JobListViewModel @Inject constructor(
 
     private val _sideEffect = Channel<JobListContract.SideEffect>(Channel.BUFFERED)
     val sideEffect = _sideEffect.receiveAsFlow()
+    private var jobListJob: Job? = null
 
     init {
         getJobList()
@@ -61,26 +63,34 @@ class JobListViewModel @Inject constructor(
         }
     }
 
-    fun getJobList() = viewModelScope.launch {
-        _uiState.update { it.copy(jobListUiState = JobListUiState.Loading) }
-        val category = _uiState.value.categoryChipState.queryCategoryList
-        jobListRepository.getJobList(category = category)
-            .onSuccess { result ->
-                _uiState.update {
-                    it.copy(
-                        jobList = result.toImmutableList(),
-                        jobListUiState = if (result.isEmpty()) {
-                            JobListUiState.Empty
-                        } else {
-                            JobListUiState.Success
-                        }
-                    )
+    fun getJobList() {
+        jobListJob?.cancel()
+        jobListJob = viewModelScope.launch {
+            _uiState.update { it.copy(jobListUiState = JobListUiState.Loading) }
+            val category = _uiState.value.categoryChipState.queryCategoryList
+            jobListRepository.getJobList(category = category)
+                .onSuccess { result ->
+                    _uiState.update {
+                        it.copy(
+                            jobList = result.toImmutableList(),
+                            jobListUiState = if (result.isEmpty()) {
+                                JobListUiState.Empty
+                            } else {
+                                JobListUiState.Success
+                            },
+                            isInitialLoading = false,
+                        )
+                    }
                 }
-            }
-            .onFailure { error ->
-                Timber.e("$error 공고 리스트 조회에 실패했습니다.")
-                _uiState.update { it.copy(jobListUiState = JobListUiState.Failure("$error")) }
-            }
+                .onFailure { error ->
+                    Timber.e("$error 공고 리스트 조회에 실패했습니다.")
+                    _uiState.update {
+                        it.copy(
+                            jobListUiState = JobListUiState.Failure(msg = "$error"),
+                            isInitialLoading = false,
+                        )
+                    }
+                }
+        }
     }
-
 }

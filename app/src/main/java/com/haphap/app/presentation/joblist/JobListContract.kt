@@ -14,6 +14,7 @@ sealed interface JobListContract {
         val jobList: ImmutableList<JobItemModel> = persistentListOf(),
         val jobListUiState: JobListUiState = JobListUiState.Idle,
         val isFilterBottomSheetVisible: Boolean = false,
+        val isInitialLoading: Boolean = true,
     )
 
     sealed interface SideEffect {

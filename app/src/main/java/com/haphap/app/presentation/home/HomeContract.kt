@@ -19,6 +19,11 @@ sealed interface HomeContract {
         val popularJobCardList: ImmutableList<PopularJobCardModel> = persistentListOf(),
         val isPopularJobError: Boolean = false,
         val isFilterBottomSheetVisible: Boolean = false,
+        val isInitialLoading: Boolean = true,
+        val isBannerLoading: Boolean = true,
+        val isRecentJobLoading: Boolean = true,
+        val isPopularJobLoading: Boolean = true,
+        val isPopularJobCardLoading: Boolean = false,
     )
 
     sealed interface SideEffect {
