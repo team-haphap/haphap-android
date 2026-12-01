@@ -1,6 +1,7 @@
 package com.haphap.app.presentation.passcertification.detail.component
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,11 +34,10 @@ import com.haphap.app.presentation.passcertification.model.PassCertificationImag
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
-private const val MaxImageCount = 3
-
 @Composable
 fun PassCertificationAddImageSection(
     images: ImmutableList<PassCertificationImageModel>,
+    maxImageCount: Int,
     onAddImageClick: () -> Unit,
     onDeleteImageClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -57,7 +57,7 @@ fun PassCertificationAddImageSection(
             )
 
             Text(
-                text = "$validImageCount/$MaxImageCount",
+                text = "$validImageCount/$maxImageCount",
                 style = HapHapTheme.typography.body.b14,
                 color = HapHapTheme.colors.gray600,
             )
@@ -73,7 +73,7 @@ fun PassCertificationAddImageSection(
                 )
             }
 
-            if (images.size < MaxImageCount) {
+            if (images.size < maxImageCount) {
                 PassCertificationAddImageButton(onClick = onAddImageClick)
             }
         }
@@ -81,7 +81,7 @@ fun PassCertificationAddImageSection(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "최대 3장, 이미지당 10MB까지 가능해요.\n반려된 이미지가 한달동안 수정되지 않으면 등록이 취소돼요.",
+            text = "최대 ${maxImageCount}장, 이미지당 10MB까지 가능해요.\n반려된 이미지가 한달동안 수정되지 않으면 등록이 취소돼요.",
             style = HapHapTheme.typography.caption.m12,
             color = HapHapTheme.colors.gray300,
         )
@@ -94,11 +94,18 @@ private fun PassCertificationAddedImage(
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val shape = RoundedCornerShape(6.dp)
+
     Box(
         modifier = modifier
             .size(100.dp)
-            .clip(shape = RoundedCornerShape(6.dp))
-            .background(color = HapHapTheme.colors.white),
+            .clip(shape = shape)
+            .background(color = HapHapTheme.colors.white)
+            .border(
+                width = 1.dp,
+                color = HapHapTheme.colors.gray200,
+                shape = shape,
+            ),
     ) {
         UrlImage(
             url = image.uri,
@@ -108,23 +115,32 @@ private fun PassCertificationAddedImage(
         )
 
         if (image.isError) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(color = HapHapTheme.colors.grayBg),
+            )
+
             Icon(
-                imageVector = ImageVector.vectorResource(id = R.drawable.ic_alert_red_20),
+                imageVector = ImageVector.vectorResource(id = R.drawable.ic_alert_red_48),
                 contentDescription = null,
                 tint = Color.Unspecified,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(48.dp),
+                modifier = Modifier.align(Alignment.Center),
             )
-        } else {
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .size(32.dp)
+                .noRippleClickable(onClick = onDeleteClick),
+            contentAlignment = Alignment.TopEnd,
+        ) {
             Icon(
                 imageVector = ImageVector.vectorResource(id = R.drawable.ic_delete_circle_17),
                 contentDescription = null,
                 tint = Color.Unspecified,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(top = 3.dp, end = 2.dp)
-                    .noRippleClickable(onClick = onDeleteClick),
+                modifier = Modifier.padding(top = 3.dp, end = 2.dp),
             )
         }
     }
@@ -177,6 +193,7 @@ private fun PassCertificationAddImageSectionPreview() {
         ) {
             PassCertificationAddImageSection(
                 images = persistentListOf(),
+                maxImageCount = 3,
                 onAddImageClick = {},
                 onDeleteImageClick = {},
             )
@@ -186,6 +203,7 @@ private fun PassCertificationAddImageSectionPreview() {
                     PassCertificationImageModel(uri = ""),
                     PassCertificationImageModel(uri = ""),
                 ),
+                maxImageCount = 3,
                 onAddImageClick = {},
                 onDeleteImageClick = {},
             )
@@ -194,6 +212,7 @@ private fun PassCertificationAddImageSectionPreview() {
                 images = persistentListOf(
                     PassCertificationImageModel(uri = "", isError = true),
                 ),
+                maxImageCount = 3,
                 onAddImageClick = {},
                 onDeleteImageClick = {},
             )

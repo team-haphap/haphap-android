@@ -19,6 +19,7 @@ fun VerificationItemResponseDto.toDetailModel(): PassCertificationDetailModel =
         title = postingTitle,
         stageName = stageName,
         submittedDate = submittedAt?.toTimeFormat(pattern = "yyyy.MM.dd.").orEmpty(),
+        rejectReason = rejectReason.orEmpty(),
         imageUrls = submittedImageUrls.toImmutableList(),
     )
 
