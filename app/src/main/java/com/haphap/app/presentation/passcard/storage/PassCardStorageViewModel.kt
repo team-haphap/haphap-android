@@ -32,6 +32,13 @@ class PassCardStorageViewModel @Inject constructor(
         fetchPassCards()
     }
 
+    fun onRefresh() {
+        if (_uiState.value.isRefreshing) return
+
+        _uiState.update { it.copy(isRefreshing = true) }
+        fetchPassCards()
+    }
+
     private fun fetchPassCards() {
         viewModelScope.launch {
             passCardRepository.getPassCardStorage()
@@ -46,6 +53,7 @@ class PassCardStorageViewModel @Inject constructor(
                 .onFailure { error ->
                     Timber.e("$error 합격카드 보관함 조회에 실패했습니다")
                 }
+            _uiState.update { it.copy(isRefreshing = false) }
         }
     }
 

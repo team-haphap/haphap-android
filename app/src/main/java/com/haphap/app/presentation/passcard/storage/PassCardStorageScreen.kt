@@ -30,6 +30,10 @@ import com.haphap.app.presentation.passcard.storage.component.PassCardStorageEmp
 import com.haphap.app.presentation.passcard.storage.component.PassCardStorageItem
 import com.haphap.app.presentation.passcard.storage.component.PassCardStorageTopBar
 import kotlinx.collections.immutable.persistentListOf
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun PassCardStorageRoute(
@@ -59,6 +63,7 @@ fun PassCardStorageRoute(
         onBackClick = viewModel::onBackClick,
         onRegisterClick = viewModel::onRegisterClick,
         onPassCardClick = viewModel::onPassCardClick,
+        onRefresh = viewModel::onRefresh,
         modifier = modifier,
     )
 }
@@ -69,6 +74,7 @@ fun PassCardStorageScreen(
     onBackClick: () -> Unit,
     onRegisterClick: () -> Unit,
     onPassCardClick: (Int) -> Unit,
+    onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -96,25 +102,40 @@ fun PassCardStorageScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            if (uiState.isLoaded && uiState.passCardStorageList.isEmpty()) {
-                Spacer(modifier = Modifier.height(101.dp))
-
-                PassCardStorageEmptyComponent(onRegisterClick = onRegisterClick)
-            } else {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    items(
-                        items = uiState.passCardStorageList,
-                        key = { it.id }
+            HapHapPullToRefreshBox(
+                isRefreshing = uiState.isRefreshing,
+                onRefresh = onRefresh,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+            ) {
+                if (uiState.isLoaded && uiState.passCardStorageList.isEmpty()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState()),
                     ) {
-                        PassCardStorageItem(
-                            imageUrl = it.imageUrl,
-                            companyName = it.companyName,
-                            category = it.category,
-                            title = it.title,
-                            onItemClick = { onPassCardClick(it.id) },
-                        )
+                        Spacer(modifier = Modifier.height(101.dp))
+
+                        PassCardStorageEmptyComponent(onRegisterClick = onRegisterClick)
+                    }
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        items(
+                            items = uiState.passCardStorageList,
+                            key = { it.id }
+                        ) {
+                            PassCardStorageItem(
+                                imageUrl = it.imageUrl,
+                                companyName = it.companyName,
+                                category = it.category,
+                                title = it.title,
+                                onItemClick = { onPassCardClick(it.id) },
+                            )
+                        }
                     }
                 }
             }
@@ -148,6 +169,7 @@ private fun PassCardStorageScreenPreview() {
             onBackClick = {},
             onRegisterClick = {},
             onPassCardClick = {},
+            onRefresh = {},
         )
     }
 }
