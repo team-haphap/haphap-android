@@ -1,20 +1,12 @@
 package com.haphap.app.core.designsystem.component.skeleton
 
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 
@@ -32,32 +24,4 @@ fun HapHapSkeletonOutlinedBox(
         ),
         content = content,
     )
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun HapHapSkeletonOutlinedBoxPreview() {
-    HapHapTheme {
-        Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            HapHapSkeletonOutlinedBox(
-                modifier = Modifier.size(width = 155.dp, height = 74.dp),
-            )
-
-            HapHapSkeletonOutlinedBox(
-                modifier = Modifier.size(width = 289.dp, height = 88.dp),
-                shape = RoundedCornerShape(12.dp),
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    HapHapSkeletonBox(Modifier.size(width = 163.dp, height = 12.dp))
-
-                    Spacer(Modifier.height(8.dp))
-
-                    HapHapSkeletonBox(Modifier.size(width = 73.dp, height = 9.dp))
-                }
-            }
-        }
-    }
 }

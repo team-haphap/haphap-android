@@ -6,10 +6,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonBox
-import com.haphap.app.core.designsystem.theme.HapHapTheme
 
 @Composable
 fun HomeBottomBannerSkeleton(
@@ -22,12 +20,4 @@ fun HomeBottomBannerSkeleton(
             .height(107.dp),
         shape = RoundedCornerShape(8.dp),
     )
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun HomeBottomBannerSkeletonPreview() {
-    HapHapTheme {
-        HomeBottomBannerSkeleton()
-    }
 }
