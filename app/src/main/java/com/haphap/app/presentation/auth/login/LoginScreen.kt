@@ -3,6 +3,7 @@ package com.haphap.app.presentation.auth.login
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -96,11 +97,14 @@ fun LoginScreen(
 ) {
     when (uiState.loginUiState) {
         LoginUiState.Loading, LoginUiState.Success -> {
-            HapHapCircularProgressIndicator(
+            Box(
                 modifier = modifier
                     .fillMaxSize()
                     .background(HapHapTheme.colors.white),
-            )
+                contentAlignment = Alignment.Center,
+            ) {
+                HapHapCircularProgressIndicator()
+            }
         }
         LoginUiState.Idle, LoginUiState.Failure -> {
             Column(
