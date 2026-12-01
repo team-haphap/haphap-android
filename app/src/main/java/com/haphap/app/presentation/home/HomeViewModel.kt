@@ -138,12 +138,12 @@ class HomeViewModel @Inject constructor(
 
     fun applyFilter(chipState: CategoryChipState) {
         val currentState = _uiState.value
-        val shouldFetch = currentState.categoryChipState.selectedChips != chipState.selectedChips ||
-            currentState.isPopularJobError
+        val isChanged = !currentState.categoryChipState.hasSameSelection(chipState)
+        val shouldFetch = isChanged || currentState.isPopularJobError
 
         _uiState.update {
             it.copy(
-                categoryChipState = chipState,
+                categoryChipState = if (isChanged) chipState else it.categoryChipState,
                 isFilterBottomSheetVisible = false,
                 isPopularJobCardLoading = it.isPopularJobCardLoading || shouldFetch,
             )

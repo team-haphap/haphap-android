@@ -49,12 +49,12 @@ class JobListViewModel @Inject constructor(
 
     fun applyFilter(chipState: CategoryChipState) {
         val currentState = _uiState.value
-        val shouldFetch = currentState.categoryChipState.selectedChips != chipState.selectedChips ||
-            currentState.jobListUiState is JobListUiState.Failure
+        val isChanged = !currentState.categoryChipState.hasSameSelection(chipState)
+        val shouldFetch = isChanged || currentState.jobListUiState is JobListUiState.Failure
 
         _uiState.update {
             it.copy(
-                categoryChipState = chipState,
+                categoryChipState = if (isChanged) chipState else it.categoryChipState,
                 isFilterBottomSheetVisible = false,
             )
         }

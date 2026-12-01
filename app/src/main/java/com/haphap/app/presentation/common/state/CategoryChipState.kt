@@ -43,6 +43,9 @@ data class CategoryChipState(
             }
         )
 
+    fun hasSameSelection(other: CategoryChipState): Boolean =
+        selectedChips.toSet() == other.selectedChips.toSet()
+
     fun reset(): CategoryChipState = copy(selectedChips = persistentListOf(ALL_CATEGORY))
 
     companion object {
