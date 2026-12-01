@@ -52,7 +52,6 @@ class JobListViewModel @Inject constructor(
             it.copy(
                 categoryChipState = chipState,
                 isFilterBottomSheetVisible = false,
-                isFilterApplied = true,
             )
         }
         if (isChanged) getJobList()

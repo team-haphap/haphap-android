@@ -127,7 +127,6 @@ class HomeViewModel @Inject constructor(
             it.copy(
                 categoryChipState = chipState,
                 isFilterBottomSheetVisible = false,
-                isFilterApplied = true,
             )
         }
         if (isChanged) fetchPopularPostings()

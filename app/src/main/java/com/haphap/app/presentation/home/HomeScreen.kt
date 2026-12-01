@@ -195,8 +195,7 @@ private fun HomeScreen(
                         onFilterClick = onFilterClick,
                         onFilterIconClick = onFilterIconClick,
                         onPopularCardClick = onPopularCardClick,
-                        appliedFilterCount = uiState.categoryChipState.selectedChips.size
-                            .takeIf { uiState.isFilterApplied },
+                        appliedFilterCount = uiState.categoryChipState.appliedFilterCount,
                     )
                 }
 

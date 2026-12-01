@@ -109,8 +109,7 @@ private fun JobListScreen(
             selectedChips = uiState.categoryChipState.selectedChips,
             onFilterClick = onFilterClick,
             onIconFilterClick = onFilterIconClick,
-            appliedFilterCount = uiState.categoryChipState.selectedChips.size
-                .takeIf { uiState.isFilterApplied },
+            appliedFilterCount = uiState.categoryChipState.appliedFilterCount,
         )
 
         Spacer(modifier = Modifier.height(10.dp))

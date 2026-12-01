@@ -17,6 +17,9 @@ data class CategoryChipState(
     val isAllSelected: Boolean
         get() = selectedChips.isAllSelected()
 
+    val appliedFilterCount: Int?
+        get() = selectedChips.size.takeUnless { isAllSelected }
+
     val orderedSelectedChips: List<String>
         get() = chipList.map { it.category }.filter { it in selectedChips }
 

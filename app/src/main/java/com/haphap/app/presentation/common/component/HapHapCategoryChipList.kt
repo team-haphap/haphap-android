@@ -111,7 +111,7 @@ private fun HapHapCategoryChipListPreview() {
             onFilterClick = { category ->
                 categoryChipState = categoryChipState.toggle(category)
             },
-            appliedFilterCount = categoryChipState.selectedChips.size,
+            appliedFilterCount = categoryChipState.appliedFilterCount,
         )
     }
 }
