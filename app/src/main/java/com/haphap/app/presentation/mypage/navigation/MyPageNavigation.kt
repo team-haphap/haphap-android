@@ -40,7 +40,7 @@ fun NavGraphBuilder.myPageGraph(
             navigateToJobDetail = navController::navigateToJobDetail,
             navigateToProfile = navController::navigateToProfile,
             navigateToPassCertification = navController::navigateToPassCertification,
-            navigateToPassCardDetail = { id -> navController.navigateToPassCardDetail(id) },
+            navigateToPassCardDetail = navController::navigateToPassCardDetail,
             navigateToPassCardStorage = navController::navigateToPassCardStorage,
             navigateToMyApplication = navController::navigateToMyApplication,
             navigateToScrapList = navController::navigateToScrapList,
