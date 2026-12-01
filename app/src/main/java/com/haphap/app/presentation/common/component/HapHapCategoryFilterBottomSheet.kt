@@ -22,8 +22,8 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +40,7 @@ import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.presentation.common.state.CategoryChipState
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.launch
 
 /**
@@ -47,6 +48,7 @@ import kotlinx.coroutines.launch
  *
  * 시트 안에서 고른 값은 [적용하기]를 눌렀을 때만 [onApplyClick]으로 전달되고,
  * 닫기 버튼 / 바깥 영역 탭 / 아래로 끌어내리기로 닫으면 버려집니다.
+ * 화면 회전 등 구성 변경 시에는 시트에서 고르던 값이 유지됩니다.
  *
  * @param appliedChipState 현재 화면에 적용되어 있는 칩 상태. 시트를 열 때 이 값으로 시작합니다.
  * @param onDismissRequest 적용 없이 시트가 닫힐 때 호출되는 콜백
@@ -62,7 +64,8 @@ fun HapHapCategoryFilterBottomSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val coroutineScope = rememberCoroutineScope()
-    var draftChipState by remember { mutableStateOf(appliedChipState) }
+    var draftSelectedChips by rememberSaveable { mutableStateOf(appliedChipState.selectedChips.toList()) }
+    val draftChipState = appliedChipState.copy(selectedChips = draftSelectedChips.toPersistentList())
 
     val hideAndThen: (() -> Unit) -> Unit = { action ->
         coroutineScope.launch { sheetState.hide() }.invokeOnCompletion {
@@ -81,9 +84,9 @@ fun HapHapCategoryFilterBottomSheet(
     ) {
         CategoryFilterBottomSheetContent(
             chipState = draftChipState,
-            onChipClick = { draftChipState = draftChipState.toggle(it) },
+            onChipClick = { draftSelectedChips = draftChipState.toggle(it).selectedChips.toList() },
             onCloseClick = { hideAndThen(onDismissRequest) },
-            onResetClick = { draftChipState = draftChipState.reset() },
+            onResetClick = { draftSelectedChips = draftChipState.reset().selectedChips.toList() },
             onApplyClick = { hideAndThen { onApplyClick(draftChipState) } },
         )
     }
