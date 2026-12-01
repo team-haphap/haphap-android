@@ -18,9 +18,11 @@ sealed interface PassCardDetailContract {
         val selectedChip: Int = 0,
         val isBackgroundLoaded: Boolean = false,
         val isLogoLoaded: Boolean = false,
+        val isInitialLoading: Boolean = true,
+        val isCardLoading: Boolean = false,
     ) {
         val isSaveEnabled: Boolean
-            get() = isBackgroundLoaded && isLogoLoaded
+            get() = isBackgroundLoaded && isLogoLoaded && !isCardLoading
     }
 
     sealed class SideEffect {
