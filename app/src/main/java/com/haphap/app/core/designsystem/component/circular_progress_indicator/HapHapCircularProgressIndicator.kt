@@ -1,5 +1,6 @@
 package com.haphap.app.core.designsystem.component.circular_progress_indicator
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
@@ -13,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 
 private val IndicatorSize = 50.dp
+private val IndicatorPadding = 4.dp
 private val IndicatorStrokeWidth = 5.dp
 
 /**
@@ -27,6 +29,7 @@ fun HapHapCircularProgressIndicator(
     CircularProgressIndicator(
         modifier = modifier
             .size(IndicatorSize)
+            .padding(IndicatorPadding)
             .drawBehind {
                 val stroke = IndicatorStrokeWidth.toPx()
                 drawCircle(
