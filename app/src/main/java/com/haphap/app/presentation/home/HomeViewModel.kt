@@ -137,15 +137,18 @@ class HomeViewModel @Inject constructor(
     }
 
     fun applyFilter(chipState: CategoryChipState) {
-        val isChanged = _uiState.value.categoryChipState.selectedChips != chipState.selectedChips
+        val currentState = _uiState.value
+        val shouldFetch = currentState.categoryChipState.selectedChips != chipState.selectedChips ||
+            currentState.isPopularJobError
 
         _uiState.update {
             it.copy(
                 categoryChipState = chipState,
                 isFilterBottomSheetVisible = false,
+                isPopularJobCardLoading = it.isPopularJobCardLoading || shouldFetch,
             )
         }
-        if (isChanged) fetchPopularPostings()
+        if (shouldFetch) fetchPopularPostings()
 
         viewModelScope.launch {
             _sideEffect.send(HomeContract.SideEffect.ShowToast(chipState.appliedToastMessage))

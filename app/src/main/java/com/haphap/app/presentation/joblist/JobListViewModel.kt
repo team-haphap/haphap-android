@@ -48,7 +48,9 @@ class JobListViewModel @Inject constructor(
     }
 
     fun applyFilter(chipState: CategoryChipState) {
-        val isChanged = _uiState.value.categoryChipState.selectedChips != chipState.selectedChips
+        val currentState = _uiState.value
+        val shouldFetch = currentState.categoryChipState.selectedChips != chipState.selectedChips ||
+            currentState.jobListUiState is JobListUiState.Failure
 
         _uiState.update {
             it.copy(
@@ -56,7 +58,7 @@ class JobListViewModel @Inject constructor(
                 isFilterBottomSheetVisible = false,
             )
         }
-        if (isChanged) getJobList()
+        if (shouldFetch) getJobList()
 
         viewModelScope.launch {
             _sideEffect.send(JobListContract.SideEffect.ShowToast(chipState.appliedToastMessage))
