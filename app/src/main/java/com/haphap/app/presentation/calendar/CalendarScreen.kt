@@ -73,7 +73,7 @@ private fun CalendarScreen(
     ) {
         HapHapCustomCalendar(
             selectedDate = uiState.selectedDate,
-            calendarModel = uiState.calendarModel,
+            calendarByMonth = uiState.calendarByMonth,
             onClick = onCalendarDateClick,
             onMonthChange = onCalendarMonthChange,
         )

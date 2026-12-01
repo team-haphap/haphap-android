@@ -21,7 +21,9 @@ import com.haphap.app.core.designsystem.component.bottomsheet.HapHapDateBottomSh
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.calendar.CalendarModel
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
@@ -30,7 +32,7 @@ import java.time.temporal.ChronoUnit
 @Composable
 fun HapHapCustomCalendar(
     selectedDate: LocalDate?,
-    calendarModel: ImmutableList<CalendarModel>,
+    calendarByMonth: ImmutableMap<YearMonth, ImmutableList<CalendarModel>>,
     onClick: (LocalDate) -> Unit,
     onMonthChange: (YearMonth) -> Unit,
     modifier: Modifier = Modifier,
@@ -79,7 +81,7 @@ fun HapHapCustomCalendar(
             CalendarGrid(
                 yearMonth = yearMonth,
                 selectedDate = selectedDate,
-                calendarModel = calendarModel,
+                calendarModel = calendarByMonth[yearMonth] ?: persistentListOf(),
                 onClick = onClick,
             )
         }
@@ -120,7 +122,7 @@ private fun HapHapCustomCalendarPreview() {
         ) {
             HapHapCustomCalendar(
                 selectedDate = null,
-                calendarModel = persistentListOf(),
+                calendarByMonth = persistentMapOf(),
                 onClick = {},
                 onMonthChange = {},
             )
