@@ -16,9 +16,9 @@ fun PassCardDetailCardSkeleton(
     HapHapSkeletonBox(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .padding(bottom = 24.dp)
-            .aspectRatio(320f / 440f),
-        shape = RoundedCornerShape(20.dp),
+            .padding(horizontal = 12.dp)
+            .padding(bottom = 20.dp)
+            .aspectRatio(296f / 524f),
+        shape = RoundedCornerShape(18.dp),
     )
 }
