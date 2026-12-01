@@ -58,8 +58,6 @@ class PassCardDetailViewModel @Inject constructor(
                             stageName = model.stageName,
                             chipList = model.stages.toImmutableList(),
                             selectedChip = model.id,
-                            isBackgroundLoaded = it.isBackgroundLoaded && it.backgroundImageUrl == model.backgroundImageUrl,
-                            isLogoLoaded = it.isLogoLoaded && it.logoUrl == model.logoUrl,
                             isInitialLoading = false,
                             isCardLoading = false,
                         )
@@ -106,7 +104,13 @@ class PassCardDetailViewModel @Inject constructor(
             _uiState.update { it.copy(isCardLoading = false) }
             return
         }
-        _uiState.update { it.copy(isCardLoading = true) }
+        _uiState.update {
+            it.copy(
+                isBackgroundLoaded = false,
+                isLogoLoaded = false,
+                isCardLoading = true,
+            )
+        }
         fetchCardInfo(stageId)
     }
 
