@@ -30,7 +30,6 @@ import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.extensions.dashedBorder
 import com.haphap.app.core.extensions.noRippleClickable
-import com.haphap.app.presentation.passcertification.model.MAX_CERTIFICATION_IMAGE_COUNT
 import com.haphap.app.presentation.passcertification.model.PassCertificationImageModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -38,6 +37,7 @@ import kotlinx.collections.immutable.persistentListOf
 @Composable
 fun PassCertificationAddImageSection(
     images: ImmutableList<PassCertificationImageModel>,
+    maxImageCount: Int,
     onAddImageClick: () -> Unit,
     onDeleteImageClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -57,7 +57,7 @@ fun PassCertificationAddImageSection(
             )
 
             Text(
-                text = "$validImageCount/$MAX_CERTIFICATION_IMAGE_COUNT",
+                text = "$validImageCount/$maxImageCount",
                 style = HapHapTheme.typography.body.b14,
                 color = HapHapTheme.colors.gray600,
             )
@@ -73,7 +73,7 @@ fun PassCertificationAddImageSection(
                 )
             }
 
-            if (images.size < MAX_CERTIFICATION_IMAGE_COUNT) {
+            if (images.size < maxImageCount) {
                 PassCertificationAddImageButton(onClick = onAddImageClick)
             }
         }
@@ -81,7 +81,7 @@ fun PassCertificationAddImageSection(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "최대 3장, 이미지당 10MB까지 가능해요.\n반려된 이미지가 한달동안 수정되지 않으면 등록이 취소돼요.",
+            text = "최대 ${maxImageCount}장, 이미지당 10MB까지 가능해요.\n반려된 이미지가 한달동안 수정되지 않으면 등록이 취소돼요.",
             style = HapHapTheme.typography.caption.m12,
             color = HapHapTheme.colors.gray300,
         )
@@ -193,6 +193,7 @@ private fun PassCertificationAddImageSectionPreview() {
         ) {
             PassCertificationAddImageSection(
                 images = persistentListOf(),
+                maxImageCount = 3,
                 onAddImageClick = {},
                 onDeleteImageClick = {},
             )
@@ -202,6 +203,7 @@ private fun PassCertificationAddImageSectionPreview() {
                     PassCertificationImageModel(uri = ""),
                     PassCertificationImageModel(uri = ""),
                 ),
+                maxImageCount = 3,
                 onAddImageClick = {},
                 onDeleteImageClick = {},
             )
@@ -210,6 +212,7 @@ private fun PassCertificationAddImageSectionPreview() {
                 images = persistentListOf(
                     PassCertificationImageModel(uri = "", isError = true),
                 ),
+                maxImageCount = 3,
                 onAddImageClick = {},
                 onDeleteImageClick = {},
             )

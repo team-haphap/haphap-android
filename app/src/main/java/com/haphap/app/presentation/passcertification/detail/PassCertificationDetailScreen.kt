@@ -87,6 +87,7 @@ fun PassCertificationDetailRoute(
         certification = uiState.certification,
         isResubmitMode = uiState.isResubmitMode,
         newImages = uiState.newImages,
+        maxImageCount = uiState.maxImageCount,
         isResubmitEnabled = uiState.isResubmitEnabled,
         onBackClick = navigateBack,
         onSubmitClick = viewModel::onSubmitClick,
@@ -109,6 +110,7 @@ fun PassCertificationDetailScreen(
     certification: PassCertificationDetailModel,
     isResubmitMode: Boolean,
     newImages: ImmutableList<PassCertificationImageModel>,
+    maxImageCount: Int,
     isResubmitEnabled: Boolean,
     onBackClick: () -> Unit,
     onSubmitClick: () -> Unit,
@@ -177,6 +179,7 @@ fun PassCertificationDetailScreen(
             if (isResubmitMode) {
                 PassCertificationAddImageSection(
                     images = newImages,
+                    maxImageCount = maxImageCount,
                     onAddImageClick = onAddImageClick,
                     onDeleteImageClick = onDeleteImageClick,
                 )
@@ -199,6 +202,7 @@ private fun PassCertificationDetailScreenPreview() {
             certification = previewCertification,
             isResubmitMode = false,
             newImages = persistentListOf(),
+            maxImageCount = 3,
             isResubmitEnabled = false,
             onBackClick = {},
             onSubmitClick = {},
@@ -217,6 +221,7 @@ private fun PassCertificationDetailScreenResubmitPreview() {
             certification = previewCertification,
             isResubmitMode = true,
             newImages = persistentListOf(),
+            maxImageCount = 3,
             isResubmitEnabled = false,
             onBackClick = {},
             onSubmitClick = {},
@@ -238,6 +243,7 @@ private fun PassCertificationDetailScreenResubmitWithImagePreview() {
                 PassCertificationImageModel(uri = "", imageId = 1),
                 PassCertificationImageModel(uri = "", isError = true),
             ),
+            maxImageCount = 3,
             isResubmitEnabled = true,
             onBackClick = {},
             onSubmitClick = {},
