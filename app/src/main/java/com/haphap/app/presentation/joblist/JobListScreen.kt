@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells.Fixed
@@ -12,6 +14,8 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.core.designsystem.component.card.HapHapCard
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -31,11 +36,6 @@ import com.haphap.app.presentation.common.component.HapHapCategoryChipListSkelet
 import com.haphap.app.presentation.joblist.component.IconEmptyComponent
 import com.haphap.app.presentation.joblist.component.skeleton.JobListGridSkeleton
 import kotlinx.collections.immutable.persistentListOf
-import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 
 private val jobListChipSkeletonWidths = persistentListOf(36.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp)
 

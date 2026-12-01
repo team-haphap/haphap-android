@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,14 +21,13 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.passcertification.PassCertificationModel
 import com.haphap.app.presentation.passcertification.component.PassCertificationItem
 import com.haphap.app.presentation.passcertification.component.PassCertificationTopBar
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
-import androidx.compose.foundation.layout.fillMaxWidth
 
 @Composable
 fun PassCertificationRoute(

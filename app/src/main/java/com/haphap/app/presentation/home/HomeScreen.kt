@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.R
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -43,7 +44,6 @@ import com.haphap.app.presentation.home.component.skeleton.HomeBannerSkeleton
 import com.haphap.app.presentation.home.component.skeleton.HomeBottomBannerSkeleton
 import com.haphap.app.presentation.home.component.skeleton.HomePopularJobSectionSkeleton
 import com.haphap.app.presentation.home.component.skeleton.HomeRecentJobSectionSkeleton
-import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 
 @Composable
 fun HomeRoute(

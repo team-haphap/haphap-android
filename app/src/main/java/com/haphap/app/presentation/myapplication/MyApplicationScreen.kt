@@ -3,16 +3,19 @@ package com.haphap.app.presentation.myapplication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,6 +26,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.core.designsystem.component.chip.FilterChipContent
 import com.haphap.app.core.designsystem.component.chip.HapHapFilterChip
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.empty.RegisterEmpty
 import com.haphap.app.core.designsystem.component.topbar.HapHapTextTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -30,10 +34,6 @@ import com.haphap.app.data.model.myapplication.MyApplicationModel
 import com.haphap.app.presentation.myapplication.component.MyApplicationCardItem
 import com.haphap.app.presentation.myapplication.type.MyApplicationFilterType
 import kotlinx.collections.immutable.persistentListOf
-import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun MyApplicationRoute(

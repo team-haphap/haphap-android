@@ -5,9 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
@@ -17,10 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,7 +28,6 @@ private val MaxPullOffset = 116.dp
  * 당기면 콘텐츠가 아래로 밀리고, 생긴 공간에 인디케이터가 나타나는 PullToRefresh.
  * [content]는 반드시 스크롤 가능한 컴포저블(LazyColumn, verticalScroll 등)이어야 한다.
  */
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HapHapPullToRefreshBox(
@@ -89,7 +82,6 @@ fun HapHapPullToRefreshBox(
         }
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable

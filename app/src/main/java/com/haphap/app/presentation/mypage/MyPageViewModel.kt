@@ -7,17 +7,17 @@ import com.haphap.app.presentation.mypage.MyPageContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.mypage.type.PassCertificationType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toPersistentList
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.joinAll
 
 @HiltViewModel
 class MyPageViewModel @Inject constructor(
