@@ -137,6 +137,12 @@ private fun MyPageScreen(
         ) {
             if (uiState.isLoading) {
                 MyPageProfileSkeleton()
+
+                MyPageAnnouncementSkeleton()
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                MyPagePassCertificationSkeleton()
             } else {
                 MyPageProfileSection(
                     profileImageUrl = uiState.profileUrl,
@@ -145,23 +151,15 @@ private fun MyPageScreen(
                     onProfileEditClick = onProfileEditClick,
                     onPointClick = onPointClick,
                 )
-            }
 
-            if (uiState.isLoading) {
-                MyPageAnnouncementSkeleton()
+                if (uiState.hasUpcomingAnnouncement) {
+                    MyPageAnnouncementBanner(
+                        onBannerClick = onAnnouncementClick,
+                    )
 
-                Spacer(modifier = Modifier.height(12.dp))
-            } else if (uiState.hasUpcomingAnnouncement) {
-                MyPageAnnouncementBanner(
-                    onBannerClick = onAnnouncementClick,
-                )
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
 
-                Spacer(modifier = Modifier.height(12.dp))
-            }
-
-            if (uiState.isLoading) {
-                MyPagePassCertificationSkeleton()
-            } else {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -209,25 +207,21 @@ private fun MyPageScreen(
             ) {
                 if (uiState.isLoading) {
                     MyPageMenuSkeletonItem(textWidth = 88.dp)
+
+                    MyPageMenuSkeletonItem(textWidth = 97.dp)
+
+                    MyPageMenuSkeletonItem(textWidth = 114.dp)
                 } else {
                     MyPageMenuItem(
                         text = "내가 찜한 공고",
                         onClick = onBookmarkedJobClick,
                     )
-                }
 
-                if (uiState.isLoading) {
-                    MyPageMenuSkeletonItem(textWidth = 97.dp)
-                } else {
                     MyPageMenuItem(
                         text = "합격카드 보관함",
                         onClick = onPassCardStorageClick,
                     )
-                }
 
-                if (uiState.isLoading) {
-                    MyPageMenuSkeletonItem(textWidth = 114.dp)
-                } else {
                     MyPageMenuItem(
                         text = "내가 작성한 콘텐츠",
                         onClick = onMyContentClick,
