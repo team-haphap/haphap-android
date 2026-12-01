@@ -4,6 +4,7 @@ import com.haphap.app.data.remote.dto.BaseResponse
 import com.haphap.app.data.remote.dto.passcard.PassCardDetailResponseDto
 import com.haphap.app.data.remote.dto.passcard.PassCardStorageResponseDto
 import com.haphap.app.data.remote.dto.passcard.PassCardUnconfirmedResponseDto
+import retrofit2.Response
 
 interface PassCardDataSource {
     suspend fun getPassCardStorage(): BaseResponse<PassCardStorageResponseDto>
@@ -12,5 +13,5 @@ interface PassCardDataSource {
 
     suspend fun getUnconfirmedPassCards(): BaseResponse<PassCardUnconfirmedResponseDto>
 
-    suspend fun patchPassCardConfirm(registrationId: Int)
+    suspend fun patchPassCardConfirm(registrationId: Int): Response<Unit>
 }

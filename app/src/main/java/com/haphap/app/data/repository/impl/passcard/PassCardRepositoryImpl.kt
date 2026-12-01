@@ -9,6 +9,7 @@ import com.haphap.app.data.remote.datasource.api.passcard.PassCardDataSource
 import com.haphap.app.data.remote.dto.checkData
 import com.haphap.app.data.repository.api.passcard.PassCardRepository
 import jakarta.inject.Inject
+import retrofit2.HttpException
 
 class PassCardRepositoryImpl @Inject constructor(
     private val passCardDataSource: PassCardDataSource,
@@ -38,6 +39,8 @@ class PassCardRepositoryImpl @Inject constructor(
 
     override suspend fun patchPassCardConfirm(registrationId: Int): Result<Unit> =
         suspendRunCatching {
-            passCardDataSource.patchPassCardConfirm(registrationId)
+            val response = passCardDataSource.patchPassCardConfirm(registrationId)
+
+            if (!response.isSuccessful) throw HttpException(response)
         }
 }
