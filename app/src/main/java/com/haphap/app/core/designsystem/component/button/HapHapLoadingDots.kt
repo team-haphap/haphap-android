@@ -9,15 +9,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 
@@ -35,7 +34,7 @@ private val DotBounceHeight = 6.dp
  * 점 3개가 물결처럼 차례로 튀어 오르는 로딩 애니메이션
  *
  * 세 점이 모두 제자리로 돌아온 뒤 잠깐 쉬었다가 다시 시작합니다.
- * 점은 배치 단계에서만 움직이므로 레이아웃 크기에 영향을 주지 않습니다.
+ * 점은 graphicsLayer로 움직이므로 매 프레임 리컴포지션이나 측정·배치가 일어나지 않고, 레이아웃 크기에도 영향을 주지 않습니다.
  *
  * @param modifier Modifier
  * @param color 점 색상 (기본값: white)
@@ -69,7 +68,7 @@ fun HapHapLoadingDots(
 
             Box(
                 modifier = Modifier
-                    .offset { IntOffset(x = 0, y = offsetY.value.dp.roundToPx()) }
+                    .graphicsLayer { translationY = offsetY.value.dp.toPx() }
                     .size(DotSize)
                     .background(color = color, shape = CircleShape),
             )
