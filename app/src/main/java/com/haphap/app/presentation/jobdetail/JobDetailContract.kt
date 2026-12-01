@@ -24,6 +24,7 @@ sealed interface JobDetailContract {
         val participant: JobParticipantModel = JobParticipantModel(),
         val reports: ImmutableList<JobStepReportModel> = persistentListOf(),
         val uiState: JobDetailUiState = JobDetailUiState.Idle,
+        val isRefreshing: Boolean = false,
     )
 
     sealed class SideEffect {

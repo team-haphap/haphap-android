@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.button.HapHapRefreshButton
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -93,6 +94,7 @@ fun JobDetailRoute(
         onMoreClick = {},
         onTabClick = viewModel::updateSelectedTab,
         onRefreshClick = viewModel::onRefreshClick,
+        onRefresh = viewModel::onRefresh,
         onRegisterClick = viewModel::onRegisterClick,
         modifier = modifier,
     )
@@ -107,6 +109,7 @@ private fun JobDetailScreen(
     onMoreClick: () -> Unit,
     onTabClick: (Int) -> Unit,
     onRefreshClick: () -> Unit,
+    onRefresh: () -> Unit,
     onRegisterClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -146,124 +149,130 @@ private fun JobDetailScreen(
                 .background(HapHapTheme.colors.white)
                 .padding(innerPadding),
         ) {
-            LazyColumn(
+            HapHapPullToRefreshBox(
+                isRefreshing = uiState.isRefreshing,
+                onRefresh = onRefresh,
                 modifier = Modifier.fillMaxSize(),
             ) {
-                item { Spacer(modifier = Modifier.height(12.dp)) }
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    item { Spacer(modifier = Modifier.height(12.dp)) }
 
-                item {
-                    JobDetailTitleSection(
-                        companyName = uiState.titleInfo.companyName,
-                        jobTitle = uiState.titleInfo.postingTitle,
-                        keywords = uiState.titleInfo.keywords,
-                        statusText = uiState.titleInfo.currentState,
-                    )
-                }
-
-                item { Spacer(modifier = Modifier.height(12.dp)) }
-
-                item {
-                    UrlImage(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .aspectRatio(360f / 190f),
-                        url = uiState.bannerImageUrl,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                    )
-                }
-
-                item { Spacer(modifier = Modifier.height(24.dp)) }
-
-                item {
-                    SectionTitle(title = "전형 단계")
-                    Spacer(modifier = Modifier.height(9.dp))
-                    JobStageStepRow(steps = uiState.stages)
-                    Spacer(modifier = Modifier.height(24.dp))
-
-                }
-
-                item {
-                    SectionTitle(title = "전형별 등록 결과")
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    JobResultTabRow(
-                        stages = uiState.resultTabs,
-                        selectedStage = uiState.selectedTab,
-                        onStageClick = onTabClick,
-                    )
-
-                    Spacer(modifier = Modifier.height(13.dp))
-
-                    Row(
-                        modifier = Modifier.padding(horizontal = 20.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        JobResultCard(
-                            type = JobResultCardType.PASS,
-                            count = uiState.result.passCount,
-                            modifier = Modifier.weight(1f),
-                        )
-                        JobResultCard(
-                            type = JobResultCardType.FAIL,
-                            count = uiState.result.failCount,
-                            modifier = Modifier.weight(1f),
-                        )
-                        JobResultCard(
-                            type = JobResultCardType.PENDING,
-                            count = uiState.result.pendingCount,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(36.dp))
-
-                }
-
-                item {
-                    JobParticipantSection(
-                        registeredCount = uiState.participant.registeredCount,
-                        profileImages = uiState.participant.profileImages,
-                        additionalCount = uiState.participant.additionalParticipantCount,
-                    )
-                }
-
-                item { Spacer(modifier = Modifier.height(24.dp)) }
-
-                item {
-                    HorizontalDivider(
-                        thickness = 2.dp,
-                        color = HapHapTheme.colors.gray100,
-                    )
-                }
-
-                item { Spacer(modifier = Modifier.height(24.dp)) }
-
-                item {
-                    SectionTitle(title = "실시간 전형 제보")
-                }
-
-                item { Spacer(modifier = Modifier.height(12.dp)) }
-
-                if (uiState.reports.isEmpty()) {
                     item {
-                        JobDetailReportEmptyComponent()
-                    }
-                } else {
-                    items(
-                        items = uiState.reports.take(15),
-                        key = { it.id },
-                    ) { report ->
-                        JobStepReportItem(
-                            time = report.time,
-                            nickName = report.nickName,
-                            result = report.result,
-                            stage = report.stage,
+                        JobDetailTitleSection(
+                            companyName = uiState.titleInfo.companyName,
+                            jobTitle = uiState.titleInfo.postingTitle,
+                            keywords = uiState.titleInfo.keywords,
+                            statusText = uiState.titleInfo.currentState,
                         )
                     }
-                }
 
-                item { Spacer(modifier = Modifier.height(12.dp)) }
+                    item { Spacer(modifier = Modifier.height(12.dp)) }
+
+                    item {
+                        UrlImage(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(360f / 190f),
+                            url = uiState.bannerImageUrl,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                        )
+                    }
+
+                    item { Spacer(modifier = Modifier.height(24.dp)) }
+
+                    item {
+                        SectionTitle(title = "전형 단계")
+                        Spacer(modifier = Modifier.height(9.dp))
+                        JobStageStepRow(steps = uiState.stages)
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                    }
+
+                    item {
+                        SectionTitle(title = "전형별 등록 결과")
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        JobResultTabRow(
+                            stages = uiState.resultTabs,
+                            selectedStage = uiState.selectedTab,
+                            onStageClick = onTabClick,
+                        )
+
+                        Spacer(modifier = Modifier.height(13.dp))
+
+                        Row(
+                            modifier = Modifier.padding(horizontal = 20.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            JobResultCard(
+                                type = JobResultCardType.PASS,
+                                count = uiState.result.passCount,
+                                modifier = Modifier.weight(1f),
+                            )
+                            JobResultCard(
+                                type = JobResultCardType.FAIL,
+                                count = uiState.result.failCount,
+                                modifier = Modifier.weight(1f),
+                            )
+                            JobResultCard(
+                                type = JobResultCardType.PENDING,
+                                count = uiState.result.pendingCount,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(36.dp))
+
+                    }
+
+                    item {
+                        JobParticipantSection(
+                            registeredCount = uiState.participant.registeredCount,
+                            profileImages = uiState.participant.profileImages,
+                            additionalCount = uiState.participant.additionalParticipantCount,
+                        )
+                    }
+
+                    item { Spacer(modifier = Modifier.height(24.dp)) }
+
+                    item {
+                        HorizontalDivider(
+                            thickness = 2.dp,
+                            color = HapHapTheme.colors.gray100,
+                        )
+                    }
+
+                    item { Spacer(modifier = Modifier.height(24.dp)) }
+
+                    item {
+                        SectionTitle(title = "실시간 전형 제보")
+                    }
+
+                    item { Spacer(modifier = Modifier.height(12.dp)) }
+
+                    if (uiState.reports.isEmpty()) {
+                        item {
+                            JobDetailReportEmptyComponent()
+                        }
+                    } else {
+                        items(
+                            items = uiState.reports.take(15),
+                            key = { it.id },
+                        ) { report ->
+                            JobStepReportItem(
+                                time = report.time,
+                                nickName = report.nickName,
+                                result = report.result,
+                                stage = report.stage,
+                            )
+                        }
+                    }
+
+                    item { Spacer(modifier = Modifier.height(12.dp)) }
+                }
             }
 
             HapHapRefreshButton(
@@ -337,6 +346,7 @@ private fun JobDetailScreenPreview() {
             onMoreClick = {},
             onTabClick = { selectedTab = it },
             onRefreshClick = {},
+            onRefresh = {},
             onRegisterClick = {},
         )
     }
