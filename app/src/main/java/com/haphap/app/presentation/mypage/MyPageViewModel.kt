@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.joinAll
 
 @HiltViewModel
 class MyPageViewModel @Inject constructor(
@@ -28,16 +30,28 @@ class MyPageViewModel @Inject constructor(
     val sideEffect = _sideEffect.receiveAsFlow()
 
     fun loadMyPage() {
-        getMyPageSummary()
-        getMyRegistrationsPreview()
+        viewModelScope.launch {
+            joinAll(
+                getMyPageSummary(),
+                getMyRegistrationsPreview(),
+            )
+            _uiState.update { it.copy(isRefreshing = false) }
+        }
     }
 
-    private fun getMyPageSummary() {
+    fun onRefresh() {
+        if (_uiState.value.isLoading || _uiState.value.isRefreshing) return
+
+        _uiState.update { it.copy(isRefreshing = true) }
+        loadMyPage()
+    }
+
+    private fun getMyPageSummary(): Job {
         if (_uiState.value.myPageUiState !is MyPageUiState.Success) {
             _uiState.update { it.copy(myPageUiState = MyPageUiState.Loading) }
         }
 
-        viewModelScope.launch {
+        return viewModelScope.launch {
             myPageRepository.getMyPageSummary()
                 .onSuccess { model ->
                     _uiState.update {
@@ -65,12 +79,12 @@ class MyPageViewModel @Inject constructor(
         }
     }
 
-    private fun getMyRegistrationsPreview() {
+    private fun getMyRegistrationsPreview(): Job {
         if (_uiState.value.applicationListUiState !is MyPageUiState.Success) {
             _uiState.update { it.copy(applicationListUiState = MyPageUiState.Loading) }
         }
 
-        viewModelScope.launch {
+        return viewModelScope.launch {
             myPageRepository.getMyRegistrationsPreview()
                 .onSuccess { models ->
                     _uiState.update {
