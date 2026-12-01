@@ -26,6 +26,8 @@ import com.haphap.app.presentation.passcertification.component.PassCertification
 import com.haphap.app.presentation.passcertification.component.PassCertificationTopBar
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
+import androidx.compose.foundation.layout.fillMaxWidth
 
 @Composable
 fun PassCertificationRoute(
@@ -42,8 +44,10 @@ fun PassCertificationRoute(
 
     PassCertificationScreen(
         certificationList = uiState.certificationList,
+        isRefreshing = uiState.isRefreshing,
         onBackClick = navigateBack,
         onItemClick = navigateToDetail,
+        onRefresh = viewModel::onRefresh,
         modifier = modifier,
     )
 }
@@ -51,8 +55,10 @@ fun PassCertificationRoute(
 @Composable
 fun PassCertificationScreen(
     certificationList: ImmutableList<PassCertificationModel>,
+    isRefreshing: Boolean,
     onBackClick: () -> Unit,
     onItemClick: (Long) -> Unit,
+    onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -74,21 +80,30 @@ fun PassCertificationScreen(
             modifier = Modifier.padding(vertical = 12.dp),
         )
 
-        LazyColumn(
-            contentPadding = PaddingValues(vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+        HapHapPullToRefreshBox(
+            isRefreshing = isRefreshing,
+            onRefresh = onRefresh,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
         ) {
-            items(
-                items = certificationList,
-                key = { it.id },
-            ) { certification ->
-                PassCertificationItem(
-                    imageUrl = certification.imageUrl,
-                    companyName = certification.companyName,
-                    stageName = certification.stageName,
-                    title = certification.title,
-                    onItemClick = { onItemClick(certification.id) },
-                )
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                items(
+                    items = certificationList,
+                    key = { it.id },
+                ) { certification ->
+                    PassCertificationItem(
+                        imageUrl = certification.imageUrl,
+                        companyName = certification.companyName,
+                        stageName = certification.stageName,
+                        title = certification.title,
+                        onItemClick = { onItemClick(certification.id) },
+                    )
+                }
             }
         }
     }
@@ -122,8 +137,10 @@ private fun PassCertificationScreenPreview() {
                     title = "AI 서비스 기획",
                 ),
             ),
+            isRefreshing = false,
             onBackClick = {},
             onItemClick = {},
+            onRefresh = {},
         )
     }
 }

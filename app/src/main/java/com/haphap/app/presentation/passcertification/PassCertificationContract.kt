@@ -10,6 +10,7 @@ sealed interface PassCertificationContract {
     data class State(
         val certificationList: ImmutableList<PassCertificationModel> = persistentListOf(),
         val passCertificationUiState: PassCertificationUiState = PassCertificationUiState.Idle,
+        val isRefreshing: Boolean = false,
     )
 }
 
