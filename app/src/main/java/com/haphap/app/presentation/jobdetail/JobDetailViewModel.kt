@@ -78,21 +78,6 @@ class JobDetailViewModel @Inject constructor(
         }
     }
 
-    fun onRefreshClick() {
-        viewModelScope.launch {
-            jobDetailRepository.getJobPostingDetail(postingId)
-                .onSuccess { model ->
-                    Timber.d("실시간 전형 제보 새로고침 성공했습니다.")
-                    _uiState.update { currentState ->
-                        currentState.copy(reports = model.reports)
-                    }
-                }
-                .onFailure { throwable ->
-                    Timber.e("$throwable 실시간 전형 제보 조회 실패했습니다.")
-                }
-        }
-    }
-
     fun onRefresh() {
         if (_uiState.value.isRefreshing) return
 

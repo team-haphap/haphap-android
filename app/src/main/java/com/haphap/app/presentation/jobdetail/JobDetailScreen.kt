@@ -22,7 +22,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,7 +32,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
-import com.haphap.app.core.designsystem.component.button.HapHapRefreshButton
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
@@ -93,7 +91,6 @@ fun JobDetailRoute(
         onAlarmClick = viewModel::onAlarmClick,
         onMoreClick = {},
         onTabClick = viewModel::updateSelectedTab,
-        onRefreshClick = viewModel::onRefreshClick,
         onRefresh = viewModel::onRefresh,
         onRegisterClick = viewModel::onRegisterClick,
         modifier = modifier,
@@ -108,7 +105,6 @@ private fun JobDetailScreen(
     onAlarmClick: () -> Unit,
     onMoreClick: () -> Unit,
     onTabClick: (Int) -> Unit,
-    onRefreshClick: () -> Unit,
     onRefresh: () -> Unit,
     onRegisterClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -274,13 +270,6 @@ private fun JobDetailScreen(
                     item { Spacer(modifier = Modifier.height(12.dp)) }
                 }
             }
-
-            HapHapRefreshButton(
-                onButtonClick = onRefreshClick,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(bottom = 10.dp, end = 20.dp),
-            )
         }
     }
 }
@@ -345,7 +334,6 @@ private fun JobDetailScreenPreview() {
             onAlarmClick = {},
             onMoreClick = {},
             onTabClick = { selectedTab = it },
-            onRefreshClick = {},
             onRefresh = {},
             onRegisterClick = {},
         )
