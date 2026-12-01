@@ -31,6 +31,11 @@ import com.haphap.app.presentation.common.component.HapHapCategoryChipListSkelet
 import com.haphap.app.presentation.joblist.component.IconEmptyComponent
 import com.haphap.app.presentation.joblist.component.skeleton.JobListGridSkeleton
 import kotlinx.collections.immutable.persistentListOf
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 private val jobListChipSkeletonWidths = persistentListOf(36.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp)
 
@@ -56,6 +61,7 @@ fun JobListRoute(
         onSearchBarClick = navigateToSearch,
         onFilterClick = { viewModel.updateSelectedChips(it) },
         onCardClick = { navigateToJobDetail(it) },
+        onRefresh = viewModel::onRefresh,
         modifier = modifier,
     )
 }
@@ -67,6 +73,7 @@ private fun JobListScreen(
     onSearchBarClick: () -> Unit,
     onFilterClick: (String) -> Unit,
     onCardClick: (Int) -> Unit,
+    onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -88,62 +95,80 @@ private fun JobListScreen(
 
         Spacer(modifier = Modifier.height(22.dp))
 
-        if (uiState.isInitialLoading) {
-            HapHapCategoryChipListSkeleton(
-                chipWidths = jobListChipSkeletonWidths,
-            )
-        } else {
-            HapHapCategoryChipList(
-                chipList = uiState.categoryChipState.chipList,
-                selectedChips = uiState.categoryChipState.selectedChips,
-                onFilterClick = onFilterClick,
-            )
-        }
+        HapHapPullToRefreshBox(
+            isRefreshing = uiState.isRefreshing,
+            onRefresh = onRefresh,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                if (uiState.isInitialLoading) {
+                    HapHapCategoryChipListSkeleton(
+                        chipWidths = jobListChipSkeletonWidths,
+                    )
+                } else {
+                    HapHapCategoryChipList(
+                        chipList = uiState.categoryChipState.chipList,
+                        selectedChips = uiState.categoryChipState.selectedChips,
+                        onFilterClick = onFilterClick,
+                    )
+                }
 
-        Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-        when (uiState.jobListUiState) {
-            JobListUiState.Idle, JobListUiState.Loading -> {
-                JobListGridSkeleton(
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
-            }
-
-            JobListUiState.Success -> {
-                LazyVerticalGrid(
-                    columns = Fixed(2),
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                    state = gridState,
-                    contentPadding = PaddingValues(bottom = 74.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    items(
-                        items = uiState.jobList,
-                        key = { it.id }
-                    ) {
-                        HapHapCard(
-                            type = CardType.SMALL,
-                            imageUrl = it.imageUrl,
-                            category = it.category,
-                            stage = it.stage,
-                            dDay = it.dDay,
-                            company = it.title,
-                            description = it.content,
-                            onCardClick = { onCardClick(it.id) },
+                when (uiState.jobListUiState) {
+                    JobListUiState.Idle, JobListUiState.Loading -> {
+                        JobListGridSkeleton(
+                            modifier = Modifier.padding(horizontal = 20.dp),
                         )
                     }
+
+                    JobListUiState.Success -> {
+                        LazyVerticalGrid(
+                            columns = Fixed(2),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 20.dp),
+                            state = gridState,
+                            contentPadding = PaddingValues(bottom = 74.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            items(
+                                items = uiState.jobList,
+                                key = { it.id }
+                            ) {
+                                HapHapCard(
+                                    type = CardType.SMALL,
+                                    imageUrl = it.imageUrl,
+                                    category = it.category,
+                                    stage = it.stage,
+                                    dDay = it.dDay,
+                                    company = it.title,
+                                    description = it.content,
+                                    onCardClick = { onCardClick(it.id) },
+                                )
+                            }
+                        }
+                    }
+
+                    JobListUiState.Empty -> {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState()),
+                        ) {
+                            IconEmptyComponent(
+                                text = "해당 카테고리에 등록된 공고가 없습니다",
+                                modifier = Modifier.padding(top = 190.dp),
+                            )
+                        }
+                    }
+
+                    is JobListUiState.Failure -> {}
                 }
             }
-
-            JobListUiState.Empty -> {
-                IconEmptyComponent(
-                    text = "해당 카테고리에 등록된 공고가 없습니다",
-                    modifier = Modifier.padding(top = 190.dp),
-                )
-            }
-
-            is JobListUiState.Failure -> {}
         }
     }
 }
@@ -198,6 +223,7 @@ private fun JobListScreenPreview() {
             onSearchBarClick = {},
             onFilterClick = {},
             onCardClick = {},
+            onRefresh = {},
         )
     }
 }
@@ -212,6 +238,7 @@ private fun JobListScreenInitialLoadingPreview() {
             onSearchBarClick = {},
             onFilterClick = {},
             onCardClick = {},
+            onRefresh = {},
         )
     }
 }
@@ -229,6 +256,7 @@ private fun JobListScreenFilterLoadingPreview() {
             onSearchBarClick = {},
             onFilterClick = {},
             onCardClick = {},
+            onRefresh = {},
         )
     }
 }

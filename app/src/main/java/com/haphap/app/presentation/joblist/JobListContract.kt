@@ -14,6 +14,7 @@ sealed interface JobListContract {
         val jobList: ImmutableList<JobItemModel> = persistentListOf(),
         val jobListUiState: JobListUiState = JobListUiState.Idle,
         val isInitialLoading: Boolean = true,
+        val isRefreshing: Boolean = false,
     )
 }
 
