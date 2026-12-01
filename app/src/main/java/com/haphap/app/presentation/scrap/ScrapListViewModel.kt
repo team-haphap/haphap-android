@@ -31,12 +31,20 @@ class ScrapListViewModel @Inject constructor(
     private val scrapMutex = Mutex()
     private val pendingScrapIds = mutableSetOf<Int>()
 
+    fun onRefresh() {
+        if (_uiState.value.isRefreshing) return
+
+        _uiState.update { it.copy(isRefreshing = true) }
+        getScraps()
+    }
+
     fun getScraps() {
         if (_uiState.value.scrapListUiState is ScrapListUiState.Loading) return
         _uiState.update { it.copy(scrapListUiState = ScrapListUiState.Loading) }
 
         viewModelScope.launch {
             scrapMutex.withLock { fetchScraps() }
+            _uiState.update { it.copy(isRefreshing = false) }
         }
     }
 
