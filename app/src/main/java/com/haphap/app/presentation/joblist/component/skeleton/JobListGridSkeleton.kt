@@ -1,4 +1,4 @@
-package com.haphap.app.presentation.joblist.component
+package com.haphap.app.presentation.joblist.component.skeleton
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding

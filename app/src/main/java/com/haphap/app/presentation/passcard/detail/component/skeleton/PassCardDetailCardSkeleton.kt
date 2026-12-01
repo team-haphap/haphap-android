@@ -1,4 +1,4 @@
-package com.haphap.app.presentation.passcard.detail.component
+package com.haphap.app.presentation.passcard.detail.component.skeleton
 
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth

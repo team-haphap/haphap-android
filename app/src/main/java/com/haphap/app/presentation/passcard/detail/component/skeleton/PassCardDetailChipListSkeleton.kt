@@ -1,4 +1,4 @@
-package com.haphap.app.presentation.passcard.detail.component
+package com.haphap.app.presentation.passcard.detail.component.skeleton
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

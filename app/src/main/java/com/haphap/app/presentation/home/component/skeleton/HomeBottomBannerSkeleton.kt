@@ -1,4 +1,4 @@
-package com.haphap.app.presentation.mypage.component
+package com.haphap.app.presentation.home.component.skeleton
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,22 +12,22 @@ import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonBox
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 
 @Composable
-fun MyPageAnnouncementSkeleton(
+fun HomeBottomBannerSkeleton(
     modifier: Modifier = Modifier,
 ) {
     HapHapSkeletonBox(
         modifier = modifier
-            .padding(horizontal = 20.dp)
+            .padding(horizontal = 20.dp, vertical = 12.dp)
             .fillMaxWidth()
-            .height(36.dp),
-        shape = RoundedCornerShape(6.dp),
+            .height(107.dp),
+        shape = RoundedCornerShape(8.dp),
     )
 }
 
 @Preview(showBackground = true)
 @Composable
-private fun MyPageAnnouncementSkeletonPreview() {
+private fun HomeBottomBannerSkeletonPreview() {
     HapHapTheme {
-        MyPageAnnouncementSkeleton()
+        HomeBottomBannerSkeleton()
     }
 }

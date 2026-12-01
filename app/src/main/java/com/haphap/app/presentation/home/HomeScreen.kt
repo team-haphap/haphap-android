@@ -39,10 +39,10 @@ import com.haphap.app.presentation.home.component.HomeRecentJobSection
 import com.haphap.app.presentation.home.component.HomeTopBar
 import kotlinx.collections.immutable.persistentListOf
 import androidx.core.net.toUri
-import com.haphap.app.presentation.home.component.HomeBannerSkeleton
-import com.haphap.app.presentation.home.component.HomeBottomBannerSkeleton
-import com.haphap.app.presentation.home.component.HomePopularJobSectionSkeleton
-import com.haphap.app.presentation.home.component.HomeRecentJobSectionSkeleton
+import com.haphap.app.presentation.home.component.skeleton.HomeBannerSkeleton
+import com.haphap.app.presentation.home.component.skeleton.HomeBottomBannerSkeleton
+import com.haphap.app.presentation.home.component.skeleton.HomePopularJobSectionSkeleton
+import com.haphap.app.presentation.home.component.skeleton.HomeRecentJobSectionSkeleton
 
 @Composable
 fun HomeRoute(

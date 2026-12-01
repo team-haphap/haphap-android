@@ -29,7 +29,7 @@ import com.haphap.app.data.model.list.JobItemModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
 import com.haphap.app.presentation.common.component.HapHapCategoryChipListSkeleton
 import com.haphap.app.presentation.joblist.component.IconEmptyComponent
-import com.haphap.app.presentation.joblist.component.JobListGridSkeleton
+import com.haphap.app.presentation.joblist.component.skeleton.JobListGridSkeleton
 import kotlinx.collections.immutable.persistentListOf
 
 private val jobListChipSkeletonWidths = persistentListOf(36.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp, 41.dp)

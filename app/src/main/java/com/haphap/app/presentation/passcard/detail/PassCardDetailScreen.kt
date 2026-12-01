@@ -53,10 +53,10 @@ import com.haphap.app.data.model.passcard.PassCardDetailChipListModel
 import com.haphap.app.presentation.passcard.detail.component.PassCardDetailChipList
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.NavigateToHome
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.OnShowToast
-import com.haphap.app.presentation.passcard.detail.component.PassCardDetailBottomBarSkeleton
-import com.haphap.app.presentation.passcard.detail.component.PassCardDetailCardSkeleton
-import com.haphap.app.presentation.passcard.detail.component.PassCardDetailChipListSkeleton
-import com.haphap.app.presentation.passcard.detail.component.PassCardDetailTitleSkeleton
+import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailBottomBarSkeleton
+import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailCardSkeleton
+import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailChipListSkeleton
+import com.haphap.app.presentation.passcard.detail.component.skeleton.PassCardDetailTitleSkeleton
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 

@@ -1,4 +1,4 @@
-package com.haphap.app.presentation.home.component
+package com.haphap.app.presentation.home.component.skeleton
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer

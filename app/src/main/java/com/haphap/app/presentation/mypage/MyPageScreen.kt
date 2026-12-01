@@ -34,11 +34,11 @@ import com.haphap.app.presentation.mypage.component.MyPageApplicationSection
 import com.haphap.app.presentation.mypage.component.MyPageMenuItem
 import com.haphap.app.presentation.mypage.component.MyPagePassCertificationCard
 import com.haphap.app.presentation.mypage.component.MyPageProfileSection
-import com.haphap.app.presentation.mypage.component.MyPageAnnouncementSkeleton
-import com.haphap.app.presentation.mypage.component.MyPageApplicationSectionSkeleton
-import com.haphap.app.presentation.mypage.component.MyPageMenuSkeletonItem
-import com.haphap.app.presentation.mypage.component.MyPagePassCertificationSkeleton
-import com.haphap.app.presentation.mypage.component.MyPageProfileSkeleton
+import com.haphap.app.presentation.mypage.component.skeleton.MyPageAnnouncementSkeleton
+import com.haphap.app.presentation.mypage.component.skeleton.MyPageApplicationSectionSkeleton
+import com.haphap.app.presentation.mypage.component.skeleton.MyPageMenuSkeletonItem
+import com.haphap.app.presentation.mypage.component.skeleton.MyPagePassCertificationSkeleton
+import com.haphap.app.presentation.mypage.component.skeleton.MyPageProfileSkeleton
 import com.haphap.app.presentation.mypage.component.MyPageTopBar
 import com.haphap.app.presentation.mypage.type.PassCertificationType
 import kotlinx.collections.immutable.persistentListOf

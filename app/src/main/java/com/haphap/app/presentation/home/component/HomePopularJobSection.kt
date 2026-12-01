@@ -23,6 +23,7 @@ import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.data.model.home.PopularJobCardModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
 import com.haphap.app.presentation.common.state.CategoryChipState
+import com.haphap.app.presentation.home.component.skeleton.HomeJobCardRowSkeleton
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 

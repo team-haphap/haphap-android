@@ -1,4 +1,4 @@
-package com.haphap.app.presentation.passcard.detail.component
+package com.haphap.app.presentation.search.component.skeleton
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -12,34 +12,33 @@ import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonBox
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 
+private const val POPULAR_KEYWORD_SKELETON_COUNT = 10
+
 @Composable
-fun PassCardDetailTitleSkeleton(
+fun SearchPopularKeywordSectionSkeleton(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.padding(
-            start = 20.dp,
-            top = 6.dp,
-            end = 20.dp,
-            bottom = 3.dp,
-        ),
+        modifier = modifier.padding(top = 4.dp),
     ) {
         HapHapSkeletonBox(
-            modifier = Modifier.size(width = 296.dp, height = 19.dp),
+            modifier = Modifier
+                .padding(horizontal = 20.dp)
+                .size(width = 98.dp, height = 10.dp),
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(11.dp))
 
-        HapHapSkeletonBox(
-            modifier = Modifier.size(width = 203.dp, height = 11.dp),
-        )
+        repeat(POPULAR_KEYWORD_SKELETON_COUNT) {
+            SearchPopularKeywordSkeletonItem()
+        }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-private fun PassCardDetailTitleSkeletonPreview() {
+private fun SearchPopularKeywordSectionSkeletonPreview() {
     HapHapTheme {
-        PassCardDetailTitleSkeleton()
+        SearchPopularKeywordSectionSkeleton()
     }
 }

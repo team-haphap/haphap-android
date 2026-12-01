@@ -1,4 +1,4 @@
-package com.haphap.app.presentation.home.component
+package com.haphap.app.presentation.home.component.skeleton
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement

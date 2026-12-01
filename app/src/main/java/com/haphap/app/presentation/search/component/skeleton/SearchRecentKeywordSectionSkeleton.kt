@@ -1,4 +1,4 @@
-package com.haphap.app.presentation.search.component
+package com.haphap.app.presentation.search.component.skeleton
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

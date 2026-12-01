@@ -29,6 +29,8 @@ import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.data.model.search.PopularSearchItemModel
 import com.haphap.app.data.model.search.RecentSearchItemModel
 import com.haphap.app.presentation.search.SearchUiState
+import com.haphap.app.presentation.search.component.skeleton.SearchPopularKeywordSectionSkeleton
+import com.haphap.app.presentation.search.component.skeleton.SearchRecentKeywordSectionSkeleton
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
