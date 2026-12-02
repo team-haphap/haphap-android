@@ -147,6 +147,18 @@ private fun HapHapCardPreview() {
                 onCardClick = {},
                 modifier = Modifier.width(155.dp),
             )
+
+            HapHapCard(
+                type = CardType.BIG,
+                imageUrl = "",
+                category = "개발/데이터",
+                stage = "1차 전형",
+                dDay = "D-2",
+                company = "카카오",
+                description = "공고명공고명공고명공고명공고명공고명공고명공고명",
+                onCardClick = {},
+                modifier = Modifier.width(155.dp),
+            )
         }
     }
 }
