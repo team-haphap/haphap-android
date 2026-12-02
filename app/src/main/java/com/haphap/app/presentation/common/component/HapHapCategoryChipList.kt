@@ -58,7 +58,9 @@ fun HapHapCategoryChipList(
                 if (appliedFilterCount != null) {
                     FilterCountBadge(
                         count = appliedFilterCount,
-                        modifier = Modifier.offset(x = 24.dp, y = (-4).dp),
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .offset(x = 4.dp, y = (-4).dp),
                     )
                 }
             }
