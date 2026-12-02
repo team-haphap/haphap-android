@@ -31,6 +31,7 @@ private const val NavigationAnimationDurationMillis = 700
 fun MainNavHost(
     appState: MainAppState,
     innerPadding: PaddingValues,
+    isFromPush: Boolean,
 ) {
     val navController = appState.navController
 
@@ -43,6 +44,7 @@ fun MainNavHost(
         splashGraph(
             innerPadding = innerPadding,
             navController = navController,
+            isFromPush = isFromPush,
         )
 
         authGraph(

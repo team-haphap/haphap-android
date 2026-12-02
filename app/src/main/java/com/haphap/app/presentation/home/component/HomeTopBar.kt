@@ -19,6 +19,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.R
+import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonPointChip
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.extensions.noRippleClickable
 
@@ -28,6 +29,7 @@ fun HomeTopBar(
     onPointClick: () -> Unit,
     onProfileClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isPointLoading: Boolean = false,
 ) {
     Row(
         modifier = modifier
@@ -44,10 +46,14 @@ fun HomeTopBar(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        HomePointChip(
-            point = point,
-            onPointClick = onPointClick,
-        )
+        if (isPointLoading) {
+            HapHapSkeletonPointChip()
+        } else {
+            HomePointChip(
+                point = point,
+                onPointClick = onPointClick,
+            )
+        }
 
         Spacer(modifier = Modifier.width(6.dp))
 
@@ -70,6 +76,19 @@ private fun HomeTopBarPreview() {
             point = 100,
             onPointClick = {},
             onProfileClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HomeTopBarLoadingPreview() {
+    HapHapTheme {
+        HomeTopBar(
+            point = 100,
+            onPointClick = {},
+            onProfileClick = {},
+            isPointLoading = true,
         )
     }
 }

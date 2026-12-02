@@ -127,7 +127,6 @@ fun SearchRoute(
     )
 }
 
-
 @Composable
 private fun SearchScreen(
     state: TextFieldState,
@@ -180,6 +179,8 @@ private fun SearchScreen(
                 SearchDefaultSection(
                     recentSearchUiState = uiState.recentSearchListUiState,
                     popularSearchUiState = uiState.popularSearchListUiState,
+                    isRecentSearchLoading = uiState.isRecentSearchLoading,
+                    isPopularSearchLoading = uiState.isPopularSearchLoading,
                     recentSearchList = uiState.recentSearchList,
                     popularSearchList = uiState.popularSearchList,
                     onRecentItemClick = onRecentItemClick,
@@ -213,10 +214,35 @@ private fun SearchScreen(
     }
 }
 
-
 @Preview(showBackground = true)
 @Composable
 private fun SearchScreenPreview() {
+    HapHapTheme {
+        SearchScreen(
+            state = rememberTextFieldState(),
+            uiState = SearchContract.State(
+                recentSearchListUiState = SearchUiState.Empty,
+                popularSearchListUiState = SearchUiState.Empty,
+            ),
+            gridState = rememberLazyGridState(),
+            focusRequester = remember { FocusRequester() },
+            onRecentItemClick = {},
+            onPopularItemClick = {},
+            onBackClick = {},
+            onSearchClick = {},
+            onAutoCompleteItemClick = {},
+            onFilterClick = {},
+            onRelatedItemClick = {},
+            onResultCardClick = {},
+            onDeleteClick = {},
+            onLoadMoreSearchList = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun SearchScreenLoadingPreview() {
     HapHapTheme {
         SearchScreen(
             state = rememberTextFieldState(),

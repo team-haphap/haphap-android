@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -34,11 +35,18 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun fetchAll() {
-        fetchBannerList()
-        fetchPopularPostings()
+        viewModelScope.launch {
+            joinAll(
+                fetchBannerList(),
+                fetchPopularPostings(),
+                fetchMyApplications(),
+                fetchRecentViews(),
+            )
+            _uiState.update { it.copy(isInitialLoading = false) }
+        }
     }
 
-    private fun fetchBannerList() {
+    private fun fetchBannerList(): Job =
         viewModelScope.launch {
             homeRepository.getBannerList()
                 .onSuccess { banners ->
@@ -47,10 +55,10 @@ class HomeViewModel @Inject constructor(
                 .onFailure { e ->
                     Timber.e(e, "배너 목록 조회 실패")
                 }
+            _uiState.update { it.copy(isBannerLoading = false) }
         }
-    }
 
-    private fun fetchMyApplications() {
+    private fun fetchMyApplications(): Job =
         viewModelScope.launch {
             homeRepository.getMyApplications()
                 .onSuccess { list ->
@@ -62,9 +70,8 @@ class HomeViewModel @Inject constructor(
                     Timber.e(e, "내 지원 조회 실패")
                 }
         }
-    }
 
-    private fun fetchRecentViews() {
+    private fun fetchRecentViews(): Job =
         viewModelScope.launch {
             homeRepository.getRecentViews()
                 .onSuccess { list ->
@@ -75,14 +82,14 @@ class HomeViewModel @Inject constructor(
                 .onFailure { e ->
                     Timber.e(e, "최근 조회한 공고 조회 실패")
                 }
+            _uiState.update { it.copy(isRecentJobLoading = false) }
         }
-    }
 
-    private fun fetchPopularPostings() {
+    private fun fetchPopularPostings(): Job {
         val categoryParam = _uiState.value.categoryChipState.queryCategoryList
 
         popularPostingsJob?.cancel()
-        popularPostingsJob = viewModelScope.launch {
+        return viewModelScope.launch {
             homeRepository.getPopularPostings(categoryParam)
                 .onSuccess { list ->
                     _uiState.update {
@@ -101,12 +108,21 @@ class HomeViewModel @Inject constructor(
                         )
                     }
                 }
-        }
+            _uiState.update {
+                it.copy(
+                    isPopularJobLoading = false,
+                    isPopularJobCardLoading = false,
+                )
+            }
+        }.also { popularPostingsJob = it }
     }
 
     fun updateSelectedChips(category: String) {
         _uiState.update {
-            it.copy(categoryChipState = it.categoryChipState.toggle(category))
+            it.copy(
+                categoryChipState = it.categoryChipState.toggle(category),
+                isPopularJobCardLoading = true,
+            )
         }
         fetchPopularPostings()
     }
@@ -131,6 +147,8 @@ class HomeViewModel @Inject constructor(
     }
 
     fun refreshUserSections() {
+        if (_uiState.value.isInitialLoading) return
+
         fetchMyApplications()
         fetchRecentViews()
     }

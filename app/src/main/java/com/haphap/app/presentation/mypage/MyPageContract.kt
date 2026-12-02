@@ -17,7 +17,15 @@ sealed interface MyPageContract {
         val hasUpcomingAnnouncement: Boolean = false,
         val applicationList: ImmutableList<MyRecentApplicationModel> = persistentListOf(),
         val myPageUiState: MyPageUiState = MyPageUiState.Idle,
-    )
+        val applicationListUiState: MyPageUiState = MyPageUiState.Idle,
+    ) {
+        val isLoading: Boolean
+            get() = myPageUiState is MyPageUiState.Idle || myPageUiState is MyPageUiState.Loading
+
+        val isApplicationLoading: Boolean
+            get() = applicationListUiState is MyPageUiState.Idle ||
+                applicationListUiState is MyPageUiState.Loading
+    }
 
     sealed class SideEffect {
         data class OnShowToast(

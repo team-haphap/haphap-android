@@ -23,6 +23,7 @@ import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.data.model.home.PopularJobCardModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
 import com.haphap.app.presentation.common.state.CategoryChipState
+import com.haphap.app.presentation.home.component.skeleton.HomeJobCardRowSkeleton
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -32,6 +33,7 @@ private const val MAX_POPULAR_CARD_COUNT = 10
 fun HomePopularJobSection(
     popularJobCardList: ImmutableList<PopularJobCardModel>,
     isError: Boolean,
+    isCardLoading: Boolean,
     categoryChipState: CategoryChipState,
     onFilterClick: (String) -> Unit,
     onPopularCardClick: (Int) -> Unit,
@@ -65,6 +67,7 @@ fun HomePopularJobSection(
         Spacer(modifier = Modifier.height(14.dp))
 
         when {
+            isCardLoading -> HomeJobCardRowSkeleton()
             isError -> HomeErrorComponent(text = "네트워크 연결을 확인해주세요")
             popularJobCardList.isEmpty() -> HomeEmptyComponent(text = "카테고리에 해당하는 공고가 없어요")
             else -> {
@@ -95,7 +98,6 @@ fun HomePopularJobSection(
         }
     }
 }
-
 
 @Preview(showBackground = true)
 @Composable
@@ -141,6 +143,22 @@ private fun HomePopularJobSectionPreview() {
                 ),
             ),
             isError = false,
+            isCardLoading = false,
+            categoryChipState = CategoryChipState(),
+            onFilterClick = {},
+            onPopularCardClick = {},
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HomePopularJobSectionCardLoadingPreview() {
+    HapHapTheme {
+        HomePopularJobSection(
+            popularJobCardList = persistentListOf(),
+            isError = false,
+            isCardLoading = true,
             categoryChipState = CategoryChipState(),
             onFilterClick = {},
             onPopularCardClick = {},
