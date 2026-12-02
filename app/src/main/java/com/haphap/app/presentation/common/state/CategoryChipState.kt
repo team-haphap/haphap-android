@@ -27,9 +27,9 @@ data class CategoryChipState(
         get() {
             val chips = orderedSelectedChips
             return when {
-                isAllSelected -> "모든 직군의 공고를 볼 수 있어요"
-                chips.size <= 2 -> "${chips.joinToString(", ")} 직군의 공고를 볼 수 있어요"
-                else -> "선택한 ${chips.size}개 직군의 공고를 볼 수 있어요"
+                isAllSelected -> "모든 직군의 공고를 볼 수 있어요."
+                chips.size <= 2 -> "${chips.joinToString(", ")} 직군의 공고를 볼 수 있어요."
+                else -> "선택한 ${chips.size}개 직군의 공고를 볼 수 있어요."
             }
         }
 
