@@ -29,8 +29,12 @@ class MyPageViewModel @Inject constructor(
     private val _sideEffect = Channel<MyPageContract.SideEffect>()
     val sideEffect = _sideEffect.receiveAsFlow()
 
+    private var loadJob: Job? = null
+
     fun loadMyPage() {
-        viewModelScope.launch {
+        if (loadJob?.isActive == true) return
+
+        loadJob = viewModelScope.launch {
             joinAll(
                 getMyPageSummary(),
                 getMyRegistrationsPreview(),
@@ -40,7 +44,7 @@ class MyPageViewModel @Inject constructor(
     }
 
     fun onRefresh() {
-        if (_uiState.value.isLoading || _uiState.value.isRefreshing) return
+        if (loadJob?.isActive == true) return
 
         _uiState.update { it.copy(isRefreshing = true) }
         loadMyPage()

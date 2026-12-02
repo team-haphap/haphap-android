@@ -41,6 +41,7 @@ class JobDetailViewModel @Inject constructor(
 
     private var isScrapStateLoaded = false
     private var scrapJob: Job? = null
+    private var fetchJob: Job? = null
 
     init {
         fetchAll()
@@ -79,14 +80,16 @@ class JobDetailViewModel @Inject constructor(
     }
 
     fun onRefresh() {
-        if (_uiState.value.isRefreshing) return
+        if (fetchJob?.isActive == true) return
 
         _uiState.update { it.copy(isRefreshing = true) }
         fetchAll()
     }
 
     private fun fetchAll() {
-        viewModelScope.launch {
+        if (fetchJob?.isActive == true) return
+
+        fetchJob = viewModelScope.launch {
             joinAll(
                 fetchJobPostingDetail(),
                 fetchJobPostingStages(),

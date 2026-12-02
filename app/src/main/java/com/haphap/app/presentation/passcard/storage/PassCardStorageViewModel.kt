@@ -8,6 +8,7 @@ import com.haphap.app.presentation.passcard.storage.PassCardStorageContract.Side
 import com.haphap.app.presentation.passcard.storage.PassCardStorageContract.SideEffect.NavigateToRegister
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,19 +29,23 @@ class PassCardStorageViewModel @Inject constructor(
     private val _sideEffect = Channel<PassCardStorageContract.SideEffect>()
     val sideEffect = _sideEffect.receiveAsFlow()
 
+    private var fetchJob: Job? = null
+
     init {
         fetchPassCards()
     }
 
     fun onRefresh() {
-        if (_uiState.value.isRefreshing) return
+        if (fetchJob?.isActive == true) return
 
         _uiState.update { it.copy(isRefreshing = true) }
         fetchPassCards()
     }
 
     private fun fetchPassCards() {
-        viewModelScope.launch {
+        if (fetchJob?.isActive == true) return
+
+        fetchJob = viewModelScope.launch {
             passCardRepository.getPassCardStorage()
                 .onSuccess { list ->
                     _uiState.update {
