@@ -29,7 +29,8 @@ class CalendarViewModel @Inject constructor(
     private val _sideEffect = Channel<CalendarContract.SideEffect>(Channel.BUFFERED)
     val sideEffect = _sideEffect.receiveAsFlow()
 
-    private var calendarJob: Job? = null
+    private var currentYearMonth: YearMonth? = null
+    private val calendarJobs = mutableMapOf<YearMonth, Job>()
     private var calendarPostingsJob: Job? = null
 
     init {
@@ -48,23 +49,51 @@ class CalendarViewModel @Inject constructor(
     }
 
     fun calendar(yearMonth: YearMonth) {
-        _uiState.update { it.copy(calendarUiState = CalendarUiState.Loading) }
+        currentYearMonth = yearMonth
 
-        calendarJob?.cancel()
-        calendarJob = viewModelScope.launch {
+        _uiState.update { state ->
+            val cached = state.calendarByMonth[yearMonth]
+            state.copy(
+                calendarUiState = if (cached != null) {
+                    CalendarUiState.Success(cached)
+                } else {
+                    CalendarUiState.Loading
+                },
+            )
+        }
+
+        // 현재 월은 캐시가 있어도 최신 데이터로 갱신하고, 앞뒤 월은 캐시가 없을 때만 미리 불러온다
+        fetchCalendar(yearMonth, forceRefresh = true)
+        fetchCalendar(yearMonth.minusMonths(1))
+        fetchCalendar(yearMonth.plusMonths(1))
+    }
+
+    private fun fetchCalendar(yearMonth: YearMonth, forceRefresh: Boolean = false) {
+        if (calendarJobs[yearMonth]?.isActive == true) return
+        if (!forceRefresh && yearMonth in _uiState.value.calendarByMonth) return
+
+        calendarJobs[yearMonth] = viewModelScope.launch {
             calendarRepository.getCalendar(date = yearMonth.toDateString())
                 .onSuccess { models ->
-                    _uiState.update {
-                        it.copy(
-                            calendarUiState = CalendarUiState.Success(models),
-                            calendarModel = models.toPersistentList(),
+                    _uiState.update { state ->
+                        state.copy(
+                            calendarByMonth = state.calendarByMonth.put(yearMonth, models.toPersistentList()),
+                            calendarUiState = if (yearMonth == currentYearMonth) {
+                                CalendarUiState.Success(models)
+                            } else {
+                                state.calendarUiState
+                            },
                         )
                     }
                 }
                 .onFailure { throwable ->
                     Timber.e(throwable)
-                    _uiState.update {
-                        it.copy(calendarUiState = CalendarUiState.Failure(throwable.message ?: "오류"))
+                    _uiState.update { state ->
+                        if (yearMonth == currentYearMonth && yearMonth !in state.calendarByMonth) {
+                            state.copy(calendarUiState = CalendarUiState.Failure(throwable.message ?: "오류"))
+                        } else {
+                            state
+                        }
                     }
                 }
         }

@@ -1,13 +1,18 @@
 package com.haphap.app.core.designsystem.component.button
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -81,6 +86,7 @@ private fun ButtonType.toStyle(colors: HapHapColors): HapHapButtonStyle = when (
  * @param colorType 버튼의 색상 조합 (Primary/Cancel)
  * @param onClick 클릭 시 실행할 콜백
  * @param modifier Modifier
+ * @param isLoading 로딩 여부. true면 배경색과 크기는 유지한 채 텍스트 대신 로딩 점을 표시하고 클릭을 막습니다. (기본값: false)
  */
 @Composable
 fun HapHapBasicButton(
@@ -89,6 +95,7 @@ fun HapHapBasicButton(
     colorType: ButtonType,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isLoading: Boolean = false,
 ) {
     val style = colorType.toStyle(HapHapTheme.colors)
     val isEnabled = when (colorType) {
@@ -104,7 +111,7 @@ fun HapHapBasicButton(
                 color = if (isEnabled) style.backgroundColor else style.disabledBackgroundColor,
                 shape = RoundedCornerShape(8.dp),
             )
-            .noRippleClickable(onClick = onClick, isEnabled = isEnabled)
+            .noRippleClickable(onClick = onClick, isEnabled = isEnabled && !isLoading)
             .padding(horizontal = 8.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -115,7 +122,16 @@ fun HapHapBasicButton(
             textAlign = TextAlign.Center,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.alpha(if (isLoading) 0f else 1f),
         )
+
+        if (isLoading) {
+            HapHapLoadingDots(
+                modifier = Modifier
+                    .matchParentSize()
+                    .wrapContentSize(unbounded = true),
+            )
+        }
     }
 }
 
@@ -129,5 +145,34 @@ private fun HapHapBasicButtonPreview() {
             colorType = ButtonType.Primary(enabled = false),
             onClick = {},
         )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun HapHapBasicButtonLoadingPreview() {
+    HapHapTheme {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            HapHapBasicButton(
+                text = "확인",
+                textStyle = HapHapTheme.typography.body.b18,
+                colorType = ButtonType.Primary(enabled = true),
+                onClick = {},
+                modifier = Modifier.fillMaxWidth(),
+                isLoading = true,
+            )
+
+            HapHapBasicButton(
+                text = "취소",
+                textStyle = HapHapTheme.typography.body.b18,
+                colorType = ButtonType.Cancel,
+                onClick = {},
+                modifier = Modifier.fillMaxWidth(),
+                isLoading = true,
+            )
+        }
     }
 }

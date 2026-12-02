@@ -24,8 +24,11 @@ import com.haphap.app.core.designsystem.theme.HapHapTheme
 
 @Composable
 fun SplashRoute(
+    isFromPush: Boolean,
     navigateToHome: () -> Unit,
     navigateToLogin: () -> Unit,
+    navigateToPassCardDetail: (Int) -> Unit,
+    navigateToPassCardStorage: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SplashViewModel = hiltViewModel(),
 ) {
@@ -33,7 +36,16 @@ fun SplashRoute(
 
     LaunchedEffect(isLoggedIn) {
         when (isLoggedIn) {
-            true -> navigateToHome()
+            true -> {
+                val passCard = viewModel.recentUnconfirmedPassCard.value
+                when {
+                    isFromPush -> navigateToHome()
+                    passCard != null -> navigateToPassCardDetail(passCard.id)
+                    viewModel.hasUnconfirmedPassCard.value -> navigateToPassCardStorage()
+                    else -> navigateToHome()
+                }
+            }
+
             false -> navigateToLogin()
             null -> Unit
         }

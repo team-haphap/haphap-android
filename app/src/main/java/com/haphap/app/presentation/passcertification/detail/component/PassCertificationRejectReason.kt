@@ -60,11 +60,13 @@ fun PassCertificationRejectReason(
                 .padding(horizontal = 4.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(
-                text = reason,
-                style = HapHapTheme.typography.caption.sb12,
-                color = HapHapTheme.colors.gray500,
-            )
+            if (reason.isNotBlank()) {
+                Text(
+                    text = reason,
+                    style = HapHapTheme.typography.caption.sb12,
+                    color = HapHapTheme.colors.gray500,
+                )
+            }
 
             Text(
                 text = "내용이 잘 보이는 이미지로 다시 제출해주세요",

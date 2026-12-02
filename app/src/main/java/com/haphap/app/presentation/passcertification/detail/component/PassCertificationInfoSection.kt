@@ -120,7 +120,7 @@ private fun PassCertificationRejectChip(
 ) {
     Text(
         text = text,
-        style = HapHapTheme.typography.caption.sb10,
+        style = HapHapTheme.typography.body.sb14,
         color = HapHapTheme.colors.subred,
         modifier = modifier
             .clip(shape = CircleShape)

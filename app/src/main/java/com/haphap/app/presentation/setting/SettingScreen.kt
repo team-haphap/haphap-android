@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -22,6 +23,7 @@ import com.haphap.app.core.designsystem.component.modal.HapHapDialog
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.extensions.sendEmail
+import com.haphap.app.core.util.HapHapUrl
 import com.haphap.app.presentation.setting.SettingContract.SideEffect.NavigateToLeave
 import com.haphap.app.presentation.setting.SettingContract.SideEffect.NavigateToLogin
 import com.haphap.app.presentation.setting.SettingContract.SideEffect.NavigateToMyPage
@@ -44,6 +46,7 @@ fun SettingRoute(
     val lifecycleOwner = LocalLifecycleOwner.current
     val showToast = LocalToastTrigger.current
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
 
     LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -62,6 +65,8 @@ fun SettingRoute(
         uiState = uiState,
         onBackClick = viewModel::onBackClick,
         onInfoClick = navigateToAccountInfo,
+        onTermsClick = { runCatching { uriHandler.openUri(HapHapUrl.TERMS) } },
+        onPrivacyPolicyClick = { runCatching { uriHandler.openUri(HapHapUrl.PRIVACY_POLICY) } },
         onInquiryClick = { context.sendEmail() },
         onLogoutClick = viewModel::onLogoutClick,
         onLogoutDialogDismiss = viewModel::onLogoutDialogDismiss,
@@ -76,6 +81,8 @@ private fun SettingScreen(
     uiState: SettingContract.State,
     onBackClick: () -> Unit,
     onInfoClick: () -> Unit,
+    onTermsClick: () -> Unit,
+    onPrivacyPolicyClick: () -> Unit,
     onInquiryClick: () -> Unit,
     onLogoutClick: () -> Unit,
     onLogoutDialogDismiss: () -> Unit,
@@ -120,18 +127,15 @@ private fun SettingScreen(
 
                 SettingMenuItem(
                     text = "이용 약관",
-                    onClick = {},
+                    onClick = onTermsClick,
                 )
 
                 SettingMenuItem(
                     text = "개인정보 처리 방침",
-                    onClick = {},
+                    onClick = onPrivacyPolicyClick,
                 )
 
-                SettingMenuItem(
-                    text = "커뮤니티 운영 정책",
-                    onClick = {},
-                )
+                // TODO: 출시 이후 커뮤니티 운영 정책 메뉴 추가
 
                 SettingMenuItem(
                     text = "문의하기",
@@ -165,6 +169,8 @@ private fun SettingScreenPreview() {
             uiState = SettingContract.State(),
             onBackClick = {},
             onInfoClick = {},
+            onTermsClick = {},
+            onPrivacyPolicyClick = {},
             onInquiryClick = {},
             onLogoutClick = {},
             onLogoutDialogDismiss = {},
