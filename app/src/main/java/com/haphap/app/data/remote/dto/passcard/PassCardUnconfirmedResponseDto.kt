@@ -7,6 +7,8 @@ import kotlinx.serialization.Serializable
 data class PassCardUnconfirmedResponseDto(
     @SerialName("passCards")
     val passCards: List<PassCardUnconfirmedItemResponseDto>,
+    @SerialName("hasExpiredUnconfirmedCards")
+    val hasExpiredUnconfirmedCards: Boolean,
 )
 
 @Serializable
