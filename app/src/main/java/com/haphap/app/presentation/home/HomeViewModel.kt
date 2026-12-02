@@ -35,6 +35,13 @@ class HomeViewModel @Inject constructor(
         fetchAll()
     }
 
+    fun onRefresh() {
+        if (_uiState.value.isInitialLoading || _uiState.value.isRefreshing) return
+
+        _uiState.update { it.copy(isRefreshing = true) }
+        fetchAll()
+    }
+
     private fun fetchAll() {
         viewModelScope.launch {
             joinAll(
@@ -43,7 +50,10 @@ class HomeViewModel @Inject constructor(
                 fetchMyApplications(),
                 fetchRecentViews(),
             )
-            _uiState.update { it.copy(isInitialLoading = false) }
+            while (popularPostingsJob?.isActive == true) {
+                popularPostingsJob?.join()
+            }
+            _uiState.update { it.copy(isInitialLoading = false, isRefreshing = false) }
         }
     }
 

@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.R
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
@@ -104,6 +105,7 @@ fun HomeRoute(
 
     HomeScreen(
         uiState = uiState,
+        onRefresh = viewModel::onRefresh,
         onProfileClick = viewModel::onProfileClick,
         onSearchBarClick = viewModel::onSearchBarClick,
         onBannerClick = viewModel::onBannerClick,
@@ -128,6 +130,7 @@ fun HomeRoute(
 @Composable
 private fun HomeScreen(
     uiState: HomeContract.State,
+    onRefresh: () -> Unit,
     onProfileClick: () -> Unit,
     onSearchBarClick: () -> Unit,
     onBannerClick: (String?) -> Unit,
@@ -164,81 +167,86 @@ private fun HomeScreen(
                 )
             }
 
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth(),
+            HapHapPullToRefreshBox(
+                isRefreshing = uiState.isRefreshing,
+                onRefresh = onRefresh,
             ) {
-                item {
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    if (uiState.isBannerLoading) {
-                        HomeBannerSkeleton()
-                    } else {
-                        HomeBannerSection(
-                            bannerList = uiState.bannerList,
-                            onBannerClick = onBannerClick,
-                        )
-                    }
-                }
-
-                if (uiState.myApplicationCardList.isNotEmpty()) {
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
                     item {
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        HomeMyApplicationSection(
-                            myApplicationCardList = uiState.myApplicationCardList,
-                            onListCardClick = onListCardClick,
-                            onMoreClick = onMyApplicationMoreClick,
-                        )
+                        if (uiState.isBannerLoading) {
+                            HomeBannerSkeleton()
+                        } else {
+                            HomeBannerSection(
+                                bannerList = uiState.bannerList,
+                                onBannerClick = onBannerClick,
+                            )
+                        }
                     }
-                }
 
-                if (uiState.isRecentJobLoading) {
+                    if (uiState.myApplicationCardList.isNotEmpty()) {
+                        item {
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            HomeMyApplicationSection(
+                                myApplicationCardList = uiState.myApplicationCardList,
+                                onListCardClick = onListCardClick,
+                                onMoreClick = onMyApplicationMoreClick,
+                            )
+                        }
+                    }
+
+                    if (uiState.isRecentJobLoading) {
+                        item {
+                            HomeRecentJobSectionSkeleton()
+
+                            Spacer(modifier = Modifier.height(12.dp))
+                        }
+                    } else if (uiState.recentJobCardList.isNotEmpty()) {
+                        item {
+                            HomeRecentJobSection(
+                                recentJobCardList = uiState.recentJobCardList,
+                                onRecentCardClick = onRecentCardClick,
+                            )
+
+                            Spacer(modifier = Modifier.height(12.dp))
+                        }
+                    }
+
                     item {
-                        HomeRecentJobSectionSkeleton()
-
-                        Spacer(modifier = Modifier.height(12.dp))
+                        if (uiState.isPopularJobLoading) {
+                            HomePopularJobSectionSkeleton()
+                        } else {
+                            HomePopularJobSection(
+                                popularJobCardList = uiState.popularJobCardList,
+                                isError = uiState.isPopularJobError,
+                                isCardLoading = uiState.isPopularJobCardLoading,
+                                categoryChipState = uiState.categoryChipState,
+                                onFilterClick = onFilterClick,
+                                onFilterIconClick = onFilterIconClick,
+                                onPopularCardClick = onPopularCardClick,
+                            )
+                        }
                     }
-                } else if (uiState.recentJobCardList.isNotEmpty()) {
+
                     item {
-                        HomeRecentJobSection(
-                            recentJobCardList = uiState.recentJobCardList,
-                            onRecentCardClick = onRecentCardClick,
-                        )
+                        if (uiState.isInitialLoading) {
+                            HomeBottomBannerSkeleton()
+                        } else {
+                            Image(
+                                painter = painterResource(id = R.drawable.img_home_banner), //Todo: 추후 핸드오프 예정, 커뮤니티 화면으로 연결
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                            )
+                        }
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(64.dp))
                     }
-                }
-
-                item {
-                    if (uiState.isPopularJobLoading) {
-                        HomePopularJobSectionSkeleton()
-                    } else {
-                        HomePopularJobSection(
-                            popularJobCardList = uiState.popularJobCardList,
-                            isError = uiState.isPopularJobError,
-                            isCardLoading = uiState.isPopularJobCardLoading,
-                            categoryChipState = uiState.categoryChipState,
-                            onFilterClick = onFilterClick,
-                            onFilterIconClick = onFilterIconClick,
-                            onPopularCardClick = onPopularCardClick,
-                        )
-                    }
-                }
-
-                item {
-                    if (uiState.isInitialLoading) {
-                        HomeBottomBannerSkeleton()
-                    } else {
-                        Image(
-                            painter = painterResource(id = R.drawable.img_home_banner), //Todo: 추후 핸드오프 예정, 커뮤니티 화면으로 연결
-                            contentDescription = null,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 20.dp, vertical = 12.dp),
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(64.dp))
                 }
             }
         }
@@ -360,6 +368,7 @@ private fun HomeScreenPreview() {
                 isRecentJobLoading = false,
                 isPopularJobLoading = false,
             ),
+            onRefresh = {},
             onProfileClick = {},
             onSearchBarClick = {},
             onBannerClick = {},
@@ -379,6 +388,7 @@ private fun HomeScreenInitialLoadingPreview() {
     HapHapTheme {
         HomeScreen(
             uiState = HomeContract.State(),
+            onRefresh = {},
             onProfileClick = {},
             onSearchBarClick = {},
             onBannerClick = {},
@@ -404,6 +414,7 @@ private fun HomeScreenPopularCardLoadingPreview() {
                 isPopularJobLoading = false,
                 isPopularJobCardLoading = true,
             ),
+            onRefresh = {},
             onProfileClick = {},
             onSearchBarClick = {},
             onBannerClick = {},

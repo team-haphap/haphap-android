@@ -10,6 +10,7 @@ sealed interface PassCardStorageContract {
     data class State(
         val passCardStorageList: ImmutableList<PassCardStorageModel> = persistentListOf(),
         val isLoaded: Boolean = false,
+        val isRefreshing: Boolean = false,
     )
 
     sealed interface SideEffect {

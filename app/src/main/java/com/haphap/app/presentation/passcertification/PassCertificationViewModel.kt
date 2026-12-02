@@ -19,6 +19,13 @@ class PassCertificationViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(PassCertificationContract.State())
     val uiState: StateFlow<PassCertificationContract.State> = _uiState.asStateFlow()
 
+    fun onRefresh() {
+        if (_uiState.value.isRefreshing) return
+
+        _uiState.update { it.copy(isRefreshing = true) }
+        getRejectedCertifications()
+    }
+
     fun getRejectedCertifications() {
         if (_uiState.value.passCertificationUiState is PassCertificationUiState.Loading) return
         _uiState.update { it.copy(passCertificationUiState = PassCertificationUiState.Loading) }
@@ -42,6 +49,7 @@ class PassCertificationViewModel @Inject constructor(
                         )
                     }
                 }
+            _uiState.update { it.copy(isRefreshing = false) }
         }
     }
 }

@@ -17,6 +17,7 @@ sealed interface MyApplicationContract {
         val inProgressCount: Int = 0,
         val closedCount: Int = 0,
         val applicationList: ImmutableList<MyApplicationModel> = persistentListOf(),
+        val isRefreshing: Boolean = false,
     ) {
         val queryFilter: MyApplicationFilter
             get() = selectedFilters.singleOrNull()?.toFilter() ?: MyApplicationFilter.ALL

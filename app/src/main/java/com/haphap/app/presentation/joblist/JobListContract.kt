@@ -15,6 +15,7 @@ sealed interface JobListContract {
         val jobListUiState: JobListUiState = JobListUiState.Idle,
         val isFilterBottomSheetVisible: Boolean = false,
         val isInitialLoading: Boolean = true,
+        val isRefreshing: Boolean = false,
     )
 
     sealed interface SideEffect {

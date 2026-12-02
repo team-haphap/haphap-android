@@ -39,6 +39,13 @@ class JobListViewModel @Inject constructor(
         getJobList()
     }
 
+    fun onRefresh() {
+        if (_uiState.value.isInitialLoading || _uiState.value.isRefreshing) return
+
+        _uiState.update { it.copy(isRefreshing = true) }
+        getJobList()
+    }
+
     fun showFilterBottomSheet() {
         _uiState.update { it.copy(isFilterBottomSheetVisible = true) }
     }
@@ -68,7 +75,9 @@ class JobListViewModel @Inject constructor(
     fun getJobList() {
         jobListJob?.cancel()
         jobListJob = viewModelScope.launch {
-            _uiState.update { it.copy(jobListUiState = JobListUiState.Loading) }
+            if (!_uiState.value.isRefreshing) {
+                _uiState.update { it.copy(jobListUiState = JobListUiState.Loading) }
+            }
             val category = _uiState.value.categoryChipState.queryCategoryList
             jobListRepository.getJobList(category = category)
                 .onSuccess { result ->
@@ -81,6 +90,7 @@ class JobListViewModel @Inject constructor(
                                 JobListUiState.Success
                             },
                             isInitialLoading = false,
+                            isRefreshing = false,
                         )
                     }
                 }
@@ -90,6 +100,7 @@ class JobListViewModel @Inject constructor(
                         it.copy(
                             jobListUiState = JobListUiState.Failure(msg = "$error"),
                             isInitialLoading = false,
+                            isRefreshing = false,
                         )
                     }
                 }

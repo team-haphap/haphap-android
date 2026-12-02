@@ -24,6 +24,7 @@ sealed interface HomeContract {
         val isRecentJobLoading: Boolean = true,
         val isPopularJobLoading: Boolean = true,
         val isPopularJobCardLoading: Boolean = false,
+        val isRefreshing: Boolean = false,
     )
 
     sealed interface SideEffect {
