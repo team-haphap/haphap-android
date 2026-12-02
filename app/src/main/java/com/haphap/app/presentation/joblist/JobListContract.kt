@@ -13,8 +13,13 @@ sealed interface JobListContract {
         val categoryChipState: CategoryChipState = CategoryChipState(),
         val jobList: ImmutableList<JobItemModel> = persistentListOf(),
         val jobListUiState: JobListUiState = JobListUiState.Idle,
+        val isFilterBottomSheetVisible: Boolean = false,
         val isInitialLoading: Boolean = true,
     )
+
+    sealed interface SideEffect {
+        data class ShowToast(val message: String) : SideEffect
+    }
 }
 
 sealed interface JobListUiState {

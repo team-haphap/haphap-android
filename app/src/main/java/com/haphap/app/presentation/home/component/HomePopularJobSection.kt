@@ -36,6 +36,7 @@ fun HomePopularJobSection(
     isCardLoading: Boolean,
     categoryChipState: CategoryChipState,
     onFilterClick: (String) -> Unit,
+    onFilterIconClick: () -> Unit,
     onPopularCardClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -62,6 +63,8 @@ fun HomePopularJobSection(
             chipList = categoryChipState.chipList,
             selectedChips = categoryChipState.selectedChips,
             onFilterClick = onFilterClick,
+            onIconFilterClick = onFilterIconClick,
+            appliedFilterCount = categoryChipState.appliedFilterCount,
         )
 
         Spacer(modifier = Modifier.height(14.dp))
@@ -146,6 +149,7 @@ private fun HomePopularJobSectionPreview() {
             isCardLoading = false,
             categoryChipState = CategoryChipState(),
             onFilterClick = {},
+            onFilterIconClick = {},
             onPopularCardClick = {},
         )
     }
@@ -161,6 +165,7 @@ private fun HomePopularJobSectionCardLoadingPreview() {
             isCardLoading = true,
             categoryChipState = CategoryChipState(),
             onFilterClick = {},
+            onFilterIconClick = {},
             onPopularCardClick = {},
         )
     }
