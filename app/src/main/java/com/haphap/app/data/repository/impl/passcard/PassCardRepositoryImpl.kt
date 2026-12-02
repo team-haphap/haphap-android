@@ -29,12 +29,11 @@ class PassCardRepositoryImpl @Inject constructor(
                 .toModel()
         }
 
-    override suspend fun getUnconfirmedPassCards(): Result<List<PassCardUnconfirmedModel>> =
+    override suspend fun getUnconfirmedPassCards(): Result<PassCardUnconfirmedModel> =
         suspendRunCatching {
             passCardDataSource.getUnconfirmedPassCards()
                 .checkData()
-                .passCards
-                .map { it.toModel() }
+                .toModel()
         }
 
     override suspend fun patchPassCardConfirm(registrationId: Int): Result<Unit> =

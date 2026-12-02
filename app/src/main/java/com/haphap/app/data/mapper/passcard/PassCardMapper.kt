@@ -5,8 +5,7 @@ import com.haphap.app.data.model.passcard.PassCardStorageModel
 import com.haphap.app.data.model.passcard.PassCardUnconfirmedModel
 import com.haphap.app.data.remote.dto.passcard.PassCardDetailResponseDto
 import com.haphap.app.data.remote.dto.passcard.PassCardStorageItemResponseDto
-import java.time.LocalDateTime
-import com.haphap.app.data.remote.dto.passcard.PassCardUnconfirmedItemResponseDto
+import com.haphap.app.data.remote.dto.passcard.PassCardUnconfirmedResponseDto
 
 fun PassCardStorageItemResponseDto.toModel(): PassCardStorageModel =
     PassCardStorageModel(
@@ -28,14 +27,9 @@ fun PassCardDetailResponseDto.toModel(): PassCardDetailModel =
         stageName = stageName,
     )
 
-fun PassCardUnconfirmedItemResponseDto.toModel(): PassCardUnconfirmedModel =
+fun PassCardUnconfirmedResponseDto.toModel(): PassCardUnconfirmedModel =
     PassCardUnconfirmedModel(
-        id = registrationId,
-        userName = userName,
-        companyName = companyName,
-        recruitName = title,
-        logoUrl = companyCardLogoImageUrl,
-        backgroundImageUrl = cardImageUrl,
-        approvedAt = LocalDateTime.parse(approvedAt),
+        id = passCards.firstOrNull()?.registrationId,
+        hasExpiredUnconfirmedCards = hasExpiredUnconfirmedCards,
     )
 
