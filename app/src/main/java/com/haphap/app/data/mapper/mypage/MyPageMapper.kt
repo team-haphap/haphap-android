@@ -34,6 +34,7 @@ fun MyPageSummaryResponseDto.toModel(): MyPageSummaryModel =
         rejectedCertificationCount = passCertification.rejectedCount,
         approvedCertificationCount = passCertification.approvedCount,
         hasUpcomingAnnouncement = hasUpcomingAnnouncement,
+        recentPassCardId = recentPassCardIds.firstOrNull(),
     )
 
 fun MyRegistrationPreviewDto.toModel(): MyRecentApplicationModel =

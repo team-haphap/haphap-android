@@ -3,11 +3,14 @@ package com.haphap.app.presentation.joblist
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.haphap.app.data.repository.api.joblist.JobListRepository
+import com.haphap.app.presentation.common.state.CategoryChipState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -21,6 +24,8 @@ class JobListViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(JobListContract.State())
     val uiState = _uiState.asStateFlow()
 
+    private val _sideEffect = Channel<JobListContract.SideEffect>(Channel.BUFFERED)
+    val sideEffect = _sideEffect.receiveAsFlow()
     private var jobListJob: Job? = null
 
     init {
@@ -39,6 +44,32 @@ class JobListViewModel @Inject constructor(
 
         _uiState.update { it.copy(isRefreshing = true) }
         getJobList()
+    }
+
+    fun showFilterBottomSheet() {
+        _uiState.update { it.copy(isFilterBottomSheetVisible = true) }
+    }
+
+    fun dismissFilterBottomSheet() {
+        _uiState.update { it.copy(isFilterBottomSheetVisible = false) }
+    }
+
+    fun applyFilter(chipState: CategoryChipState) {
+        val currentState = _uiState.value
+        val isChanged = !currentState.categoryChipState.hasSameSelection(chipState)
+        val shouldFetch = isChanged || currentState.jobListUiState is JobListUiState.Failure
+
+        _uiState.update {
+            it.copy(
+                categoryChipState = if (isChanged) chipState else it.categoryChipState,
+                isFilterBottomSheetVisible = false,
+            )
+        }
+        if (shouldFetch) getJobList()
+
+        viewModelScope.launch {
+            _sideEffect.send(JobListContract.SideEffect.ShowToast(chipState.appliedToastMessage))
+        }
     }
 
     fun getJobList() {

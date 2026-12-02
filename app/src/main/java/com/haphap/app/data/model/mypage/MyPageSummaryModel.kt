@@ -7,4 +7,5 @@ data class MyPageSummaryModel(
     val rejectedCertificationCount: Int,
     val approvedCertificationCount: Int,
     val hasUpcomingAnnouncement: Boolean,
+    val recentPassCardId: Int?,
 )

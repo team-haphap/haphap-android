@@ -18,6 +18,7 @@ sealed interface HomeContract {
         val recentJobCardList: ImmutableList<RecentJobCardModel> = persistentListOf(),
         val popularJobCardList: ImmutableList<PopularJobCardModel> = persistentListOf(),
         val isPopularJobError: Boolean = false,
+        val isFilterBottomSheetVisible: Boolean = false,
         val isInitialLoading: Boolean = true,
         val isBannerLoading: Boolean = true,
         val isRecentJobLoading: Boolean = true,
@@ -32,5 +33,6 @@ sealed interface HomeContract {
         data class NavigateToJobDetail(val postingId: Int) : SideEffect
         data object NavigateToMyPage : SideEffect
         data class OpenUrl(val url: String) : SideEffect
+        data class ShowToast(val message: String) : SideEffect
     }
 }

@@ -23,16 +23,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.card.HapHapCard
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
+import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.data.model.list.JobItemModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
 import com.haphap.app.presentation.common.component.HapHapCategoryChipListSkeleton
+import com.haphap.app.presentation.common.component.HapHapCategoryFilterBottomSheet
 import com.haphap.app.presentation.joblist.component.IconEmptyComponent
 import com.haphap.app.presentation.joblist.component.skeleton.JobListGridSkeleton
 import kotlinx.collections.immutable.persistentListOf
@@ -48,6 +53,18 @@ fun JobListRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val gridState = rememberLazyGridState()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val showToast = LocalToastTrigger.current
+
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            viewModel.sideEffect.collect { sideEffect ->
+                when (sideEffect) {
+                    is JobListContract.SideEffect.ShowToast -> showToast(sideEffect.message, false)
+                }
+            }
+        }
+    }
 
     LaunchedEffect(
         uiState.categoryChipState.selectedChips
@@ -60,10 +77,19 @@ fun JobListRoute(
         gridState = gridState,
         onSearchBarClick = navigateToSearch,
         onFilterClick = { viewModel.updateSelectedChips(it) },
+        onFilterIconClick = viewModel::showFilterBottomSheet,
         onCardClick = { navigateToJobDetail(it) },
         onRefresh = viewModel::onRefresh,
         modifier = modifier,
     )
+
+    if (uiState.isFilterBottomSheetVisible) {
+        HapHapCategoryFilterBottomSheet(
+            appliedChipState = uiState.categoryChipState,
+            onDismissRequest = viewModel::dismissFilterBottomSheet,
+            onApplyClick = viewModel::applyFilter,
+        )
+    }
 }
 
 @Composable
@@ -72,6 +98,7 @@ private fun JobListScreen(
     gridState: LazyGridState,
     onSearchBarClick: () -> Unit,
     onFilterClick: (String) -> Unit,
+    onFilterIconClick: () -> Unit,
     onCardClick: (Int) -> Unit,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
@@ -112,6 +139,8 @@ private fun JobListScreen(
                         chipList = uiState.categoryChipState.chipList,
                         selectedChips = uiState.categoryChipState.selectedChips,
                         onFilterClick = onFilterClick,
+                        onIconFilterClick = onFilterIconClick,
+                        appliedFilterCount = uiState.categoryChipState.appliedFilterCount,
                     )
                 }
 
@@ -222,6 +251,7 @@ private fun JobListScreenPreview() {
             gridState = rememberLazyGridState(),
             onSearchBarClick = {},
             onFilterClick = {},
+            onFilterIconClick = {},
             onCardClick = {},
             onRefresh = {},
         )
@@ -237,6 +267,7 @@ private fun JobListScreenInitialLoadingPreview() {
             gridState = rememberLazyGridState(),
             onSearchBarClick = {},
             onFilterClick = {},
+            onFilterIconClick = {},
             onCardClick = {},
             onRefresh = {},
         )
@@ -255,6 +286,7 @@ private fun JobListScreenFilterLoadingPreview() {
             gridState = rememberLazyGridState(),
             onSearchBarClick = {},
             onFilterClick = {},
+            onFilterIconClick = {},
             onCardClick = {},
             onRefresh = {},
         )
