@@ -6,7 +6,8 @@ enum class CardType(
     BIG(
         imageRatio = 155f / 74f,
     ),
-    SMALL(
-        imageRatio = 155f / 74f,
-    ),
+    //Todo: 비율 확인 필요
+//    SMALL(
+//        imageRatio = 155f / 74f,
+//    ),
 }

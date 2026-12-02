@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,12 +37,18 @@ fun HapHapInfoChip(
 
     Text(
         text = chipText,
-        style = HapHapTheme.typography.caption.sb12,
+        style = if(type == InfoChipType.CLOSED_DARKNESS) HapHapTheme.typography.caption.m10 else HapHapTheme.typography.caption.sb12,
         color = textColor,
         modifier = modifier
-            .clip(shape = RoundedCornerShape(4.dp))
+            .clip(
+                shape = if (type == InfoChipType.CLOSED_DARKNESS) CircleShape
+                else RoundedCornerShape(4.dp)
+            )
             .background(color = backgroundColor)
-            .padding(horizontal = 6.dp),
+            .padding(
+                vertical = if (type == InfoChipType.CLOSED_DARKNESS) 2.dp else 0.dp,
+                horizontal = 6.dp
+            ),
     )
 }
 
@@ -67,6 +74,13 @@ private fun HapHapInfoChipPreview() {
             HapHapInfoChip(
                 chipText = "마감",
                 type = InfoChipType.CLOSED,
+            )
+
+            Spacer(modifier = Modifier.width(6.dp))
+
+            HapHapInfoChip(
+                chipText = "마감",
+                type = InfoChipType.CLOSED_DARKNESS,
             )
         }
     }

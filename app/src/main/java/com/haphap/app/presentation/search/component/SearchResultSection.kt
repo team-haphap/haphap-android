@@ -77,7 +77,7 @@ fun SearchResultSection(
                         key = { it.id }
                     ) {
                         HapHapCard(
-                            type = CardType.SMALL,
+                            type = CardType.BIG,
                             imageUrl = it.imageUrl,
                             category = it.category,
                             stage = it.stage,

@@ -39,7 +39,7 @@ fun HapHapDeadlineChip(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = if (stage.isEmpty()) "발표" else "$stage 발표",
+            text = if (stage.isEmpty()) "발표" else stage,
             style = HapHapTheme.typography.caption.m10,
             color = HapHapTheme.colors.gray600,
         )
@@ -48,7 +48,6 @@ fun HapHapDeadlineChip(
             style = HapHapTheme.typography.caption.m10,
             color = HapHapTheme.colors.gray700,
         )
-        //Todo: 추후 마감칩 추가
     }
 }
 
