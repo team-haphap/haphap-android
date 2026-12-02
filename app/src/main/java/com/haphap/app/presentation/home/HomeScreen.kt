@@ -27,11 +27,13 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.R
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
+import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.home.BannerItemModel
 import com.haphap.app.data.model.home.MyApplicationCardModel
 import com.haphap.app.data.model.home.PopularJobCardModel
 import com.haphap.app.data.model.home.RecentJobCardModel
+import com.haphap.app.presentation.common.component.HapHapCategoryFilterBottomSheet
 import com.haphap.app.presentation.home.component.HomeBannerSection
 import com.haphap.app.presentation.home.component.HomeMyApplicationSection
 import com.haphap.app.presentation.home.component.HomePopularJobSection
@@ -57,6 +59,7 @@ fun HomeRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     val uriHandler = LocalUriHandler.current
+    val showToast = LocalToastTrigger.current
 
     LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -86,6 +89,10 @@ fun HomeRoute(
                             runCatching { uriHandler.openUri(sideEffect.url) }
                         }
                     }
+
+                    is HomeContract.SideEffect.ShowToast -> {
+                        showToast(sideEffect.message, false)
+                    }
                 }
             }
         }
@@ -101,12 +108,21 @@ fun HomeRoute(
         onSearchBarClick = viewModel::onSearchBarClick,
         onBannerClick = viewModel::onBannerClick,
         onFilterClick = { viewModel.updateSelectedChips(it) },
+        onFilterIconClick = viewModel::showFilterBottomSheet,
         onRecentCardClick = viewModel::onCardClick,
         onListCardClick = viewModel::onCardClick,
         onMyApplicationMoreClick = navigateToMyApplication,
         onPopularCardClick = viewModel::onCardClick,
         modifier = modifier,
     )
+
+    if (uiState.isFilterBottomSheetVisible) {
+        HapHapCategoryFilterBottomSheet(
+            appliedChipState = uiState.categoryChipState,
+            onDismissRequest = viewModel::dismissFilterBottomSheet,
+            onApplyClick = viewModel::applyFilter,
+        )
+    }
 }
 
 @Composable
@@ -116,6 +132,7 @@ private fun HomeScreen(
     onSearchBarClick: () -> Unit,
     onBannerClick: (String?) -> Unit,
     onFilterClick: (String) -> Unit,
+    onFilterIconClick: () -> Unit,
     onRecentCardClick: (Int) -> Unit,
     onListCardClick: (Int) -> Unit,
     onMyApplicationMoreClick: () -> Unit,
@@ -202,6 +219,7 @@ private fun HomeScreen(
                             isCardLoading = uiState.isPopularJobCardLoading,
                             categoryChipState = uiState.categoryChipState,
                             onFilterClick = onFilterClick,
+                            onFilterIconClick = onFilterIconClick,
                             onPopularCardClick = onPopularCardClick,
                         )
                     }
@@ -346,6 +364,7 @@ private fun HomeScreenPreview() {
             onSearchBarClick = {},
             onBannerClick = {},
             onFilterClick = {},
+            onFilterIconClick = {},
             onRecentCardClick = {},
             onListCardClick = {},
             onMyApplicationMoreClick = {},
@@ -364,6 +383,7 @@ private fun HomeScreenInitialLoadingPreview() {
             onSearchBarClick = {},
             onBannerClick = {},
             onFilterClick = {},
+            onFilterIconClick = {},
             onRecentCardClick = {},
             onListCardClick = {},
             onMyApplicationMoreClick = {},
@@ -388,6 +408,7 @@ private fun HomeScreenPopularCardLoadingPreview() {
             onSearchBarClick = {},
             onBannerClick = {},
             onFilterClick = {},
+            onFilterIconClick = {},
             onRecentCardClick = {},
             onListCardClick = {},
             onMyApplicationMoreClick = {},

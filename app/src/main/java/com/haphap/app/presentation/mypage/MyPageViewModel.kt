@@ -48,6 +48,7 @@ class MyPageViewModel @Inject constructor(
                             point = model.point,
                             rejectedCertificationCount = model.rejectedCertificationCount,
                             approvedCertificationCount = model.approvedCertificationCount,
+                            recentPassCardId = model.recentPassCardId,
                             hasUpcomingAnnouncement = model.hasUpcomingAnnouncement,
                         )
                     }

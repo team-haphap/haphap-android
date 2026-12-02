@@ -51,6 +51,7 @@ fun MyPageRoute(
     navigateToJobDetail: (Int) -> Unit,
     navigateToProfile: () -> Unit,
     navigateToPassCertification: () -> Unit,
+    navigateToPassCardDetail: (Int) -> Unit,
     navigateToPassCardStorage: () -> Unit,
     navigateToMyApplication: () -> Unit,
     navigateToScrapList: () -> Unit,
@@ -86,7 +87,14 @@ fun MyPageRoute(
         onAnnouncementClick = navigateToCalendar,
         onSubmitCertificationClick = navigateToPassCertification,
         onDisabledCertificationClick = viewModel::onDisabledCertificationClick,
-        onPassCardClick = navigateToPassCardStorage,
+        onPassCardClick = {
+            val recentPassCardId = uiState.recentPassCardId
+            if (recentPassCardId != null) {
+                navigateToPassCardDetail(recentPassCardId)
+            } else {
+                navigateToPassCardStorage()
+            }
+        },
         onApplicationClick = navigateToJobDetail,
         onApplicationMoreClick = navigateToMyApplication,
         onBookmarkedJobClick = navigateToScrapList,
