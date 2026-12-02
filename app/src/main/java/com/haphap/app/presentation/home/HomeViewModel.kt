@@ -49,6 +49,9 @@ class HomeViewModel @Inject constructor(
                 fetchMyApplications(),
                 fetchRecentViews(),
             )
+            while (popularPostingsJob?.isActive == true) {
+                popularPostingsJob?.join()
+            }
             _uiState.update { it.copy(isInitialLoading = false, isRefreshing = false) }
         }
     }
