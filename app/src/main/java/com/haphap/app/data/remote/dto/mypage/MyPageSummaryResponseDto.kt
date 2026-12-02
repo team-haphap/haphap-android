@@ -11,6 +11,8 @@ data class MyPageSummaryResponseDto(
     val passCertification: MyPagePassCertificationDto,
     @SerialName("hasUpcomingAnnouncement")
     val hasUpcomingAnnouncement: Boolean,
+    @SerialName("recentPassCardIds")
+    val recentPassCardIds: List<Int>,
 )
 
 @Serializable

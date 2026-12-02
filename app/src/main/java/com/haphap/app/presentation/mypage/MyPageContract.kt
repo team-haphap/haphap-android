@@ -14,6 +14,7 @@ sealed interface MyPageContract {
         val alarmCount: Int = 0,
         val rejectedCertificationCount: Int = 0,
         val approvedCertificationCount: Int = 0,
+        val recentPassCardId: Int? = null,
         val hasUpcomingAnnouncement: Boolean = false,
         val applicationList: ImmutableList<MyRecentApplicationModel> = persistentListOf(),
         val myPageUiState: MyPageUiState = MyPageUiState.Idle,
@@ -32,9 +33,6 @@ sealed interface MyPageContract {
             val message: String,
             val isAlarm: Boolean = false,
         ) : SideEffect()
-
-        data class NavigateToPassCardDetail(val id: Int) : SideEffect()
-        data object NavigateToPassCardStorage : SideEffect()
     }
 }
 

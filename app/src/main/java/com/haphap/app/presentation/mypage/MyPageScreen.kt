@@ -71,8 +71,6 @@ fun MyPageRoute(
             viewModel.sideEffect.collect { sideEffect ->
                 when (sideEffect) {
                     is OnShowToast -> showToast(sideEffect.message, sideEffect.isAlarm)
-                    is MyPageContract.SideEffect.NavigateToPassCardDetail -> navigateToPassCardDetail(sideEffect.id)
-                    MyPageContract.SideEffect.NavigateToPassCardStorage -> navigateToPassCardStorage()
                 }
             }
         }
@@ -89,7 +87,14 @@ fun MyPageRoute(
         onAnnouncementClick = navigateToCalendar,
         onSubmitCertificationClick = navigateToPassCertification,
         onDisabledCertificationClick = viewModel::onDisabledCertificationClick,
-        onPassCardClick = viewModel::onPassCardClick,
+        onPassCardClick = {
+            val recentPassCardId = uiState.recentPassCardId
+            if (recentPassCardId != null) {
+                navigateToPassCardDetail(recentPassCardId)
+            } else {
+                navigateToPassCardStorage()
+            }
+        },
         onApplicationClick = navigateToJobDetail,
         onApplicationMoreClick = navigateToMyApplication,
         onBookmarkedJobClick = navigateToScrapList,
