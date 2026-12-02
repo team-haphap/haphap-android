@@ -24,7 +24,7 @@ private val IndicatorStrokeWidth = 5.dp
 fun HapHapCircularProgressIndicator(
     modifier: Modifier = Modifier,
 ) {
-    val trackColor = HapHapTheme.colors.sub100
+    val trackColor = HapHapTheme.colors.sub300.copy(alpha = 0.3f)
 
     CircularProgressIndicator(
         modifier = modifier
