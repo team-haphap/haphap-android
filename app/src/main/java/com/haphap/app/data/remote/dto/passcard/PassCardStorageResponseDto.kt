@@ -21,6 +21,4 @@ data class PassCardStorageItemResponseDto(
     val title: String,
     @SerialName("category")
     val category: String,
-    @SerialName("confirmedAt")
-    val confirmedAt: String,
 )

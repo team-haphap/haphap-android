@@ -15,7 +15,6 @@ fun PassCardStorageItemResponseDto.toModel(): PassCardStorageModel =
         companyName = companyName,
         category = category,
         title = title,
-        approvedAt = LocalDateTime.parse(confirmedAt),
     )
 
 fun PassCardDetailResponseDto.toModel(): PassCardDetailModel =
