@@ -10,6 +10,7 @@ sealed interface ScrapListContract {
     data class State(
         val scrapList: ImmutableList<ScrapModel> = persistentListOf(),
         val scrapListUiState: ScrapListUiState = ScrapListUiState.Idle,
+        val isRefreshing: Boolean = false,
     ) {
         val isEmpty: Boolean
             get() = scrapListUiState is ScrapListUiState.Success && scrapList.isEmpty()

@@ -19,6 +19,7 @@ sealed interface MyPageContract {
         val applicationList: ImmutableList<MyRecentApplicationModel> = persistentListOf(),
         val myPageUiState: MyPageUiState = MyPageUiState.Idle,
         val applicationListUiState: MyPageUiState = MyPageUiState.Idle,
+        val isRefreshing: Boolean = false,
     ) {
         val isLoading: Boolean
             get() = myPageUiState is MyPageUiState.Idle || myPageUiState is MyPageUiState.Loading

@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -40,11 +41,10 @@ class JobDetailViewModel @Inject constructor(
 
     private var isScrapStateLoaded = false
     private var scrapJob: Job? = null
+    private var fetchJob: Job? = null
 
     init {
-        fetchJobPostingDetail()
-        fetchJobPostingStages()
-        fetchJobPostingStageStatuses()
+        fetchAll()
         recordView()
         viewCount()
     }
@@ -79,18 +79,23 @@ class JobDetailViewModel @Inject constructor(
         }
     }
 
-    fun onRefreshClick() {
-        viewModelScope.launch {
-            jobDetailRepository.getJobPostingDetail(postingId)
-                .onSuccess { model ->
-                    Timber.d("실시간 전형 제보 새로고침 성공했습니다.")
-                    _uiState.update { currentState ->
-                        currentState.copy(reports = model.reports)
-                    }
-                }
-                .onFailure { throwable ->
-                    Timber.e("$throwable 실시간 전형 제보 조회 실패했습니다.")
-                }
+    fun onRefresh() {
+        if (fetchJob?.isActive == true) return
+
+        _uiState.update { it.copy(isRefreshing = true) }
+        fetchAll()
+    }
+
+    private fun fetchAll() {
+        if (fetchJob?.isActive == true) return
+
+        fetchJob = viewModelScope.launch {
+            joinAll(
+                fetchJobPostingDetail(),
+                fetchJobPostingStages(),
+                fetchJobPostingStageStatuses(),
+            )
+            _uiState.update { it.copy(isRefreshing = false) }
         }
     }
 
@@ -103,10 +108,10 @@ class JobDetailViewModel @Inject constructor(
         }
     }
 
-    private fun fetchJobPostingDetail() {
+    private fun fetchJobPostingDetail(): Job {
         _uiState.update { it.copy(uiState = JobDetailUiState.Loading) }
 
-        viewModelScope.launch {
+        return viewModelScope.launch {
             jobDetailRepository.getJobPostingDetail(postingId)
                 .onSuccess { model ->
                     _uiState.update { currentState ->
@@ -139,15 +144,15 @@ class JobDetailViewModel @Inject constructor(
         }
     }
 
-    private fun fetchJobPostingStages() {
-        viewModelScope.launch {
+    private fun fetchJobPostingStages(): Job {
+        return viewModelScope.launch {
             jobDetailRepository.getJobPostingStages(postingId)
                 .onSuccess { resultTabs ->
                     _uiState.update { currentState ->
                         currentState.copy(resultTabs = resultTabs.toImmutableList())
                     }
                     resultTabs.getOrNull(_uiState.value.selectedTab)?.let { tab ->
-                        fetchJobPostingStageStatistic(tab.stageId)
+                        fetchJobPostingStageStatistic(tab.stageId).join()
                     }
                 }
                 .onFailure { throwable ->
@@ -163,8 +168,8 @@ class JobDetailViewModel @Inject constructor(
         }
     }
 
-    private fun fetchJobPostingStageStatistic(stageId: Int) {
-        viewModelScope.launch {
+    private fun fetchJobPostingStageStatistic(stageId: Int): Job {
+        return viewModelScope.launch {
             jobDetailRepository.getJobPostingStageStatistic(postingId, stageId)
                 .onSuccess { result ->
                     _uiState.update { currentState ->
@@ -184,8 +189,8 @@ class JobDetailViewModel @Inject constructor(
         }
     }
 
-    private fun fetchJobPostingStageStatuses() {
-        viewModelScope.launch {
+    private fun fetchJobPostingStageStatuses(): Job {
+        return viewModelScope.launch {
             jobDetailRepository.getJobPostingStageStatuses(postingId)
                 .onSuccess { stages ->
                     _uiState.update { currentState ->

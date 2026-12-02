@@ -3,16 +3,19 @@ package com.haphap.app.presentation.myapplication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,6 +26,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.core.designsystem.component.chip.FilterChipContent
 import com.haphap.app.core.designsystem.component.chip.HapHapFilterChip
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.empty.RegisterEmpty
 import com.haphap.app.core.designsystem.component.topbar.HapHapTextTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -47,6 +51,7 @@ fun MyApplicationRoute(
         onFilterClick = viewModel::onFilterClick,
         onApplicationClick = navigateToJobDetail,
         onRegisterClick = navigateToRegister,
+        onRefresh = viewModel::onRefresh,
         modifier = modifier,
     )
 }
@@ -58,6 +63,7 @@ private fun MyApplicationScreen(
     onFilterClick: (MyApplicationFilterType) -> Unit,
     onApplicationClick: (Int) -> Unit,
     onRegisterClick: () -> Unit,
+    onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -81,51 +87,70 @@ private fun MyApplicationScreen(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        Row(
+        HapHapPullToRefreshBox(
+            isRefreshing = uiState.isRefreshing,
+            onRefresh = onRefresh,
             modifier = Modifier
-                .horizontalScroll(rememberScrollState())
-                .padding(vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .fillMaxWidth()
+                .weight(1f),
         ) {
-            MyApplicationFilterType.entries.forEach { filter ->
-                HapHapFilterChip(
-                    content = FilterChipContent.TextContent(uiState.filterLabel(filter)),
-                    onFilterClick = { onFilterClick(filter) },
-                    isFilterSelected = filter in uiState.selectedFilters,
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        if (uiState.applicationList.isEmpty()) {
-            Spacer(modifier = Modifier.weight(197f))
-
-            RegisterEmpty(
-                title = "지원한 내역이 없어요.",
-                description = "를 통해 지원 내역을 등록해보세요",
-                onRegisterClick = onRegisterClick,
-            )
-
-            Spacer(modifier = Modifier.weight(318f))
-        } else {
-            LazyColumn(
-                contentPadding = PaddingValues(vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                items(
-                    items = uiState.applicationList,
-                    key = { it.postingId },
+            Column(modifier = Modifier.fillMaxSize()) {
+                Row(
+                    modifier = Modifier
+                        .horizontalScroll(rememberScrollState())
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    MyApplicationCardItem(
-                        logoImageUrl = it.logoImageUrl,
-                        company = it.companyName,
-                        title = it.title,
-                        currentStage = it.currentStage,
-                        isClosed = it.isClosed,
-                        result = it.result,
-                        onClick = { onApplicationClick(it.postingId) },
-                    )
+                    MyApplicationFilterType.entries.forEach { filter ->
+                        HapHapFilterChip(
+                            content = FilterChipContent.TextContent(uiState.filterLabel(filter)),
+                            onFilterClick = { onFilterClick(filter) },
+                            isFilterSelected = filter in uiState.selectedFilters,
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                if (uiState.applicationList.isEmpty()) {
+                    BoxWithConstraints(modifier = Modifier.weight(1f)) {
+                        Column(
+                            modifier = Modifier
+                                .verticalScroll(rememberScrollState())
+                                .height(maxHeight),
+                        ) {
+                            Spacer(modifier = Modifier.weight(197f))
+
+                            RegisterEmpty(
+                                title = "지원한 내역이 없어요.",
+                                description = "를 통해 지원 내역을 등록해보세요",
+                                onRegisterClick = onRegisterClick,
+                            )
+
+                            Spacer(modifier = Modifier.weight(318f))
+                        }
+                    }
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(vertical = 6.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(
+                            items = uiState.applicationList,
+                            key = { it.postingId },
+                        ) {
+                            MyApplicationCardItem(
+                                logoImageUrl = it.logoImageUrl,
+                                company = it.companyName,
+                                title = it.title,
+                                currentStage = it.currentStage,
+                                isClosed = it.isClosed,
+                                result = it.result,
+                                onClick = { onApplicationClick(it.postingId) },
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -172,6 +197,7 @@ private fun MyApplicationScreenPreview() {
             onFilterClick = {},
             onApplicationClick = {},
             onRegisterClick = {},
+            onRefresh = {},
         )
     }
 }
@@ -186,6 +212,7 @@ private fun MyApplicationScreenEmptyPreview() {
             onFilterClick = {},
             onApplicationClick = {},
             onRegisterClick = {},
+            onRefresh = {},
         )
     }
 }

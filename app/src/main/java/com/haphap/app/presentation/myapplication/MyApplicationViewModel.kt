@@ -36,9 +36,17 @@ class MyApplicationViewModel @Inject constructor(
         _uiState.value = updatedState
         if (updatedState.queryFilter == loadedFilter) {
             getMyApplicationsJob?.cancel()
+            _uiState.update { it.copy(isRefreshing = false) }
         } else {
             getMyApplicationList(updatedState.queryFilter)
         }
+    }
+
+    fun onRefresh() {
+        if (_uiState.value.isRefreshing) return
+
+        _uiState.update { it.copy(isRefreshing = true) }
+        getMyApplicationList(_uiState.value.queryFilter)
     }
 
     private fun getMyApplicationList(filter: MyApplicationFilter) {
@@ -58,6 +66,7 @@ class MyApplicationViewModel @Inject constructor(
                 .onFailure { error ->
                     Timber.e("내 지원 내역 리스트를 불러오지 못했습니다. $error")
                 }
+            _uiState.update { it.copy(isRefreshing = false) }
         }
     }
 }

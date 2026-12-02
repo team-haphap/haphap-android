@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,6 +22,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.presentation.scrap.ScrapListContract.SideEffect.OnShowToast
 import androidx.compose.ui.tooling.preview.Preview
@@ -60,9 +63,11 @@ fun ScrapListRoute(
     ScrapListScreen(
         scrapList = uiState.scrapList,
         isEmpty = uiState.isEmpty,
+        isRefreshing = uiState.isRefreshing,
         onBackClick = navigateBack,
         onItemClick = navigateToJobDetail,
         onScrapClick = viewModel::onScrapClick,
+        onRefresh = viewModel::onRefresh,
         modifier = modifier,
     )
 }
@@ -71,9 +76,11 @@ fun ScrapListRoute(
 private fun ScrapListScreen(
     scrapList: ImmutableList<ScrapModel>,
     isEmpty: Boolean,
+    isRefreshing: Boolean,
     onBackClick: () -> Unit,
     onItemClick: (Int) -> Unit,
     onScrapClick: (Int) -> Unit,
+    onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -95,28 +102,42 @@ private fun ScrapListScreen(
                 .padding(vertical = 12.dp),
         )
 
-        if (isEmpty) {
-            ScrapEmptyComponent()
-            return@Column
-        }
-
-        LazyColumn(
-            contentPadding = PaddingValues(vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+        HapHapPullToRefreshBox(
+            isRefreshing = isRefreshing,
+            onRefresh = onRefresh,
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
         ) {
-            items(
-                items = scrapList,
-                key = { it.postingId },
-            ) { scrap ->
-                ScrapItem(
-                    imageUrl = scrap.logoImageUrl,
-                    companyName = scrap.companyName,
-                    category = scrap.category,
-                    title = scrap.title,
-                    isScrapped = scrap.isScrapped,
-                    onItemClick = { onItemClick(scrap.postingId) },
-                    onScrapClick = { onScrapClick(scrap.postingId) },
-                )
+            if (isEmpty) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    ScrapEmptyComponent()
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(
+                        items = scrapList,
+                        key = { it.postingId },
+                    ) { scrap ->
+                        ScrapItem(
+                            imageUrl = scrap.logoImageUrl,
+                            companyName = scrap.companyName,
+                            category = scrap.category,
+                            title = scrap.title,
+                            isScrapped = scrap.isScrapped,
+                            onItemClick = { onItemClick(scrap.postingId) },
+                            onScrapClick = { onScrapClick(scrap.postingId) },
+                        )
+                    }
+                }
             }
         }
     }
@@ -152,9 +173,11 @@ private fun ScrapListScreenPreview() {
                 ),
             ),
             isEmpty = false,
+            isRefreshing = false,
             onBackClick = {},
             onItemClick = {},
             onScrapClick = {},
+            onRefresh = {},
         )
     }
 }
@@ -166,9 +189,11 @@ private fun ScrapListScreenEmptyPreview() {
         ScrapListScreen(
             scrapList = persistentListOf(),
             isEmpty = true,
+            isRefreshing = false,
             onBackClick = {},
             onItemClick = {},
             onScrapClick = {},
+            onRefresh = {},
         )
     }
 }
