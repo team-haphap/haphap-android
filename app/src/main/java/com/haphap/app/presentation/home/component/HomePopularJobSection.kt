@@ -39,7 +39,6 @@ fun HomePopularJobSection(
     onFilterIconClick: () -> Unit,
     onPopularCardClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    appliedFilterCount: Int? = null,
 ) {
     val lazyListState = rememberLazyListState()
 
@@ -65,7 +64,7 @@ fun HomePopularJobSection(
             selectedChips = categoryChipState.selectedChips,
             onFilterClick = onFilterClick,
             onIconFilterClick = onFilterIconClick,
-            appliedFilterCount = appliedFilterCount,
+            appliedFilterCount = categoryChipState.appliedFilterCount,
         )
 
         Spacer(modifier = Modifier.height(14.dp))

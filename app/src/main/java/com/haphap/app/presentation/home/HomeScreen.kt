@@ -221,7 +221,6 @@ private fun HomeScreen(
                             onFilterClick = onFilterClick,
                             onFilterIconClick = onFilterIconClick,
                             onPopularCardClick = onPopularCardClick,
-                            appliedFilterCount = uiState.categoryChipState.appliedFilterCount,
                         )
                     }
                 }
