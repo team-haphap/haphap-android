@@ -15,9 +15,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.R
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.presentation.setting.accountinfo.component.AccountInfoItem
-import com.haphap.app.presentation.setting.accountinfo.component.AccountInfoTopBar
 
 @Composable
 fun AccountInfoRoute(
@@ -46,7 +46,8 @@ private fun AccountInfoScreen(
             .background(color = HapHapTheme.colors.white)
             .padding(horizontal = 20.dp),
     ) {
-        AccountInfoTopBar(
+        HapHapTopBar(
+            title = "계정 정보",
             onBackClick = onBackClick,
         )
 

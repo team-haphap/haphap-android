@@ -28,7 +28,7 @@ import com.haphap.app.core.designsystem.component.chip.FilterChipContent
 import com.haphap.app.core.designsystem.component.chip.HapHapFilterChip
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.empty.RegisterEmpty
-import com.haphap.app.core.designsystem.component.topbar.HapHapTextTopBar
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.myapplication.MyApplicationModel
 import com.haphap.app.presentation.myapplication.component.MyApplicationCardItem
@@ -72,8 +72,8 @@ private fun MyApplicationScreen(
             .background(color = HapHapTheme.colors.white)
             .padding(horizontal = 20.dp),
     ) {
-        HapHapTextTopBar(
-            text = "내 지원 내역",
+        HapHapTopBar(
+            title = "내 지원 내역",
             onBackClick = onBackClick,
         )
 

@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.passcard.PassCardStorageModel
 import com.haphap.app.presentation.passcard.storage.PassCardStorageContract.SideEffect.NavigateBack
@@ -32,7 +33,6 @@ import com.haphap.app.presentation.passcard.storage.PassCardStorageContract.Side
 import com.haphap.app.presentation.passcard.storage.PassCardStorageContract.SideEffect.NavigateToRegister
 import com.haphap.app.presentation.passcard.storage.component.PassCardStorageEmptyComponent
 import com.haphap.app.presentation.passcard.storage.component.PassCardStorageItem
-import com.haphap.app.presentation.passcard.storage.component.PassCardStorageTopBar
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
@@ -81,7 +81,8 @@ fun PassCardStorageScreen(
         modifier = modifier.fillMaxSize(),
         containerColor = HapHapTheme.colors.white,
         topBar = {
-            PassCardStorageTopBar(
+            HapHapTopBar(
+                title = "합격카드 보관함",
                 onBackClick = onBackClick,
                 modifier = Modifier.padding(horizontal = 20.dp),
             )

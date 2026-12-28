@@ -32,6 +32,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
@@ -40,7 +41,6 @@ import com.haphap.app.presentation.leave.LeaveContract.SideEffect.NavigateToLeav
 import com.haphap.app.presentation.leave.LeaveContract.SideEffect.NavigateToSetting
 import com.haphap.app.presentation.leave.LeaveContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.leave.component.LeaveCheckItem
-import com.haphap.app.presentation.leave.component.LeaveTopBar
 import com.haphap.app.presentation.leave.type.LeaveReasonType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -112,7 +112,8 @@ private fun LeaveScreen(
             .imePadding()
             .padding(horizontal = 20.dp),
     ) {
-        LeaveTopBar(
+        HapHapTopBar(
+            title = "회원 탈퇴",
             onBackClick = onBackClick,
         )
 
