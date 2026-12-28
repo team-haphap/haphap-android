@@ -28,10 +28,10 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.core.designsystem.component.toast.HapHapToast
-import com.haphap.app.core.extensions.clearBackStackNavOptions
 import com.haphap.app.core.designsystem.component.toast.HapHapToastVisuals
 import com.haphap.app.core.designsystem.component.toast.LocalToastBottomInset
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
+import com.haphap.app.core.extensions.clearBackStackNavOptions
 import com.haphap.app.presentation.auth.navigation.navigateToLogin
 import com.haphap.app.presentation.jobdetail.navigation.navigateToJobDetail
 import com.haphap.app.presentation.main.component.MainBottomBar
@@ -45,6 +45,7 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 
 private const val TOAST_DURATION = 3000L
+private val TOAST_BOTTOM_SPACING = 10.dp
 
 @Composable
 fun MainScreen(
@@ -103,7 +104,11 @@ fun MainScreen(
 
     val onShowToast: (String, Boolean) -> Unit = { message, isAlarm ->
         job?.cancel()
-        toastDisplayBottomInset = toastBottomInset.value
+        toastDisplayBottomInset = if (isBottomBarVisible) {
+            bottomBarHeight
+        } else {
+            toastBottomInset.value
+        }
         job = coroutineScope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
 
@@ -170,14 +175,8 @@ fun MainScreen(
                     text = hapHapToastVisuals.message,
                     isAlarm = hapHapToastVisuals.isAlarm,
                     modifier = Modifier
-                        .padding(horizontal = 20.dp, vertical = 20.dp)
-                        .padding(
-                            bottom = if (toastDisplayBottomInset > 20.dp) {
-                                toastDisplayBottomInset
-                            } else {
-                                0.dp
-                            },
-                        ),
+                        .padding(horizontal = 20.dp)
+                        .padding(bottom = TOAST_BOTTOM_SPACING + toastDisplayBottomInset),
                 )
             }
         }
