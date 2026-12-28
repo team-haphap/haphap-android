@@ -153,9 +153,8 @@ fun LoginScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 10.dp)
                         .toastBottomInset()
-                        .padding(bottom = 3.dp)
+                        .padding(bottom = 13.dp)
                         .noRippleClickable(onClick = onKakaoLoginClick)
                         .background(
                             color = HapHapTheme.colors.yellow,
