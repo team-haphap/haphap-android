@@ -21,6 +21,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.theme.HapHapColors
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.theme.HapHapTypography
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.noRippleClickable
 
@@ -56,20 +58,15 @@ private fun ButtonType.toStyle(colors: HapHapColors): HapHapButtonStyle = when (
         disabledBackgroundColor = colors.gray300,
     )
 
-    ButtonType.Cancel -> HapHapButtonStyle(
+    ButtonType.Gray -> HapHapButtonStyle(
         backgroundColor = colors.gray100,
         textColor = colors.gray400,
     )
+}
 
-    ButtonType.Selected -> HapHapButtonStyle(
-        backgroundColor = colors.sub100,
-        textColor = colors.primary500,
-    )
-
-    ButtonType.UnSelected -> HapHapButtonStyle(
-        backgroundColor = colors.gray100,
-        textColor = colors.gray400,
-    )
+private fun ButtonSize.toTextStyle(typography: HapHapTypography): TextStyle = when (this) {
+    ButtonSize.Large, ButtonSize.Medium -> typography.body.b18
+    ButtonSize.Small -> typography.body.sb18
 }
 
 /**
@@ -82,8 +79,8 @@ private fun ButtonType.toStyle(colors: HapHapColors): HapHapButtonStyle = when (
  * 배경색과 텍스트 색상, 클릭 가능 여부가 결정됩니다.
  *
  * @param text 버튼 안에 표시할 텍스트
- * @param textStyle 텍스트 스타일
- * @param colorType 버튼의 색상 조합 (Primary/Cancel)
+ * @param size 버튼 크기 (피그마 size 속성, 텍스트 스타일 결정)
+ * @param colorType 버튼의 색상 조합 (Primary/Gray)
  * @param onClick 클릭 시 실행할 콜백
  * @param modifier Modifier
  * @param isLoading 로딩 여부. true면 배경색과 크기는 유지한 채 텍스트 대신 로딩 점을 표시하고 클릭을 막습니다. (기본값: false)
@@ -91,18 +88,17 @@ private fun ButtonType.toStyle(colors: HapHapColors): HapHapButtonStyle = when (
 @Composable
 fun HapHapBasicButton(
     text: String,
-    textStyle: TextStyle,
+    size: ButtonSize,
     colorType: ButtonType,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
 ) {
     val style = colorType.toStyle(HapHapTheme.colors)
+    val textStyle = size.toTextStyle(HapHapTheme.typography)
     val isEnabled = when (colorType) {
         is ButtonType.Primary -> colorType.enabled
-        ButtonType.Cancel -> true
-        ButtonType.Selected -> true
-        ButtonType.UnSelected -> true
+        ButtonType.Gray -> true
     }
 
     Box(
@@ -141,7 +137,7 @@ private fun HapHapBasicButtonPreview() {
     HapHapTheme {
         HapHapBasicButton(
             text = "확인",
-            textStyle = HapHapTheme.typography.body.b18,
+            size = ButtonSize.Large,
             colorType = ButtonType.Primary(enabled = false),
             onClick = {},
         )
@@ -158,7 +154,7 @@ private fun HapHapBasicButtonLoadingPreview() {
         ) {
             HapHapBasicButton(
                 text = "확인",
-                textStyle = HapHapTheme.typography.body.b18,
+                size = ButtonSize.Large,
                 colorType = ButtonType.Primary(enabled = true),
                 onClick = {},
                 modifier = Modifier.fillMaxWidth(),
@@ -167,8 +163,8 @@ private fun HapHapBasicButtonLoadingPreview() {
 
             HapHapBasicButton(
                 text = "취소",
-                textStyle = HapHapTheme.typography.body.b18,
-                colorType = ButtonType.Cancel,
+                size = ButtonSize.Large,
+                colorType = ButtonType.Gray,
                 onClick = {},
                 modifier = Modifier.fillMaxWidth(),
                 isLoading = true,
