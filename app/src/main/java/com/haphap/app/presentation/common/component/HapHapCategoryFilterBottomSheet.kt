@@ -37,6 +37,7 @@ import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.chip.FilterChipContent
 import com.haphap.app.core.designsystem.component.chip.HapHapFilterChip
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.presentation.common.state.CategoryChipState
@@ -202,8 +203,8 @@ private fun CategoryFilterBottomSheetContent(
         ) {
             HapHapBasicButton(
                 text = "초기화",
-                textStyle = HapHapTheme.typography.body.b18,
-                colorType = ButtonType.Cancel,
+                size = ButtonSize.Medium,
+                colorType = ButtonType.Gray,
                 onClick = onResetClick,
                 modifier = Modifier.width(104.dp),
             )
@@ -212,7 +213,7 @@ private fun CategoryFilterBottomSheetContent(
 
             HapHapBasicButton(
                 text = applyButtonText,
-                textStyle = HapHapTheme.typography.body.b18,
+                size = ButtonSize.Medium,
                 colorType = ButtonType.Primary(enabled = true),
                 onClick = onApplyClick,
                 modifier = Modifier.weight(1f),

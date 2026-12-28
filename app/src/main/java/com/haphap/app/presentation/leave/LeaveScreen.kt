@@ -33,6 +33,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.toastBottomInset
 import com.haphap.app.presentation.leave.LeaveContract.SideEffect.NavigateToLeaveComplete
@@ -183,14 +184,14 @@ private fun LeaveScreen(
                     text = "취소",
                     onClick = onBackClick,
                     modifier = Modifier.weight(1f),
-                    textStyle = HapHapTheme.typography.body.b18,
-                    colorType = ButtonType.Cancel,
+                    size = ButtonSize.Medium,
+                    colorType = ButtonType.Gray,
                 )
                 HapHapBasicButton(
                     text = "탈퇴하기",
                     onClick = onLeaveClick,
                     modifier = Modifier.weight(1f),
-                    textStyle = HapHapTheme.typography.body.b18,
+                    size = ButtonSize.Medium,
                     colorType = ButtonType.Primary(enabled = uiState.isButtonEnabled),
                 )
             }

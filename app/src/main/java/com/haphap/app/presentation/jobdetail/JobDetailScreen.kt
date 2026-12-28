@@ -36,6 +36,7 @@ import com.haphap.app.core.designsystem.component.circular_progress_indicator.Ha
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.toastBottomInset
 import com.haphap.app.data.model.detail.JobParticipantModel
@@ -131,7 +132,7 @@ private fun JobDetailScreen(
             ) {
                 HapHapBasicButton(
                     text = "등록하기",
-                    textStyle = HapHapTheme.typography.body.b18,
+                    size = ButtonSize.Large,
                     colorType = ButtonType.Primary(enabled = true),
                     onClick = onRegisterClick,
                     modifier = Modifier.fillMaxWidth(),

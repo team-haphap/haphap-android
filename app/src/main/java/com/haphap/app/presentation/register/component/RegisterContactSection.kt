@@ -15,14 +15,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.data.model.register.NotificationChannelType
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
+import com.haphap.app.presentation.register.type.RegisterSelectButtonSize
 import java.time.LocalDate
 import java.time.LocalTime
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun RegisterContactSection(
@@ -86,14 +85,10 @@ private fun NotificationChannelGrid(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 rowItems.forEach { channel ->
-                    HapHapBasicButton(
+                    RegisterSelectButton(
                         text = channel.text,
-                        textStyle = HapHapTheme.typography.body.sb14,
-                        colorType = if (selectedChannels.contains(channel)) {
-                            ButtonType.Selected
-                        } else {
-                            ButtonType.UnSelected
-                        },
+                        isSelected = selectedChannels.contains(channel),
+                        size = RegisterSelectButtonSize.Big,
                         onClick = { onChannelToggled(channel) },
                         modifier = Modifier.weight(1f),
                     )

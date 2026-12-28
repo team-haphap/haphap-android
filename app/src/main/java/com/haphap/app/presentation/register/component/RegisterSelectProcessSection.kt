@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,11 +17,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.data.model.register.RegisterDropDownItemModel
 import com.haphap.app.data.model.register.RegisterProcessModel
+import com.haphap.app.presentation.register.type.RegisterSelectButtonSize
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -97,18 +95,12 @@ private fun ProcessButtonGrid(
             ) {
                 rowItems.forEach { process ->
                     key(process.id) {
-                        HapHapBasicButton(
+                        RegisterSelectButton(
                             text = process.text,
-                            textStyle = HapHapTheme.typography.body.sb14,
-                            colorType = if (process.id == selectedProcessId) {
-                                ButtonType.Selected
-                            } else {
-                                ButtonType.UnSelected
-                            },
+                            isSelected = process.id == selectedProcessId,
+                            size = RegisterSelectButtonSize.Small,
                             onClick = { onProcessSelected(process.id) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .aspectRatio(104f/64f),
+                            modifier = Modifier.weight(1f),
                         )
                     }
                 }

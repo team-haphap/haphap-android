@@ -29,6 +29,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.core.extensions.toastBottomInset
@@ -105,7 +106,7 @@ private fun ProfileScreen(
         bottomBar = {
             HapHapBasicButton(
                 text = "저장하기",
-                textStyle = HapHapTheme.typography.body.b18,
+                size = ButtonSize.Large,
                 colorType = ButtonType.Primary(enabled = uiState.isSaveEnabled),
                 onClick = onSaveClick,
                 modifier = Modifier
