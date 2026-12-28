@@ -23,6 +23,7 @@ import com.haphap.app.core.designsystem.theme.HapHapTheme
  *
  * @param stage 전형명 (예: 서류, 최종)
  * @param dDay 발표까지 남은 일수
+ * @param isClosed 마감 여부
  *
  */
 @Composable
@@ -30,30 +31,40 @@ fun HapHapDeadlineChip(
     stage: String,
     dDay: String,
     modifier: Modifier = Modifier,
+    isClosed: Boolean = false,
 ) {
     Row(
         modifier = modifier
             .clip(shape = CircleShape)
-            .background(HapHapTheme.colors.gray100)
+            .background(if (isClosed) HapHapTheme.colors.gray500 else HapHapTheme.colors.gray100)
             .padding(horizontal = 6.dp, vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = if (stage.isEmpty()) "발표" else stage,
-            style = HapHapTheme.typography.caption.m10,
-            color = HapHapTheme.colors.gray600,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(weight = 1f, fill = false),
-        )
-        Text(
-            text = dDay,
-            style = HapHapTheme.typography.caption.m10,
-            color = HapHapTheme.colors.gray700,
-            maxLines = 1,
-            softWrap = false,
-        )
+        if (isClosed) {
+            Text(
+                text = "마감",
+                style = HapHapTheme.typography.caption.m10,
+                color = HapHapTheme.colors.white,
+            )
+        } else {
+            Text(
+                text = if (stage.isEmpty()) "발표" else stage,
+                style = HapHapTheme.typography.caption.m10,
+                color = HapHapTheme.colors.gray600,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(weight = 1f, fill = false),
+            )
+
+            Text(
+                text = dDay,
+                style = HapHapTheme.typography.caption.m10,
+                color = HapHapTheme.colors.gray700,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
     }
 }
 
@@ -61,10 +72,19 @@ fun HapHapDeadlineChip(
 @Composable
 private fun HapHapDeadlineChipPreview() {
     HapHapTheme {
-        Row(modifier = Modifier.padding(16.dp)) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             HapHapDeadlineChip(
                 stage = "서류",
                 dDay = "D-2",
+            )
+
+            HapHapDeadlineChip(
+                stage = "",
+                dDay = "",
+                isClosed = true,
             )
         }
     }
