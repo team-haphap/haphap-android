@@ -80,7 +80,7 @@ fun HapHapCard(
                     size = PillChipSize.S,
                     modifier = Modifier
                         .align(Alignment.BottomStart)
-                        .padding(start = 4.dp, bottom = 7.dp),
+                        .padding(start = 4.dp, bottom = 6.dp),
                 )
             }
         }
