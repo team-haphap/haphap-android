@@ -11,9 +11,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.chip.HapHapStatusChip
+import com.haphap.app.core.designsystem.component.chip.HapHapPillChip
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.StatusChipType
+import com.haphap.app.core.designsystem.type.PillChipSize
 import com.haphap.app.core.extensions.noRippleClickable
 
 /**
@@ -51,9 +51,9 @@ fun RegisterEmpty(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            HapHapStatusChip(
+            HapHapPillChip(
                 text = "등록하기",
-                type = StatusChipType.CATEGORY,
+                size = PillChipSize.S,
                 modifier = Modifier.noRippleClickable(onClick = onRegisterClick),
             )
 

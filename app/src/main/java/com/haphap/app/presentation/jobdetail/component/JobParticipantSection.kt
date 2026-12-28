@@ -21,10 +21,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.R
-import com.haphap.app.core.designsystem.component.chip.HapHapStatusChip
+import com.haphap.app.core.designsystem.component.chip.HapHapPillChip
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.StatusChipType
+import com.haphap.app.core.designsystem.type.PillChipSize
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -86,9 +86,9 @@ fun JobParticipantSection(
                 Spacer(modifier = Modifier.width(14.dp))
 
                 if (additionalCount > 0) {
-                    HapHapStatusChip(
+                    HapHapPillChip(
                         text = "+${additionalCount}",
-                        type = StatusChipType.COUNT,
+                        size = PillChipSize.M,
                     )
                 }
             }

@@ -30,10 +30,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.chip.HapHapInfoChip
+import com.haphap.app.core.designsystem.component.chip.HapHapBoxChip
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.InfoChipType
+import com.haphap.app.core.designsystem.type.BoxChipColor
 import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.data.model.mypage.MyRecentApplicationModel
 import kotlinx.collections.immutable.ImmutableList
@@ -153,14 +153,14 @@ private fun MyPageApplicationCard(
             Row(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                HapHapInfoChip(
-                    chipText = application.stageName,
-                    type = InfoChipType.EXPECTED,
+                HapHapBoxChip(
+                    text = application.stageName,
+                    color = BoxChipColor.Blue,
                 )
 
-                HapHapInfoChip(
-                    chipText = "${application.participantCount}명 참여중",
-                    type = InfoChipType.COUNT,
+                HapHapBoxChip(
+                    text = "${application.participantCount}명 참여중",
+                    color = BoxChipColor.Gray,
                 )
             }
 

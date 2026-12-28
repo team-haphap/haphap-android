@@ -15,9 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.chip.HapHapStatusChip
+import com.haphap.app.core.designsystem.component.chip.HapHapPillChip
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.StatusChipType
+import com.haphap.app.core.designsystem.type.PillChipSize
 import com.haphap.app.presentation.jobdetail.type.JobStepReportType
 
 @Composable
@@ -73,9 +73,9 @@ fun JobStepReportItem(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            HapHapStatusChip(
+            HapHapPillChip(
                 text = stage,
-                type = StatusChipType.STAGE,
+                size = PillChipSize.L,
             )
         }
         HorizontalDivider(
