@@ -79,7 +79,7 @@ fun HapHapCategoryFilterBottomSheet(
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
         containerColor = HapHapTheme.colors.white,
-        scrimColor = HapHapTheme.colors.grayBg,
+        scrimColor = HapHapTheme.colors.bg50,
         dragHandle = { FilterBottomSheetGrabber() },
     ) {
         CategoryFilterBottomSheetContent(

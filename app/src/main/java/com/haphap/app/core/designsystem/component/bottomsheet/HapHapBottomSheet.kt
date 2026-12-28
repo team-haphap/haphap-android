@@ -66,7 +66,7 @@ fun HapHapBottomSheet(
         sheetGesturesEnabled = false,
         shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         containerColor = HapHapTheme.colors.white,
-        scrimColor = HapHapTheme.colors.grayBg,
+        scrimColor = HapHapTheme.colors.bg50,
         dragHandle = null,
     ) {
         Column(

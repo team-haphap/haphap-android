@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,10 +36,14 @@ val Gray600 = Color(0xFF505867)
 val Gray700 = Color(0xFF181E27)
 val Gray800 = Color(0xFF141920)
 val Gray900 = Color(0xFF111214)
-val GrayBg = Color(0x33000000)
+val Bg50 = Color(0x80000000)
 
 val White = Color(0xFFFFFFFF)
 val Black = Color(0xFF000000)
+
+val Gradient1 = Brush.verticalGradient(
+    colors = listOf(Black, Color(0x05FFFFFF)),
+)
 
 @Immutable
 data class HapHapColors(
@@ -61,9 +66,10 @@ data class HapHapColors(
     val gray700: Color,
     val gray800: Color,
     val gray900: Color,
-    val grayBg: Color,
+    val bg50: Color,
     val white: Color,
     val black: Color,
+    val gradient1: Brush,
 )
 
 val defaultHapHapColors = HapHapColors(
@@ -86,9 +92,10 @@ val defaultHapHapColors = HapHapColors(
     gray700 = Gray700,
     gray800 = Gray800,
     gray900 = Gray900,
-    grayBg = GrayBg,
+    bg50 = Bg50,
     white = White,
     black = Black,
+    gradient1 = Gradient1,
 )
 
 @Preview(showBackground = true)
@@ -119,7 +126,7 @@ private fun ColorPreview() {
                 HapHapTheme.colors.gray800,
                 HapHapTheme.colors.gray900,
 
-                HapHapTheme.colors.grayBg,
+                HapHapTheme.colors.bg50,
 
                 HapHapTheme.colors.white,
                 HapHapTheme.colors.black,
@@ -134,6 +141,11 @@ private fun ColorPreview() {
                     }
                 }
             }
+            Box(
+                modifier = Modifier
+                    .size(24.dp)
+                    .background(HapHapTheme.colors.gradient1),
+            )
         }
     }
 }
