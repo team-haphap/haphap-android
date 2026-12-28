@@ -33,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
+import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -46,7 +47,6 @@ import com.haphap.app.data.model.detail.JobStepModel
 import com.haphap.app.data.model.detail.JobTitleModel
 import com.haphap.app.presentation.jobdetail.JobDetailContract.SideEffect.NavigateToRegister
 import com.haphap.app.presentation.jobdetail.JobDetailContract.SideEffect.OnShowToast
-import com.haphap.app.presentation.jobdetail.component.JobDetailReportEmptyComponent
 import com.haphap.app.presentation.jobdetail.component.JobDetailTitleSection
 import com.haphap.app.presentation.jobdetail.component.JobDetailTopBar
 import com.haphap.app.presentation.jobdetail.component.JobParticipantSection
@@ -249,7 +249,12 @@ private fun JobDetailScreen(
 
                     if (uiState.reports.isEmpty()) {
                         item {
-                            JobDetailReportEmptyComponent()
+                            HapHapIconEmpty(
+                                text = "오늘은 아직 공유된 결과가 없어요",
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(color = HapHapTheme.colors.white),
+                            )
                         }
                     } else {
                         items(

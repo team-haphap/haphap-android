@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.card.HapHapCard
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
+import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
 import com.haphap.app.core.designsystem.component.searchbar.HapHapSearchBar
 import com.haphap.app.core.designsystem.component.skeleton.HapHapSkeletonSearchBar
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
@@ -38,7 +39,6 @@ import com.haphap.app.data.model.list.JobItemModel
 import com.haphap.app.presentation.common.component.HapHapCategoryChipList
 import com.haphap.app.presentation.common.component.HapHapCategoryChipListSkeleton
 import com.haphap.app.presentation.common.component.HapHapCategoryFilterBottomSheet
-import com.haphap.app.presentation.joblist.component.IconEmptyComponent
 import com.haphap.app.presentation.joblist.component.skeleton.JobListGridSkeleton
 import kotlinx.collections.immutable.persistentListOf
 
@@ -188,7 +188,7 @@ private fun JobListScreen(
                                 .fillMaxSize()
                                 .verticalScroll(rememberScrollState()),
                         ) {
-                            IconEmptyComponent(
+                            HapHapIconEmpty(
                                 text = "해당 카테고리에 등록된 공고가 없습니다",
                                 modifier = Modifier.padding(top = 190.dp),
                             )

@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.component.card.HapHapCard
+import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
+import com.haphap.app.core.designsystem.component.empty.HapHapTextEmpty
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.data.model.home.PopularJobCardModel
@@ -71,8 +73,18 @@ fun HomePopularJobSection(
 
         when {
             isCardLoading -> HomeJobCardRowSkeleton()
-            isError -> HomeErrorComponent(text = "네트워크 연결을 확인해주세요")
-            popularJobCardList.isEmpty() -> HomeEmptyComponent(text = "카테고리에 해당하는 공고가 없어요")
+            isError -> HapHapIconEmpty(
+                text = "네트워크 연결을 확인해주세요",
+                modifier = Modifier.padding(vertical = 90.dp),
+            )
+
+            popularJobCardList.isEmpty() -> HapHapTextEmpty(
+                text = "카테고리에 해당하는 공고가 없어요",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 60.dp, bottom = 61.dp),
+            )
+
             else -> {
                 LazyRow(
                     state = lazyListState,

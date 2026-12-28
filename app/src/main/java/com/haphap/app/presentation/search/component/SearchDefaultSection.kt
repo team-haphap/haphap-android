@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.R
+import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.data.model.search.PopularSearchItemModel
@@ -88,7 +89,7 @@ fun SearchDefaultSection(
                     }
 
                     SearchUiState.Empty -> {
-                        IconEmptyComponent(
+                        HapHapIconEmpty(
                             text = "최근 검색어가 없습니다",
                             modifier = Modifier.padding(top = 24.dp, bottom = 49.dp),
                         )

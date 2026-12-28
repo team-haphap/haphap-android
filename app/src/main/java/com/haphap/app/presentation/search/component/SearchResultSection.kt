@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.component.card.HapHapCard
+import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.CardType
 import com.haphap.app.core.extensions.OnBottomReached
@@ -91,7 +92,7 @@ fun SearchResultSection(
             }
 
             SearchUiState.Empty -> {
-                IconEmptyComponent(
+                HapHapIconEmpty(
                     text = "검색 결과가 없습니다",
                     modifier = Modifier.padding(top = 186.dp),
                 )
