@@ -93,12 +93,12 @@ fun LeaveCheckItem(
                         color = HapHapTheme.colors.gray100,
                         shape = RoundedCornerShape(12.dp),
                     )
-                    .padding(horizontal = 10.dp, vertical = 12.dp),
+                    .padding(all = 10.dp),
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 HapHapBasicTextField(
                     state = etcReasonState,
-                    textColor = HapHapTheme.colors.gray500,
+                    textColor = HapHapTheme.colors.gray700,
                     textStyle = HapHapTheme.typography.caption.r11,
                     placeholder = "최대 150자까지 입력이 가능해요.",
                     placeholderColor = HapHapTheme.colors.gray300,
