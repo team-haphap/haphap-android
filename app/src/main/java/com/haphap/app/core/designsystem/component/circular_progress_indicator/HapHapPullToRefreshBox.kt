@@ -32,6 +32,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private val IndicatorAreaHeight = 90.dp
 private val MaxPullOffset = 116.dp
+private val RefreshThreshold = 120.dp
 private const val MinRefreshingDurationMillis = 1_000L
 
 /**
@@ -75,7 +76,7 @@ fun HapHapPullToRefreshBox(
                 state = state,
                 isRefreshing = isIndicatorVisible,
                 onRefresh = onRefresh,
-                threshold = IndicatorAreaHeight,
+                threshold = RefreshThreshold,
             ),
     ) {
         Box(
