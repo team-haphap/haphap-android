@@ -90,9 +90,10 @@ private fun LeaveScreen(
 ) {
     val scrollState = rememberScrollState()
     val isImeVisible = WindowInsets.isImeVisible
+    val isEtcSelected = uiState.selectedReason == LeaveReasonType.ETC
 
-    LaunchedEffect(isImeVisible) {
-        if (isImeVisible) {
+    LaunchedEffect(isImeVisible, isEtcSelected) {
+        if (isImeVisible || isEtcSelected) {
             snapshotFlow { scrollState.maxValue }
                 .collect { maxValue ->
                     try {

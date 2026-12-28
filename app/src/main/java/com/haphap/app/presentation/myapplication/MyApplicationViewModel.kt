@@ -29,16 +29,15 @@ class MyApplicationViewModel @Inject constructor(
     }
 
     fun onFilterClick(filter: MyApplicationFilterType) {
-        val currentState = _uiState.value
-        val updatedState = currentState.toggle(filter)
-        if (updatedState == currentState) return
+        if (_uiState.value.selectedFilter == filter) return
 
-        _uiState.value = updatedState
-        if (updatedState.queryFilter == loadedFilter) {
+        _uiState.update { it.copy(selectedFilter = filter) }
+        val queryFilter = _uiState.value.queryFilter
+        if (queryFilter == loadedFilter) {
             getMyApplicationsJob?.cancel()
             _uiState.update { it.copy(isRefreshing = false) }
         } else {
-            getMyApplicationList(updatedState.queryFilter)
+            getMyApplicationList(queryFilter)
         }
     }
 

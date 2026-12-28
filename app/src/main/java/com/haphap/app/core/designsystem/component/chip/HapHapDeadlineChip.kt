@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -42,11 +43,16 @@ fun HapHapDeadlineChip(
             text = if (stage.isEmpty()) "발표" else stage,
             style = HapHapTheme.typography.caption.m10,
             color = HapHapTheme.colors.gray600,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(weight = 1f, fill = false),
         )
         Text(
             text = dDay,
             style = HapHapTheme.typography.caption.m10,
             color = HapHapTheme.colors.gray700,
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }

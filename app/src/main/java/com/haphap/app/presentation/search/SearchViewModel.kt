@@ -91,14 +91,6 @@ class SearchViewModel @Inject constructor(
             if (keyword == executingSearchKeyword) return@launch
             executingSearchKeyword = keyword
 
-            searchRepository.saveRecentSearchItem(keyword)
-                .onSuccess {
-                    Timber.d("저장 성공했습니다.")
-                }
-                .onFailure {
-                    Timber.e("$it 저장 실패했습니다.")
-
-                }
             _uiState.update {
                 it.copy(
                     searchAutoCompleteUiState = SearchUiState.Idle,
@@ -106,7 +98,11 @@ class SearchViewModel @Inject constructor(
                     storedSearchText = keyword,
                 )
             }
-            getSearchResultList(keyword = keyword, isNewSearch = true)
+            getSearchResultList(
+                keyword = keyword,
+                isNewSearch = true,
+                shouldSaveRecentSearch = true,
+            )
         }
     }
 
@@ -218,6 +214,7 @@ class SearchViewModel @Inject constructor(
         keyword: String = searchInputState.text.toString(),
         hasNextPage: Boolean = false,
         isNewSearch: Boolean = false,
+        shouldSaveRecentSearch: Boolean = false,
     ) = viewModelScope.launch {
         val currentState = uiState.value
         if (hasNextPage && !currentState.hasNextSearchResult) return@launch
@@ -233,6 +230,7 @@ class SearchViewModel @Inject constructor(
             size = DEFAULT_PAGE_SIZE,
         )
             .onSuccess { result ->
+                if (shouldSaveRecentSearch) saveRecentSearchItem(keyword)
                 if (isNewSearch) postSearchExecution(keyword)
                 _uiState.update {
                     val resultList = if (hasNextPage) {
@@ -262,6 +260,16 @@ class SearchViewModel @Inject constructor(
             }
 
         if (isNewSearch && executingSearchKeyword == keyword) executingSearchKeyword = null
+    }
+
+    private fun saveRecentSearchItem(keyword: String) = viewModelScope.launch {
+        searchRepository.saveRecentSearchItem(keyword)
+            .onSuccess {
+                Timber.d("저장 성공했습니다.")
+            }
+            .onFailure {
+                Timber.e("$it 저장 실패했습니다.")
+            }
     }
 
     private fun postSearchExecution(keyword: String) = viewModelScope.launch {
