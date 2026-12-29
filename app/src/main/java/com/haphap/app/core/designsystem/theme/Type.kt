@@ -80,7 +80,7 @@ data class CaptionStyle(
     val r12: TextStyle = haphapTextStyle(weight = FontWeight.Normal, size = 12),
     val r11: TextStyle = haphapTextStyle(weight = FontWeight.Normal, size = 11),
     val sb10: TextStyle = haphapTextStyle(weight = FontWeight.SemiBold, size = 10),
-    val m10: TextStyle = haphapTextStyle(weight = FontWeight.Medium, size = 10, lineHeight= 1.3.em),
+    val m10: TextStyle = haphapTextStyle(weight = FontWeight.Medium, size = 10),
     val r10: TextStyle = haphapTextStyle(weight = FontWeight.Normal, size = 10),
 )
 

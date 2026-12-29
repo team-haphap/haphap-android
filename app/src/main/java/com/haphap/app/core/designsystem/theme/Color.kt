@@ -41,7 +41,7 @@ val Bg50 = Color(0x80000000)
 val White = Color(0xFFFFFFFF)
 val Black = Color(0xFF000000)
 
-val Gradient1 = Brush.verticalGradient(
+val GR1 = Brush.verticalGradient(
     colors = listOf(Black, Color(0x05FFFFFF)),
 )
 
@@ -69,7 +69,7 @@ data class HapHapColors(
     val bg50: Color,
     val white: Color,
     val black: Color,
-    val gradient1: Brush,
+    val gr1: Brush,
 )
 
 val defaultHapHapColors = HapHapColors(
@@ -95,7 +95,7 @@ val defaultHapHapColors = HapHapColors(
     bg50 = Bg50,
     white = White,
     black = Black,
-    gradient1 = Gradient1,
+    gr1 = GR1,
 )
 
 @Preview(showBackground = true)
@@ -144,7 +144,7 @@ private fun ColorPreview() {
             Box(
                 modifier = Modifier
                     .size(24.dp)
-                    .background(HapHapTheme.colors.gradient1),
+                    .background(HapHapTheme.colors.gr1),
             )
         }
     }
