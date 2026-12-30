@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImagePainter.State.Empty.painter
 import com.haphap.app.R
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 
@@ -65,18 +66,18 @@ fun SplashScreen(
             .padding(bottom = 28.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.weight(258f))
 
         Image(
-            painter = painterResource(R.drawable.img_logo),
+            painter = painterResource(R.drawable.img_logo_symbol),
             contentDescription = null,
-            modifier = Modifier.size(width = 120.dp, height = 121.dp),
+            modifier = Modifier.size(122.dp),
         )
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.weight(265f))
 
         Image(
-            painter = painterResource(R.drawable.img_text_logo),
+            painter = painterResource(R.drawable.img_logo_wordmark),
             contentDescription = null,
             modifier = Modifier.size(width = 144.dp, height = 22.dp),
         )
