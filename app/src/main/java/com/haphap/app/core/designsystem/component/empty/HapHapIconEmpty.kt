@@ -51,7 +51,7 @@ fun HapHapIconEmpty(
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFFFFFFFF)
+@Preview(showBackground = true)
 @Composable
 private fun HapHapIconEmptyPreview() {
     HapHapTheme {

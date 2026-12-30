@@ -32,7 +32,7 @@ fun HapHapTextEmpty(
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFFFFFFFF)
+@Preview(showBackground = true)
 @Composable
 private fun HapHapTextEmptyPreview() {
     HapHapTheme {
