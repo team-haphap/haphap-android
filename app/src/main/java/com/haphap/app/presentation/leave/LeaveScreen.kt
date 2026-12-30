@@ -121,12 +121,18 @@ private fun LeaveScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .verticalScroll(scrollState),
+                .verticalScroll(scrollState)
+                .padding(top = 14.dp),
         ) {
-            Spacer(modifier = Modifier.height(16.dp))
-
             Text(
                 text = "탈퇴 유의사항",
+                style = HapHapTheme.typography.body.sb14,
+                color = HapHapTheme.colors.gray900,
+                modifier = Modifier.padding(bottom = 1.dp),
+            )
+
+            Text(
+                text = "탈퇴하기 전에 꼭 확인해주세요.",
                 style = HapHapTheme.typography.caption.m12,
                 color = HapHapTheme.colors.gray400,
             )
