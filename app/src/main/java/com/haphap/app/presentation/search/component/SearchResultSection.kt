@@ -48,7 +48,7 @@ fun SearchResultSection(
     val currentIsLoading = searchResultUiState is SearchUiState.Loading
 
     Column(
-        modifier = modifier,
+        modifier = modifier.padding(top = 12.dp),
     ) {
         HapHapCategoryChipList(
             chipList = chipList,
@@ -56,7 +56,7 @@ fun SearchResultSection(
             onFilterClick = onFilterClick,
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         listState.OnBottomReached(
             threshold = 3,
@@ -69,7 +69,7 @@ fun SearchResultSection(
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(2),
                     state = listState,
-                    contentPadding = PaddingValues(vertical = 2.dp, horizontal = 20.dp),
+                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 19.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
