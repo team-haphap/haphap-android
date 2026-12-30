@@ -121,14 +121,14 @@ fun LoginScreen(
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.img_logo),
+                        painter = painterResource(R.drawable.img_logo_symbol),
                         contentDescription = null,
-                        modifier = Modifier.size(width = 48.dp, height = 50.dp),
+                        modifier = Modifier.size(50.dp),
                     )
                     Image(
-                        painter = painterResource(R.drawable.img_text_logo),
+                        painter = painterResource(R.drawable.img_logo_wordmark),
                         contentDescription = null,
-                        modifier = Modifier.size(width = 206.dp, height = 34.dp),
+                        modifier = Modifier.size(width = 205.dp, height = 34.dp),
                     )
                 }
 
@@ -143,7 +143,7 @@ fun LoginScreen(
                 Spacer(modifier = Modifier.weight(1f))
 
                 Text(
-                    text = "회원 서비스 이용을 위해 로그인해주세요",
+                    text = "회원 서비스 이용을 위해 로그인해주세요.",
                     style = HapHapTheme.typography.caption.r10,
                     color = HapHapTheme.colors.gray600,
                 )
@@ -165,7 +165,7 @@ fun LoginScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = ImageVector.vectorResource(id = R.drawable.ic_login_kakao_logo),
+                        imageVector = ImageVector.vectorResource(id = R.drawable.ic_kakao_20),
                         contentDescription = null,
                         tint = HapHapTheme.colors.gray800,
                         modifier = Modifier.size(20.dp),
@@ -182,8 +182,6 @@ fun LoginScreen(
             }
         }
     }
-
-
 }
 
 @Preview(showBackground = true)
