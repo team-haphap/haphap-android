@@ -72,7 +72,7 @@ fun HapHapSearchTextField(
             },
             lineLimits = TextFieldLineLimits.SingleLine,
             interactionSource = interactionSource,
-            cursorColor = HapHapTheme.colors.gray500,
+            cursorColor = HapHapTheme.colors.gray800,
         )
 
         Icon(

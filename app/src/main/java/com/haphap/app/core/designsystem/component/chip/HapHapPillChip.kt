@@ -9,31 +9,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.StatusChipType
+import com.haphap.app.core.designsystem.type.PillChipSize
 
 /**
- * 상태칩 공통 컴포넌트입니다.
- *
- * 타입에 따라 텍스트 스타일이 변경되며, 배경은 sub100, 텍스트는 primary500으로 표시됩니다.
+ * 파란 배경의 둥근 상태칩입니다. (chip/status blue_pill)
  *
  * @param text 표시할 텍스트
- * @param type 칩 타입 (CATEGORY: 직무, STAGE: 전형, COUNT: 인원)
- *
+ * @param size 칩 크기 (S, M, L)
  */
 @Composable
-fun HapHapStatusChip(
+fun HapHapPillChip(
     text: String,
-    type: StatusChipType,
+    size: PillChipSize,
     modifier: Modifier = Modifier,
 ) {
-    val textStyle: TextStyle = when (type) {
-        StatusChipType.CATEGORY -> HapHapTheme.typography.caption.sb10
-        StatusChipType.STAGE -> HapHapTheme.typography.caption.m12
-        StatusChipType.COUNT -> HapHapTheme.typography.body.sb14
+    val textStyle = when (size) {
+        PillChipSize.S -> HapHapTheme.typography.caption.sb10
+        PillChipSize.M -> HapHapTheme.typography.body.sb14
+        PillChipSize.L -> HapHapTheme.typography.caption.m12
     }
 
     Text(
@@ -43,30 +39,21 @@ fun HapHapStatusChip(
         modifier = modifier
             .clip(shape = CircleShape)
             .background(HapHapTheme.colors.sub100)
-            .padding(horizontal = 6.dp, vertical = 2.dp)
+            .padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }
 
 @Preview
 @Composable
-private fun HapHapStatusChipPreview() {
+private fun HapHapPillChipPreview() {
     HapHapTheme {
         Row(
             modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            HapHapStatusChip(
-                text = "개발",
-                type = StatusChipType.CATEGORY,
-            )
-            HapHapStatusChip(
-                text = "서류",
-                type = StatusChipType.STAGE,
-            )
-            HapHapStatusChip(
-                text = "+32명",
-                type = StatusChipType.COUNT,
-            )
+            HapHapPillChip(text = "개발", size = PillChipSize.S)
+            HapHapPillChip(text = "+32명", size = PillChipSize.M)
+            HapHapPillChip(text = "서류", size = PillChipSize.L)
         }
     }
 }

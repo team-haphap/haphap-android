@@ -20,10 +20,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.chip.HapHapInfoChip
+import com.haphap.app.core.designsystem.component.chip.HapHapBoxChip
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.InfoChipType
+import com.haphap.app.core.designsystem.type.BoxChipColor
 import com.haphap.app.core.extensions.noRippleClickable
 
 @Composable
@@ -73,14 +73,14 @@ fun HomeMyApplicationCard(
             }
 
             if (stageName == null) {
-                HapHapInfoChip(
-                    chipText = "마감",
-                    type = InfoChipType.CLOSED,
+                HapHapBoxChip(
+                    text = "마감",
+                    color = BoxChipColor.LightGray,
                 )
             } else if (stageName.isNotBlank()) {
-                HapHapInfoChip(
-                    chipText = stageName,
-                    type = InfoChipType.EXPECTED,
+                HapHapBoxChip(
+                    text = stageName,
+                    color = BoxChipColor.Blue,
                 )
             }
         }

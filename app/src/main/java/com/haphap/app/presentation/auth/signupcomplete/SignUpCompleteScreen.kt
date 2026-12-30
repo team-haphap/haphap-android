@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import com.haphap.app.R
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 
 @Composable
@@ -84,7 +85,7 @@ fun SignUpCompleteScreen(
 
         HapHapBasicButton(
             text = "시작하기",
-            textStyle = HapHapTheme.typography.body.b18,
+            size = ButtonSize.Large,
             colorType = ButtonType.Primary(enabled = true),
             onClick = navigateToHome,
             modifier = Modifier

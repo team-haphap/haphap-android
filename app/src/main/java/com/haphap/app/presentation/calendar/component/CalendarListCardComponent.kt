@@ -22,10 +22,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.chip.HapHapInfoChip
+import com.haphap.app.core.designsystem.component.chip.HapHapBoxChip
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.InfoChipType
+import com.haphap.app.core.designsystem.type.BoxChipColor
 import com.haphap.app.core.extensions.noRippleClickable
 
 @Composable
@@ -81,16 +81,16 @@ private fun CalendarListCardContent(
         Spacer(modifier = Modifier.height(4.dp))
 
         Row{
-            HapHapInfoChip(
-                chipText = "$stage 발표 예상",
-                type = InfoChipType.EXPECTED,
+            HapHapBoxChip(
+                text = "$stage 발표 예상",
+                color = BoxChipColor.Blue,
             )
 
             Spacer(modifier = Modifier.width(6.dp))
 
-            HapHapInfoChip(
-                chipText = "${participantCount}명 참여중",
-                type = InfoChipType.COUNT,
+            HapHapBoxChip(
+                text = "${participantCount}명 참여중",
+                color = BoxChipColor.Gray,
             )
         }
 

@@ -33,9 +33,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
+import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.toastBottomInset
 import com.haphap.app.data.model.detail.JobParticipantModel
@@ -45,7 +47,6 @@ import com.haphap.app.data.model.detail.JobStepModel
 import com.haphap.app.data.model.detail.JobTitleModel
 import com.haphap.app.presentation.jobdetail.JobDetailContract.SideEffect.NavigateToRegister
 import com.haphap.app.presentation.jobdetail.JobDetailContract.SideEffect.OnShowToast
-import com.haphap.app.presentation.jobdetail.component.JobDetailReportEmptyComponent
 import com.haphap.app.presentation.jobdetail.component.JobDetailTitleSection
 import com.haphap.app.presentation.jobdetail.component.JobDetailTopBar
 import com.haphap.app.presentation.jobdetail.component.JobParticipantSection
@@ -89,7 +90,6 @@ fun JobDetailRoute(
         onBackClick = navigateBack,
         onScrapClick = viewModel::onScrapClick,
         onAlarmClick = viewModel::onAlarmClick,
-        onMoreClick = {},
         onTabClick = viewModel::updateSelectedTab,
         onRefresh = viewModel::onRefresh,
         onRegisterClick = viewModel::onRegisterClick,
@@ -103,7 +103,6 @@ private fun JobDetailScreen(
     onBackClick: () -> Unit,
     onScrapClick: () -> Unit,
     onAlarmClick: () -> Unit,
-    onMoreClick: () -> Unit,
     onTabClick: (Int) -> Unit,
     onRefresh: () -> Unit,
     onRegisterClick: () -> Unit,
@@ -116,7 +115,6 @@ private fun JobDetailScreen(
                 onBackClick = onBackClick,
                 onScrapClick = onScrapClick,
                 onAlarmClick = onAlarmClick,
-                onMoreClick = onMoreClick,
                 isScrapActive = uiState.isScrapActive,
                 isAlarmActive = uiState.isAlarmActive,
             )
@@ -131,7 +129,7 @@ private fun JobDetailScreen(
             ) {
                 HapHapBasicButton(
                     text = "등록하기",
-                    textStyle = HapHapTheme.typography.body.b18,
+                    size = ButtonSize.Large,
                     colorType = ButtonType.Primary(enabled = true),
                     onClick = onRegisterClick,
                     modifier = Modifier.fillMaxWidth(),
@@ -251,7 +249,12 @@ private fun JobDetailScreen(
 
                     if (uiState.reports.isEmpty()) {
                         item {
-                            JobDetailReportEmptyComponent()
+                            HapHapIconEmpty(
+                                text = "오늘은 아직 공유된 결과가 없어요",
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(color = HapHapTheme.colors.white),
+                            )
                         }
                     } else {
                         items(
@@ -332,7 +335,6 @@ private fun JobDetailScreenPreview() {
             onBackClick = {},
             onScrapClick = {},
             onAlarmClick = {},
-            onMoreClick = {},
             onTabClick = { selectedTab = it },
             onRefresh = {},
             onRegisterClick = {},

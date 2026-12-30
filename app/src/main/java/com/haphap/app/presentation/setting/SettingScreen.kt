@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.modal.HapHapDialog
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.extensions.sendEmail
 import com.haphap.app.core.util.HapHapUrl
@@ -31,7 +32,6 @@ import com.haphap.app.presentation.setting.SettingContract.SideEffect.OnShowToas
 import com.haphap.app.presentation.setting.component.SettingMenuItem
 import com.haphap.app.presentation.setting.component.SettingSectionDivider
 import com.haphap.app.presentation.setting.component.SettingSectionTitle
-import com.haphap.app.presentation.setting.component.SettingTopBar
 
 @Composable
 fun SettingRoute(
@@ -104,7 +104,8 @@ private fun SettingScreen(
             .background(color = HapHapTheme.colors.white)
             .padding(horizontal = 20.dp),
     ) {
-        SettingTopBar(
+        HapHapTopBar(
+            title = "설정",
             onBackClick = onBackClick,
         )
 

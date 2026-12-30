@@ -25,7 +25,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.sendEmail
 import com.haphap.app.core.extensions.toastBottomInset
@@ -44,7 +46,6 @@ import com.haphap.app.presentation.register.component.RegisterPassProofSection
 import com.haphap.app.presentation.register.component.RegisterProgressBar
 import com.haphap.app.presentation.register.component.RegisterResultSection
 import com.haphap.app.presentation.register.component.RegisterSelectProcessSection
-import com.haphap.app.presentation.register.component.RegisterTopBar
 import com.haphap.app.presentation.register.type.PassResultStatusType
 import com.haphap.app.presentation.register.type.RegisterStep
 import java.time.LocalDate
@@ -155,9 +156,10 @@ private fun RegisterScreen(
         topBar = {
             if (uiState.step.isTopBarVisible) {
                 Column {
-                    RegisterTopBar(
+                    HapHapTopBar(
+                        title = "내 상태 등록",
                         onBackClick = onBackClick,
-                        isText = true,
+                        modifier = Modifier.padding(horizontal = 20.dp),
                     )
 
                     if (uiState.step.isProgressBarVisible) {
@@ -172,7 +174,7 @@ private fun RegisterScreen(
         bottomBar = {
             HapHapBasicButton(
                 text = uiState.step.btnText,
-                textStyle = HapHapTheme.typography.body.b18,
+                size = ButtonSize.Large,
                 colorType = ButtonType.Primary(enabled = uiState.isButtonEnabled),
                 onClick = onNextClick,
                 modifier = Modifier

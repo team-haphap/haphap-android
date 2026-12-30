@@ -133,7 +133,6 @@ private fun MyPageScreen(
     ) {
         MyPageTopBar(
             onBackClick = onBackClick,
-            isLoading = uiState.isLoading,
             onSettingClick = onSettingClick,
             alarmCount = uiState.alarmCount,
             onAlarmClick = onAlarmClick,

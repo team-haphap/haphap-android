@@ -28,13 +28,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.core.extensions.toastBottomInset
 import com.haphap.app.presentation.mypage.profile.component.ProfileImageSection
 import com.haphap.app.presentation.mypage.profile.component.ProfileTextFieldSection
-import com.haphap.app.presentation.mypage.profile.component.ProfileTopBar
 import com.haphap.app.presentation.mypage.profile.ProfileContract.SideEffect.NavigateBack
 import com.haphap.app.presentation.mypage.profile.ProfileContract.SideEffect.OpenImagePicker
 import com.haphap.app.presentation.mypage.profile.ProfileContract.SideEffect.ShowToast
@@ -98,14 +99,16 @@ private fun ProfileScreen(
             .noRippleClickable(onClick = { focusManager.clearFocus() }),
         containerColor = HapHapTheme.colors.white,
         topBar = {
-            ProfileTopBar(
+            HapHapTopBar(
+                title = "프로필 수정",
                 onBackClick = onBackClick,
+                modifier = Modifier.padding(horizontal = 20.dp),
             )
         },
         bottomBar = {
             HapHapBasicButton(
                 text = "저장하기",
-                textStyle = HapHapTheme.typography.body.b18,
+                size = ButtonSize.Large,
                 colorType = ButtonType.Primary(enabled = uiState.isSaveEnabled),
                 onClick = onSaveClick,
                 modifier = Modifier

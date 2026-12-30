@@ -158,7 +158,7 @@ private fun SearchScreen(
             Icon(
                 imageVector = ImageVector.vectorResource(R.drawable.ic_back_30),
                 contentDescription = null,
-                tint = HapHapTheme.colors.black,
+                tint = HapHapTheme.colors.gray800,
                 modifier = Modifier.noRippleClickable(onClick = onBackClick),
             )
 

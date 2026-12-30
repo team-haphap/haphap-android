@@ -24,6 +24,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.haphap.app.R
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 
 /**
@@ -90,14 +91,14 @@ fun HapHapDialog(
                     text = "취소",
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f),
-                    textStyle = HapHapTheme.typography.body.sb18,
-                    colorType = ButtonType.Cancel,
+                    size = ButtonSize.Small,
+                    colorType = ButtonType.Gray,
                 )
                 HapHapBasicButton(
                     text = "확인",
                     onClick = onConfirmClick,
                     modifier = Modifier.weight(1f),
-                    textStyle = HapHapTheme.typography.body.sb18,
+                    size = ButtonSize.Small,
                     colorType = ButtonType.Primary(enabled = true),
                 )
             }

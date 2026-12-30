@@ -26,12 +26,13 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.toastBottomInset
 import com.haphap.app.data.model.passcertification.PassCertificationDetailModel
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
-import com.haphap.app.presentation.passcertification.component.PassCertificationTopBar
 import com.haphap.app.presentation.passcertification.detail.PassCertificationDetailContract.SideEffect.NavigateToComplete
 import com.haphap.app.presentation.passcertification.detail.PassCertificationDetailContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.passcertification.detail.component.PassCertificationAddImageSection
@@ -124,7 +125,8 @@ fun PassCertificationDetailScreen(
         containerColor = HapHapTheme.colors.white,
         contentWindowInsets = WindowInsets(0),
         topBar = {
-            PassCertificationTopBar(
+            HapHapTopBar(
+                title = "합격 인증 재제출",
                 onBackClick = onBackClick,
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
@@ -139,7 +141,7 @@ fun PassCertificationDetailScreen(
 
                 HapHapBasicButton(
                     text = if (isResubmitMode) "다시 제출하기" else "인증자료 제출하기",
-                    textStyle = HapHapTheme.typography.body.b18,
+                    size = ButtonSize.Large,
                     colorType = ButtonType.Primary(
                         enabled = !isResubmitMode || isResubmitEnabled,
                     ),

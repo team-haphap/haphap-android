@@ -25,10 +25,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.R
-import com.haphap.app.core.designsystem.component.chip.HapHapStatusChip
+import com.haphap.app.core.designsystem.component.chip.HapHapPillChip
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.StatusChipType
+import com.haphap.app.core.designsystem.type.PillChipSize
 import com.haphap.app.core.extensions.noRippleClickable
 
 @Composable
@@ -82,9 +82,9 @@ fun ScrapItem(
                     modifier = Modifier.weight(1f, fill = false),
                 )
 
-                HapHapStatusChip(
+                HapHapPillChip(
                     text = category,
-                    type = StatusChipType.CATEGORY,
+                    size = PillChipSize.S,
                 )
             }
 

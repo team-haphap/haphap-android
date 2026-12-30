@@ -21,10 +21,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.chip.HapHapInfoChip
+import com.haphap.app.core.designsystem.component.chip.HapHapBoxChip
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.InfoChipType
+import com.haphap.app.core.designsystem.type.BoxChipColor
 import com.haphap.app.core.extensions.noRippleClickable
 
 @Composable
@@ -77,9 +77,9 @@ fun MyApplicationCardItem(
                 label = "현재 전형",
                 chipText = currentStage,
                 chipType = if (isClosed) {
-                    InfoChipType.CLOSED_DARKNESS
+                    BoxChipColor.DarkGray
                 } else {
-                    InfoChipType.EXPECTED
+                    BoxChipColor.Blue
                 },
             )
 
@@ -88,7 +88,7 @@ fun MyApplicationCardItem(
             MyApplicationInfoRow(
                 label = "내 결과",
                 chipText = result,
-                chipType = InfoChipType.EXPECTED,
+                chipType = BoxChipColor.Blue,
             )
         }
 
@@ -112,7 +112,7 @@ fun MyApplicationCardItem(
 private fun MyApplicationInfoRow(
     label: String,
     chipText: String,
-    chipType: InfoChipType,
+    chipType: BoxChipColor,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -129,9 +129,9 @@ private fun MyApplicationInfoRow(
             modifier = Modifier.width(45.dp),
         )
 
-        HapHapInfoChip(
-            chipText = chipText,
-            type = chipType,
+        HapHapBoxChip(
+            text = chipText,
+            color = chipType,
         )
     }
 }

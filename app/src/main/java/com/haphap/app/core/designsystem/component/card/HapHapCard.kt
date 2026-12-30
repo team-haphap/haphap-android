@@ -23,13 +23,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.component.chip.HapHapDeadlineChip
-import com.haphap.app.core.designsystem.component.chip.HapHapInfoChip
-import com.haphap.app.core.designsystem.component.chip.HapHapStatusChip
+import com.haphap.app.core.designsystem.component.chip.HapHapPillChip
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.CardType
-import com.haphap.app.core.designsystem.type.InfoChipType
-import com.haphap.app.core.designsystem.type.StatusChipType
+import com.haphap.app.core.designsystem.type.PillChipSize
 import com.haphap.app.core.extensions.noRippleClickable
 
 /**
@@ -77,12 +75,12 @@ fun HapHapCard(
             )
 
             if (category.isNotBlank()) {
-                HapHapStatusChip(
+                HapHapPillChip(
                     text = category,
-                    type = StatusChipType.CATEGORY,
+                    size = PillChipSize.S,
                     modifier = Modifier
                         .align(Alignment.BottomStart)
-                        .padding(start = 4.dp, bottom = 7.dp),
+                        .padding(start = 4.dp, bottom = 6.dp),
                 )
             }
         }
@@ -90,17 +88,11 @@ fun HapHapCard(
         Column(
             modifier = Modifier.padding(top = 6.dp)
         ) {
-            if (stage.isBlank()) {
-                HapHapInfoChip(
-                    chipText = "마감",
-                    type = InfoChipType.CLOSED_DARKNESS,
-                )
-            } else {
-                HapHapDeadlineChip(
-                    stage = stage,
-                    dDay = dDay,
-                )
-            }
+            HapHapDeadlineChip(
+                stage = stage,
+                dDay = dDay,
+                isClosed = stage.isBlank(),
+            )
 
             Spacer(modifier = Modifier.height(2.dp))
 

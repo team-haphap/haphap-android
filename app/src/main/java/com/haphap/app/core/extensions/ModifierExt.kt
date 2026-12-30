@@ -2,6 +2,8 @@ package com.haphap.app.core.extensions
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -17,7 +19,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -83,16 +87,17 @@ fun Modifier.dashedBorder(
 }
 
 /**
- * 컴포넌트의 높이를 측정해 토스트의 하단 여백으로 등록합니다.
+ * 컴포넌트 위쪽 끝부터 내비게이션 바 위쪽까지의 거리를 토스트의 하단 기준으로 등록합니다.
  *
- * 화면이 RESUMED 상태일 때만 측정된 높이를 토스트 하단 여백으로 반영합니다.
- * 화면이 PAUSE되면 기존 하단 여백을 초기화합니다.
+ * 토스트는 등록된 위치보다 10dp 위에 표시되며, 하단 버튼 자체에 붙여 사용합니다.
+ * 화면이 RESUMED 상태일 때만 반영하고, PAUSE되면 초기화합니다.
  */
 @Composable
 fun Modifier.toastBottomInset(): Modifier {
     val density = LocalDensity.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val toastBottomInset = LocalToastBottomInset.current
+    val navigationBarBottom = WindowInsets.navigationBars.getBottom(density)
     var currentMeasuredInset by rememberSaveable { mutableFloatStateOf(0f) }
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
@@ -103,8 +108,10 @@ fun Modifier.toastBottomInset(): Modifier {
         toastBottomInset.value = 0.dp
     }
 
-    return this.onSizeChanged { size ->
-        val measuredDp = with(density) { size.height.toDp() }
+    return this.onGloballyPositioned { coordinates ->
+        val rootHeight = coordinates.findRootCoordinates().size.height
+        val distanceToBottom = (rootHeight - coordinates.positionInRoot().y - navigationBarBottom).coerceAtLeast(0f)
+        val measuredDp = with(density) { distanceToBottom.toDp() }
         currentMeasuredInset = measuredDp.value
 
         if (lifecycleOwner.lifecycle.currentState == Lifecycle.State.RESUMED) {

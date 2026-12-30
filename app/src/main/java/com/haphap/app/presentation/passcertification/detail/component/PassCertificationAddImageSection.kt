@@ -118,7 +118,7 @@ private fun PassCertificationAddedImage(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(color = HapHapTheme.colors.grayBg),
+                    .background(color = HapHapTheme.colors.bg50),
             )
 
             Icon(

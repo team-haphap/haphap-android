@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 
 /**
@@ -66,7 +67,7 @@ fun HapHapBottomSheet(
         sheetGesturesEnabled = false,
         shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
         containerColor = HapHapTheme.colors.white,
-        scrimColor = HapHapTheme.colors.grayBg,
+        scrimColor = HapHapTheme.colors.bg50,
         dragHandle = null,
     ) {
         Column(
@@ -101,8 +102,8 @@ fun HapHapBottomSheet(
                 Row {
                     HapHapBasicButton(
                         text = "취소",
-                        textStyle = HapHapTheme.typography.body.b18,
-                        colorType = ButtonType.Cancel,
+                        size = ButtonSize.Medium,
+                        colorType = ButtonType.Gray,
                         onClick = onCancelClick,
                         modifier = Modifier.weight(1f),
                     )
@@ -111,7 +112,7 @@ fun HapHapBottomSheet(
 
                     HapHapBasicButton(
                         text = "확인",
-                        textStyle = HapHapTheme.typography.body.b18,
+                        size = ButtonSize.Medium,
                         colorType = ButtonType.Primary(enabled = true),
                         onClick = onConfirmClick,
                         modifier = Modifier.weight(1f),

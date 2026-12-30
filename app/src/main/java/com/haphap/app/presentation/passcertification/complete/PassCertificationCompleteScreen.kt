@@ -25,6 +25,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.R
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.toastBottomInset
 
@@ -66,7 +67,7 @@ fun PassCertificationCompleteScreen(
         bottomBar = {
             HapHapBasicButton(
                 text = "완료",
-                textStyle = HapHapTheme.typography.body.b18,
+                size = ButtonSize.Large,
                 colorType = ButtonType.Primary(enabled = true),
                 onClick = onCompleteClick,
                 modifier = Modifier

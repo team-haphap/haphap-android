@@ -41,6 +41,7 @@ import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
 import com.haphap.app.core.extensions.toastBottomInset
 import com.haphap.app.presentation.register.passcard.RegisterPassCardContract.SideEffect.NavigateToHome
@@ -103,8 +104,8 @@ fun RegisterPassCardScreen(
             ) {
                 HapHapBasicButton(
                     text = "홈으로",
-                    textStyle = HapHapTheme.typography.body.b18,
-                    colorType = ButtonType.UnSelected,
+                    size = ButtonSize.Medium,
+                    colorType = ButtonType.Gray,
                     onClick = onHomeClick,
                     modifier = Modifier.weight(1f),
                 )
@@ -113,7 +114,7 @@ fun RegisterPassCardScreen(
 
                 HapHapBasicButton(
                     text = "저장하기",
-                    textStyle = HapHapTheme.typography.body.b18,
+                    size = ButtonSize.Medium,
                     colorType = ButtonType.Primary(enabled = uiState.isSaveEnabled),
                     onClick = {
                         coroutineScope.launch {

@@ -21,16 +21,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
 import com.haphap.app.core.designsystem.theme.HapHapTheme
+import com.haphap.app.core.designsystem.type.PresentChanceType
 import com.haphap.app.data.model.calendar.CalendarPostingModel
 import com.haphap.app.presentation.calendar.CalendarContract.SideEffect.NavigateToJobDetail
 import com.haphap.app.presentation.calendar.component.CalendarListCardComponent
-import com.haphap.app.presentation.calendar.component.CalendarListCardEmptyComponent
 import com.haphap.app.presentation.calendar.component.HapHapCustomCalendar
-import com.haphap.app.core.designsystem.type.PresentChanceType
-import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDate
 import java.time.YearMonth
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun CalendarRoute(
@@ -79,7 +79,12 @@ private fun CalendarScreen(
         )
 
         if (uiState.calendarCardList.isEmpty()) {
-            CalendarListCardEmptyComponent()
+            HapHapIconEmpty(
+                text = "발표 예상 공고가 없습니다",
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(color = HapHapTheme.colors.white),
+            )
         } else {
             val listState = rememberSaveable(uiState.selectedDate, saver = LazyListState.Saver) { LazyListState() }
 
