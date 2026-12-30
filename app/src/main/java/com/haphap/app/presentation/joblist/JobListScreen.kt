@@ -144,7 +144,7 @@ private fun JobListScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 when (uiState.jobListUiState) {
                     JobListUiState.Idle, JobListUiState.Loading -> {
@@ -190,7 +190,7 @@ private fun JobListScreen(
                         ) {
                             HapHapIconEmpty(
                                 text = "해당 카테고리에 등록된 공고가 없습니다",
-                                modifier = Modifier.padding(top = 190.dp),
+                                modifier = Modifier.padding(top = 186.dp),
                             )
                         }
                     }
