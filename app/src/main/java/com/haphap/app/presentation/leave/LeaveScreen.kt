@@ -122,7 +122,7 @@ private fun LeaveScreen(
                 .fillMaxWidth()
                 .weight(1f)
                 .verticalScroll(scrollState)
-                .padding(top = 14.dp),
+                .padding(top = 16.dp),
         ) {
             Text(
                 text = "탈퇴 유의사항",
