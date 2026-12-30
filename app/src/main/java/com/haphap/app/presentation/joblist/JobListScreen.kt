@@ -120,7 +120,7 @@ private fun JobListScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(22.dp))
+        Spacer(modifier = Modifier.height(20.dp))
 
         HapHapPullToRefreshBox(
             isRefreshing = uiState.isRefreshing,

@@ -48,7 +48,7 @@ fun SearchResultSection(
     val currentIsLoading = searchResultUiState is SearchUiState.Loading
 
     Column(
-        modifier = modifier.padding(top = 12.dp),
+        modifier = modifier.padding(top = 10.dp),
     ) {
         HapHapCategoryChipList(
             chipList = chipList,
