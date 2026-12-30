@@ -83,7 +83,7 @@ private fun CalendarScreen(
                 text = "발표 예상 공고가 없습니다",
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(color = HapHapTheme.colors.gray100),
+                    .background(color = HapHapTheme.colors.white),
             )
         } else {
             val listState = rememberSaveable(uiState.selectedDate, saver = LazyListState.Saver) { LazyListState() }
