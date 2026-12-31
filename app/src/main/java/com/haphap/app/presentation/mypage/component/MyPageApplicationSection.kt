@@ -122,7 +122,6 @@ private fun MyPageApplicationCard(
 ) {
     Row(
         modifier = modifier
-            .height(88.dp)
             .background(
                 color = HapHapTheme.colors.gray50,
                 shape = RoundedCornerShape(8.dp)
@@ -134,7 +133,6 @@ private fun MyPageApplicationCard(
             )
             .noRippleClickable(onClick = onCardClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Column(
@@ -179,6 +177,9 @@ private fun MyPageApplicationCard(
             modifier = Modifier
                 .size(64.dp)
                 .clip(RoundedCornerShape(10.dp))
+                .background(
+                    color = HapHapTheme.colors.white
+                )
                 .border(
                     width = 1.dp,
                     color = HapHapTheme.colors.gray100,
