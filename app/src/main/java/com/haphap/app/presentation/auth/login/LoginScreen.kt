@@ -118,17 +118,17 @@ fun LoginScreen(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Image(
                         painter = painterResource(R.drawable.img_logo_symbol),
                         contentDescription = null,
-                        modifier = Modifier.size(50.dp),
+                        modifier = Modifier.size(48.dp),
                     )
                     Image(
                         painter = painterResource(R.drawable.img_logo_wordmark),
                         contentDescription = null,
-                        modifier = Modifier.size(width = 205.dp, height = 34.dp),
+                        modifier = Modifier.size(width = 206.dp, height = 34.dp),
                     )
                 }
 
