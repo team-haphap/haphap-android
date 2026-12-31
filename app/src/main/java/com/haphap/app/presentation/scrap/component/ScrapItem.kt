@@ -104,7 +104,7 @@ fun ScrapItem(
         Icon(
             imageVector = ImageVector.vectorResource(id = R.drawable.ic_scrap_24),
             contentDescription = null,
-            tint = if (isScrapped) HapHapTheme.colors.subred else HapHapTheme.colors.gray200,
+            tint = if (isScrapped) HapHapTheme.colors.red else HapHapTheme.colors.gray200,
             modifier = Modifier.noRippleClickable(onClick = onScrapClick),
         )
     }

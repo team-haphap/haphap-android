@@ -149,7 +149,7 @@ private fun SettingScreen(
             item {
                 SettingMenuItem(
                     text = "로그아웃",
-                    textColor = HapHapTheme.colors.subred,
+                    textColor = HapHapTheme.colors.red,
                     onClick = onLogoutClick,
                 )
 

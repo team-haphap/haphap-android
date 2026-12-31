@@ -45,7 +45,7 @@ fun JobDetailTopBar(
             Icon(
                 imageVector = ImageVector.vectorResource(id = scrapIconRes),
                 contentDescription = null,
-                tint = if (isScrapActive) HapHapTheme.colors.subred else HapHapTheme.colors.gray700,
+                tint = if (isScrapActive) HapHapTheme.colors.red else HapHapTheme.colors.gray700,
                 modifier = Modifier
                     .size(44.dp)
                     .noRippleClickable(onClick = onScrapClick),
