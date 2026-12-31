@@ -25,7 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.core.designsystem.component.chip.FilterChipContent
 import com.haphap.app.core.designsystem.component.chip.HapHapFilterChip
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
-import com.haphap.app.core.designsystem.component.empty.RegisterEmpty
+import com.haphap.app.core.designsystem.component.empty.HapHapRegisterEmpty
 import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.myapplication.MyApplicationModel
@@ -118,9 +118,9 @@ private fun MyApplicationScreen(
                             Column(modifier = Modifier.fillParentMaxSize()) {
                                 Spacer(modifier = Modifier.weight(195f))
 
-                                RegisterEmpty(
+                                HapHapRegisterEmpty(
                                     title = "지원한 내역이 없어요.",
-                                    description = "를 통해 지원 내역을 등록해보세요",
+                                    description = "탭에서 지원 내역을 추가해보세요!",
                                     onRegisterClick = onRegisterClick,
                                 )
 

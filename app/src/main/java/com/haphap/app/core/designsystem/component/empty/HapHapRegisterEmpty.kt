@@ -28,7 +28,7 @@ import com.haphap.app.core.extensions.noRippleClickable
  */
 
 @Composable
-fun RegisterEmpty(
+fun HapHapRegisterEmpty(
     title: String,
     description: String,
     onRegisterClick: () -> Unit,
@@ -39,7 +39,7 @@ fun RegisterEmpty(
             .fillMaxWidth()
             .background(color = HapHapTheme.colors.white),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(13.dp),
     ) {
         Text(
             text = title,
@@ -51,8 +51,14 @@ fun RegisterEmpty(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
+            Text(
+                text = "홈의",
+                color = HapHapTheme.colors.gray500,
+                style = HapHapTheme.typography.caption.sb12,
+            )
+
             HapHapPillChip(
-                text = "등록하기",
+                text = "등록",
                 size = PillChipSize.S,
                 modifier = Modifier.noRippleClickable(onClick = onRegisterClick),
             )
@@ -68,9 +74,9 @@ fun RegisterEmpty(
 
 @Preview
 @Composable
-private fun RegisterEmptyPreview() {
+private fun HapHapRegisterEmptyPreview() {
     HapHapTheme {
-        RegisterEmpty(
+        HapHapRegisterEmpty(
             title = "지원한 내역이 없어요.",
             description = "를 통해 지원 내역을 등록해보세요",
             onRegisterClick = {},
