@@ -123,12 +123,12 @@ private fun ProfileScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            Spacer(modifier = Modifier.height(51.dp))
-
             ProfileImageSection(
                 imageUrl = uiState.profileImageUrl,
                 onImageClick = onImageClick,
-                modifier = Modifier.align(Alignment.CenterHorizontally),
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(top = 49.dp),
             )
 
             Spacer(modifier = Modifier.height(12.dp))

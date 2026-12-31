@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
@@ -81,7 +82,7 @@ class ProfileViewModel @Inject constructor(
                         return@collectLatest
                     }
 
-                    delay(NICKNAME_DEBOUNCE_MILLIS)
+                    delay(NICKNAME_DEBOUNCE_MILLIS.milliseconds)
                     validateNickname(nickname)
                 }
         }
@@ -161,7 +162,7 @@ class ProfileViewModel @Inject constructor(
                 }
                 .onFailure { error ->
                     Timber.e("$error 프로필 저장에 실패했습니다.")
-                    _sideEffect.send(ShowToast("변경사항 저장에 실패했어요. 다시 시도해주세요."))
+                    _sideEffect.send(ShowToast("변경사항 저장에 실패했어요."))
                 }
         }
     }
