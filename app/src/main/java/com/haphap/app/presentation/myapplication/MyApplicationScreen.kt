@@ -113,7 +113,7 @@ private fun MyApplicationScreen(
                     contentPadding = PaddingValues(vertical = 6.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    if (uiState.applicationList.isEmpty()) {
+                    if (uiState.isEmpty) {
                         item {
                             Column(modifier = Modifier.fillParentMaxSize()) {
                                 Spacer(modifier = Modifier.weight(195f))
@@ -199,7 +199,7 @@ private fun MyApplicationScreenPreview() {
 private fun MyApplicationScreenEmptyPreview() {
     HapHapTheme {
         MyApplicationScreen(
-            uiState = MyApplicationContract.State(),
+            uiState = MyApplicationContract.State(isLoaded = true),
             onBackClick = {},
             onFilterClick = {},
             onApplicationClick = {},
