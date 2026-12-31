@@ -84,7 +84,6 @@ fun MyPageRoute(
         onSettingClick = navigateToSetting,
         onAlarmClick = {},
         onProfileEditClick = navigateToProfile,
-        onPointClick = {},
         onAnnouncementClick = navigateToCalendar,
         onSubmitCertificationClick = navigateToPassCertification,
         onDisabledCertificationClick = viewModel::onDisabledCertificationClick,
@@ -100,7 +99,6 @@ fun MyPageRoute(
         onApplicationMoreClick = navigateToMyApplication,
         onBookmarkedJobClick = navigateToScrapList,
         onPassCardStorageClick = navigateToPassCardStorage,
-        onMyContentClick = {},
         onRefresh = viewModel::onRefresh,
         modifier = modifier,
     )
@@ -113,7 +111,6 @@ private fun MyPageScreen(
     onSettingClick: () -> Unit,
     onAlarmClick: () -> Unit,
     onProfileEditClick: () -> Unit,
-    onPointClick: () -> Unit,
     onAnnouncementClick: () -> Unit,
     onSubmitCertificationClick: () -> Unit,
     onDisabledCertificationClick: (PassCertificationType) -> Unit,
@@ -122,7 +119,6 @@ private fun MyPageScreen(
     onApplicationMoreClick: () -> Unit,
     onBookmarkedJobClick: () -> Unit,
     onPassCardStorageClick: () -> Unit,
-    onMyContentClick: () -> Unit,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -163,9 +159,7 @@ private fun MyPageScreen(
                     MyPageProfileSection(
                         profileImageUrl = uiState.profileUrl,
                         nickName = uiState.nickNameText,
-                        point = uiState.point,
                         onProfileEditClick = onProfileEditClick,
-                        onPointClick = onPointClick,
                     )
 
                     if (uiState.hasUpcomingAnnouncement) {
@@ -225,8 +219,6 @@ private fun MyPageScreen(
                         MyPageMenuSkeletonItem(textWidth = 88.dp)
 
                         MyPageMenuSkeletonItem(textWidth = 97.dp)
-
-                        MyPageMenuSkeletonItem(textWidth = 114.dp)
                     } else {
                         MyPageMenuItem(
                             text = "내가 찜한 공고",
@@ -236,11 +228,6 @@ private fun MyPageScreen(
                         MyPageMenuItem(
                             text = "합격카드 보관함",
                             onClick = onPassCardStorageClick,
-                        )
-
-                        MyPageMenuItem(
-                            text = "내가 작성한 콘텐츠",
-                            onClick = onMyContentClick,
                         )
                     }
                 }
@@ -256,7 +243,6 @@ private fun MyPageScreenPreview() {
         MyPageScreen(
             uiState = MyPageContract.State(
                 nickNameText = "익명의 조르디",
-                point = 300,
                 alarmCount = 3,
                 rejectedCertificationCount = 0,
                 approvedCertificationCount = 2,
@@ -286,7 +272,6 @@ private fun MyPageScreenPreview() {
             onSettingClick = {},
             onAlarmClick = {},
             onProfileEditClick = {},
-            onPointClick = {},
             onAnnouncementClick = {},
             onSubmitCertificationClick = {},
             onDisabledCertificationClick = {},
@@ -295,7 +280,6 @@ private fun MyPageScreenPreview() {
             onApplicationMoreClick = {},
             onBookmarkedJobClick = {},
             onPassCardStorageClick = {},
-            onMyContentClick = {},
             onRefresh = {},
         )
     }
@@ -311,7 +295,6 @@ private fun MyPageScreenLoadingPreview() {
             onSettingClick = {},
             onAlarmClick = {},
             onProfileEditClick = {},
-            onPointClick = {},
             onAnnouncementClick = {},
             onSubmitCertificationClick = {},
             onDisabledCertificationClick = {},
@@ -320,7 +303,6 @@ private fun MyPageScreenLoadingPreview() {
             onApplicationMoreClick = {},
             onBookmarkedJobClick = {},
             onPassCardStorageClick = {},
-            onMyContentClick = {},
             onRefresh = {},
         )
     }
@@ -333,7 +315,6 @@ private fun MyPageScreenApplicationLoadingPreview() {
         MyPageScreen(
             uiState = MyPageContract.State(
                 nickNameText = "익명의 조르디",
-                point = 300,
                 approvedCertificationCount = 2,
                 hasUpcomingAnnouncement = true,
                 myPageUiState = MyPageUiState.Success,
@@ -343,7 +324,6 @@ private fun MyPageScreenApplicationLoadingPreview() {
             onSettingClick = {},
             onAlarmClick = {},
             onProfileEditClick = {},
-            onPointClick = {},
             onAnnouncementClick = {},
             onSubmitCertificationClick = {},
             onDisabledCertificationClick = {},
@@ -352,7 +332,6 @@ private fun MyPageScreenApplicationLoadingPreview() {
             onApplicationMoreClick = {},
             onBookmarkedJobClick = {},
             onPassCardStorageClick = {},
-            onMyContentClick = {},
             onRefresh = {},
         )
     }

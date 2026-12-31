@@ -152,7 +152,6 @@ private fun HomeScreen(
                 point = 100, //Todo: 추후 마이페이지 개발 후 연결
                 onPointClick = {},
                 onProfileClick = onProfileClick,
-                isPointLoading = uiState.isInitialLoading,
             )
 
             if (uiState.isBannerLoading) {
