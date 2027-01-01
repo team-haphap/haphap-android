@@ -1,6 +1,7 @@
 package com.haphap.app.presentation.register.component
 
 import android.net.Uri
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -40,7 +41,12 @@ fun RegisterUploadedImageRow(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clip(RoundedCornerShape(6.dp)),
+                        .clip(RoundedCornerShape(6.dp))
+                        .border(
+                            width = 1.dp,
+                            color = HapHapTheme.colors.gray200,
+                            shape = RoundedCornerShape(6.dp),
+                        ),
                 )
             }
         }
