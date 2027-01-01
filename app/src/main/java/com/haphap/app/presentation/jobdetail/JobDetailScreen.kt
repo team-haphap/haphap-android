@@ -34,6 +34,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
+import com.haphap.app.core.designsystem.component.error.HapHapErrorView
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -85,16 +86,23 @@ fun JobDetailRoute(
         }
     }
 
-    JobDetailScreen(
-        uiState = uiState,
-        onBackClick = navigateBack,
-        onScrapClick = viewModel::onScrapClick,
-        onAlarmClick = viewModel::onAlarmClick,
-        onTabClick = viewModel::updateSelectedTab,
-        onRefresh = viewModel::onRefresh,
-        onRegisterClick = viewModel::onRegisterClick,
-        modifier = modifier,
-    )
+    if (uiState.isError) {
+        HapHapErrorView(
+            onBackClick = navigateBack,
+            modifier = modifier,
+        )
+    } else {
+        JobDetailScreen(
+            uiState = uiState,
+            onBackClick = navigateBack,
+            onScrapClick = viewModel::onScrapClick,
+            onAlarmClick = viewModel::onAlarmClick,
+            onTabClick = viewModel::updateSelectedTab,
+            onRefresh = viewModel::onRefresh,
+            onRegisterClick = viewModel::onRegisterClick,
+            modifier = modifier,
+        )
+    }
 }
 
 @Composable
