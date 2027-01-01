@@ -22,7 +22,7 @@ class ImageMultipartConverter @Inject constructor(
             val resolver = context.contentResolver
             val originalMimeType = resolver.getType(uri) ?: DEFAULT_MIME_TYPE
 
-            val (bytes, mimeType) = if (originalMimeType in HEIF_MIME_TYPES) {
+            val (bytes, mimeType) = if (originalMimeType in CONVERT_TO_JPEG_MIME_TYPES) {
                 convertToJpeg(uri) to DEFAULT_MIME_TYPE
             } else {
                 val originalBytes = resolver.openInputStream(uri)?.use { it.readBytes() }
@@ -66,6 +66,6 @@ class ImageMultipartConverter @Inject constructor(
         private const val FILE_NAME_PREFIX = "image_"
         private const val JPEG_QUALITY = 90
         private const val MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024
-        private val HEIF_MIME_TYPES = setOf("image/heic", "image/heif")
+        private val CONVERT_TO_JPEG_MIME_TYPES = setOf("image/heic", "image/heif", "image/webp")
     }
 }

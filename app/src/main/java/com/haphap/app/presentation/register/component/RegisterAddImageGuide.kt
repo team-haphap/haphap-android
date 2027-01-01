@@ -68,7 +68,7 @@ fun RegisterAddImageGuide(
             guideText = "각 이미지당 최대 10MB까지 업로드 가능해요.",
         )
         RegisterGuideItem(
-            guideText = "JPG, JPEG, PNG, HEIC 형식을 지원해요.",
+            guideText = "JPG, JPEG, PNG, HEIC, WEBP 형식을 지원해요.",
         )
     }
 }
