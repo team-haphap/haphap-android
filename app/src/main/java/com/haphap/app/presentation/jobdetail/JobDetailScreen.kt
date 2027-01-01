@@ -245,10 +245,12 @@ private fun JobDetailScreen(
                         SectionTitle(title = "실시간 전형 제보")
                     }
 
-                    item { Spacer(modifier = Modifier.height(12.dp)) }
+                    item { Spacer(modifier = Modifier.height(9.dp)) }
 
                     if (uiState.reports.isEmpty()) {
                         item {
+                            Spacer(modifier = Modifier.height(8.dp))
+
                             HapHapIconEmpty(
                                 text = "오늘은 아직 공유된 결과가 없어요",
                                 modifier = Modifier
