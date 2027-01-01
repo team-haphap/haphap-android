@@ -1,18 +1,20 @@
 package com.haphap.app.presentation.jobdetail.style
 
+import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import com.haphap.app.R
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.presentation.jobdetail.type.JobStepStatus
 
 data class JobStageStepStyle(
-    val circleColor: Color,
+    @DrawableRes val iconRes: Int,
+    val lineColor: Color,
     val numberColor: Color,
+    val numberStyle: TextStyle,
+    val stageNameColor: Color,
     val stageNameStyle: TextStyle,
-    val stateText: String,
-    val stateTextColor: Color,
-    val stateTextStyle: TextStyle,
 )
 
 @Composable
@@ -20,19 +22,23 @@ fun jobStageStepStyle(status: JobStepStatus): JobStageStepStyle {
     val isActive = status != JobStepStatus.UPCOMING
 
     return JobStageStepStyle(
-        circleColor = if (isActive) HapHapTheme.colors.primary500 else HapHapTheme.colors.gray200,
-        numberColor = if (isActive) HapHapTheme.colors.gray100 else HapHapTheme.colors.gray500,
-        stageNameStyle = if (isActive) {
-            HapHapTheme.typography.caption.sb10
+        iconRes = when (status) {
+            JobStepStatus.COMPLETED -> R.drawable.ic_job_detail_done_22
+            JobStepStatus.IN_PROGRESS -> R.drawable.ic_job_detail_current_22
+            JobStepStatus.UPCOMING -> R.drawable.ic_job_detail_wait_22
+        },
+        lineColor = if (status == JobStepStatus.COMPLETED) {
+            HapHapTheme.colors.primary500
         } else {
-            HapHapTheme.typography.caption.r10
+            HapHapTheme.colors.gray100
         },
-        stateText = when (status) {
-            JobStepStatus.COMPLETED -> "완료"
-            JobStepStatus.IN_PROGRESS -> "진행중"
-            JobStepStatus.UPCOMING -> "대기"
+        numberColor = when (status) {
+            JobStepStatus.COMPLETED -> HapHapTheme.colors.gray600
+            JobStepStatus.IN_PROGRESS -> HapHapTheme.colors.primary500
+            JobStepStatus.UPCOMING -> HapHapTheme.colors.gray400
         },
-        stateTextColor = if (isActive) HapHapTheme.colors.primary100 else HapHapTheme.colors.gray300,
-        stateTextStyle = HapHapTheme.typography.caption.m10,
+        numberStyle = HapHapTheme.typography.caption.r11,
+        stageNameColor = if (isActive) HapHapTheme.colors.gray800 else HapHapTheme.colors.gray400,
+        stageNameStyle = HapHapTheme.typography.caption.sb12,
     )
 }
