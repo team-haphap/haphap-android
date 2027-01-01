@@ -187,7 +187,7 @@ private fun JobDetailScreen(
 
                     item {
                         SectionTitle(title = "전형별 등록 결과")
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(13.dp))
 
                         JobResultTabRow(
                             stages = uiState.resultTabs,
@@ -195,7 +195,7 @@ private fun JobDetailScreen(
                             onStageClick = onTabClick,
                         )
 
-                        Spacer(modifier = Modifier.height(13.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
 
                         Row(
                             modifier = Modifier.padding(horizontal = 20.dp),
