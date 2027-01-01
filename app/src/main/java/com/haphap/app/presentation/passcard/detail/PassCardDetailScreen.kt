@@ -25,13 +25,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -152,11 +155,12 @@ fun PassCardDetailScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp),
         ) {
-            Spacer(modifier = Modifier.height(12.dp))
 
             if (uiState.isInitialLoading) {
                 PassCardDetailTitleSkeleton()
             } else {
+                Spacer(modifier = Modifier.height(12.dp))
+
                 Text(
                     text = "${uiState.userName}님의 합격을 축하드려요!",
                     style = HapHapTheme.typography.subtitle.b22,
@@ -183,6 +187,15 @@ fun PassCardDetailScreen(
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 20.dp)
                         .aspectRatio(296f / 500f)
+                        .dropShadow(
+                            shape = RoundedCornerShape(20.dp),
+                            shadow = Shadow(
+                                radius = 24.dp,
+                                spread = 0.dp,
+                                offset = DpOffset(x = 0.dp, y = 8.dp),
+                                color = HapHapTheme.colors.sub400.copy(alpha = 0.1f),
+                            ),
+                        )
                         .drawWithContent {
                             graphicsLayer.record {
                                 this@drawWithContent.drawContent()
