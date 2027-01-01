@@ -188,6 +188,7 @@ fun PassCertificationDetailScreen(
             } else {
                 PassCertificationImageSection(
                     imageUrls = certification.imageUrls,
+                    maxImageCount = maxImageCount,
                 )
             }
 

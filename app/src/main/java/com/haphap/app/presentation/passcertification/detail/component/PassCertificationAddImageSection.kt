@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -70,11 +71,19 @@ fun PassCertificationAddImageSection(
                 PassCertificationAddedImage(
                     image = image,
                     onDeleteClick = { onDeleteImageClick(index) },
+                    modifier = Modifier.weight(1f),
                 )
             }
 
             if (images.size < maxImageCount) {
-                PassCertificationAddImageButton(onClick = onAddImageClick)
+                PassCertificationAddImageButton(
+                    onClick = onAddImageClick,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+
+            repeat(maxImageCount - images.size - 1) {
+                Spacer(modifier = Modifier.weight(1f))
             }
         }
 
@@ -98,7 +107,7 @@ private fun PassCertificationAddedImage(
 
     Box(
         modifier = modifier
-            .size(100.dp)
+            .aspectRatio(1f)
             .clip(shape = shape)
             .background(color = HapHapTheme.colors.white)
             .border(
@@ -153,7 +162,7 @@ private fun PassCertificationAddImageButton(
 ) {
     Column(
         modifier = modifier
-            .size(100.dp)
+            .aspectRatio(1f)
             .clip(shape = RoundedCornerShape(6.dp))
             .background(color = HapHapTheme.colors.gray100)
             .dashedBorder(
