@@ -48,7 +48,7 @@ fun HapHapErrorView(
                 .padding(horizontal = 20.dp),
         )
 
-        Spacer(modifier = Modifier.weight(156f))
+        Spacer(modifier = Modifier.weight(157f))
 
         Text(
             text = "문제가 발생했어요!",
@@ -56,7 +56,7 @@ fun HapHapErrorView(
             color = HapHapTheme.colors.gray800,
         )
 
-        Spacer(modifier = Modifier.height(27.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         Icon(
             imageVector = ImageVector.vectorResource(R.drawable.ic_alert_53),
@@ -73,7 +73,7 @@ fun HapHapErrorView(
             textAlign = TextAlign.Center,
         )
 
-        Spacer(modifier = Modifier.weight(364f))
+        Spacer(modifier = Modifier.weight(363f))
     }
 }
 
