@@ -15,9 +15,9 @@ data class PassCertificationStyle(
 fun passCertificationStyle(type: PassCertificationType): PassCertificationStyle =
     when (type) {
         PassCertificationType.REJECTED -> PassCertificationStyle(
-            pointColor = HapHapTheme.colors.subred,
-            backgroundColor = HapHapTheme.colors.subred.copy(alpha = 0.12f),
-            activeButtonColor = HapHapTheme.colors.subred,
+            pointColor = HapHapTheme.colors.red,
+            backgroundColor = HapHapTheme.colors.red.copy(alpha = 0.12f),
+            activeButtonColor = HapHapTheme.colors.red,
         )
 
         PassCertificationType.APPROVED -> PassCertificationStyle(

@@ -68,7 +68,7 @@ fun RegisterUploadedImageItem(
                 Text(
                     text = errorMessage ?: fileSize,
                     style = HapHapTheme.typography.caption.m12,
-                    color = if (errorMessage != null) HapHapTheme.colors.subred
+                    color = if (errorMessage != null) HapHapTheme.colors.red
                             else HapHapTheme.colors.gray500,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -109,7 +109,7 @@ private fun UploadedImageThumbnail(
             Icon(
                 imageVector = ImageVector.vectorResource(R.drawable.ic_alert_53),
                 contentDescription = null,
-                tint = HapHapTheme.colors.subred,
+                tint = HapHapTheme.colors.red,
                 modifier = Modifier.size(32.dp),
             )
         } else {

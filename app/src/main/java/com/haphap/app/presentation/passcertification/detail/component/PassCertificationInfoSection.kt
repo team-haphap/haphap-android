@@ -121,10 +121,10 @@ private fun PassCertificationRejectChip(
     Text(
         text = text,
         style = HapHapTheme.typography.body.sb14,
-        color = HapHapTheme.colors.subred,
+        color = HapHapTheme.colors.red,
         modifier = modifier
             .clip(shape = CircleShape)
-            .background(color = HapHapTheme.colors.subred2)
+            .background(color = HapHapTheme.colors.subRed)
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }

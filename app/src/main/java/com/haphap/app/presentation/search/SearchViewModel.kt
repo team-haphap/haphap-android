@@ -85,7 +85,7 @@ class SearchViewModel @Inject constructor(
 
     fun onSearchClick() = viewModelScope.launch {
         if (searchInputState.text.isBlank()) {
-            _sideEffect.send(OnShowToast("검색어를 입력해주세요"))
+            _sideEffect.send(OnShowToast("검색어를 입력해주세요."))
         } else {
             val keyword = searchInputState.text.toString()
             if (keyword == executingSearchKeyword) return@launch

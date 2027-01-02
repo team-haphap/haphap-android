@@ -91,7 +91,7 @@ fun SearchDefaultSection(
                     SearchUiState.Empty -> {
                         HapHapIconEmpty(
                             text = "최근 검색어가 없습니다",
-                            modifier = Modifier.padding(top = 24.dp, bottom = 49.dp),
+                            modifier = Modifier.padding(top = 16.dp, bottom = 49.dp),
                         )
                     }
 

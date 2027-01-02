@@ -35,7 +35,7 @@ fun ProfileTextFieldSection(
     inputTransformation: InputTransformation? = null,
 ) {
     val isError = nicknameStatus != ProfileNicknameStatus.DEFAULT
-    val messageColor = if (isError) HapHapTheme.colors.subred else HapHapTheme.colors.gray300
+    val messageColor = if (isError) HapHapTheme.colors.red else HapHapTheme.colors.gray300
     val nickname = state.text.toString().trim()
 
     val message = buildAnnotatedString {
