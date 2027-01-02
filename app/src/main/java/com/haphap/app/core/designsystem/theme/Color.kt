@@ -20,7 +20,7 @@ val Primary100 = Color(0xFF4A8EFF)
 val Sub100 = Color(0xFFE7F1FF)
 val Sub200 = Color(0xFF82B1FF)
 val Sub300 = Color(0xFFC3D9FF)
-val Sub400 = Color(0xFF041B50)
+val Sub400 = Color(0xFF3357AB)
 val Yellow = Color(0xFFFEE500)
 
 val SubRed = Color(0xFFFF7D7D)

@@ -1,7 +1,6 @@
 package com.haphap.app.presentation.calendar.component
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,50 +27,47 @@ fun CalendarBottom(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp),
+            .padding(top = 8.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
     ) {
+        Spacer(modifier = Modifier.weight(5f))
+
         Text(
             text = "발표 가능성",
-            color = HapHapTheme.colors.gray100,
+            color = HapHapTheme.colors.gray600,
             style = HapHapTheme.typography.caption.sb12,
-            modifier = Modifier
-                .clip(shape = CircleShape)
-                .background(color = HapHapTheme.colors.gray400)
-                .padding(horizontal = 18.dp, vertical = 4.dp),
         )
 
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(20.dp))
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = "낮음",
-                color = HapHapTheme.colors.gray400,
-                style = HapHapTheme.typography.caption.sb12,
-            )
+        Text(
+            text = "낮음",
+            color = HapHapTheme.colors.gray400,
+            style = HapHapTheme.typography.caption.r11,
+        )
 
-            PresentChanceType.entries
-                .filter { it != PresentChanceType.NONE }
-                .forEach { presentChance ->
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(8.dp)
-                            .clip(shape = CircleShape)
-                            .background(color = presentChance.toColor(HapHapTheme.colors)),
-                    )
-                }
+        Spacer(modifier = Modifier.width(8.dp))
 
-            Text(
-                text = "높음",
-                color = HapHapTheme.colors.gray400,
-                style = HapHapTheme.typography.caption.sb12,
-            )
-        }
+        PresentChanceType.entries
+            .filter { it != PresentChanceType.NONE }
+            .forEach { presentChance ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(4.dp)
+                        .padding(end = 3.dp)
+                        .clip(shape = CircleShape)
+                        .background(color = presentChance.toColor(HapHapTheme.colors)),
+                )
+            }
+
+        Spacer(modifier = Modifier.width(5.dp))
+
+        Text(
+            text = "높음",
+            color = HapHapTheme.colors.gray400,
+            style = HapHapTheme.typography.caption.r11,
+        )
     }
 }
 
