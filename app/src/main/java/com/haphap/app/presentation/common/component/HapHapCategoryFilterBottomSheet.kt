@@ -163,8 +163,8 @@ private fun CategoryFilterBottomSheetContent(
 
                 Text(
                     text = "중복 선택",
-                    style = HapHapTheme.typography.caption.b12.copy(fontSize = 11.sp, lineHeight = 16.sp),
-                    color = HapHapTheme.colors.primary500,
+                    style = HapHapTheme.typography.caption.b12,
+                    color = HapHapTheme.colors.primary100,
                     modifier = Modifier
                         .background(
                             color = HapHapTheme.colors.sub100,
