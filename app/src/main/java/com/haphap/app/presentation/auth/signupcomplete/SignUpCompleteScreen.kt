@@ -77,11 +77,11 @@ fun SignUpCompleteScreen(
             painter = painterResource(R.drawable.img_logo_wordmark),
             contentDescription = null,
             modifier = Modifier
-                .size(width = 191.dp, height = 30.dp)
+                .size(width = 206.dp, height = 34.dp)
                 .align(Alignment.CenterHorizontally),
         )
 
-        Spacer(modifier = Modifier.weight(274f))
+        Spacer(modifier = Modifier.weight(270f))
 
         HapHapBasicButton(
             text = "시작하기",
