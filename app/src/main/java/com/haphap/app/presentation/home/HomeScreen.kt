@@ -39,21 +39,17 @@ import com.haphap.app.presentation.home.component.HomeBannerSection
 import com.haphap.app.presentation.home.component.HomeMyApplicationSection
 import com.haphap.app.presentation.home.component.HomePopularJobSection
 import com.haphap.app.presentation.home.component.HomeRecentJobSection
-import com.haphap.app.presentation.home.component.HomeTopBar
 import kotlinx.collections.immutable.persistentListOf
 import androidx.core.net.toUri
 import com.haphap.app.presentation.home.component.skeleton.HomeBannerSkeleton
-import com.haphap.app.presentation.home.component.skeleton.HomeBottomBannerSkeleton
 import com.haphap.app.presentation.home.component.skeleton.HomePopularJobSectionSkeleton
 import com.haphap.app.presentation.home.component.skeleton.HomeRecentJobSectionSkeleton
 
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
-    navigateToMyPage: () -> Unit,
     navigateToMyApplication: () -> Unit,
     navigateToSearch: () -> Unit,
-    navigateToJobList: () -> Unit,
     navigateToJobDetail: (Int) -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -66,16 +62,8 @@ fun HomeRoute(
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             viewModel.sideEffect.collect { sideEffect ->
                 when (sideEffect) {
-                    is HomeContract.SideEffect.NavigateToMyPage -> {
-                        navigateToMyPage()
-                    }
-
                     is HomeContract.SideEffect.NavigateToSearch -> {
                         navigateToSearch()
-                    }
-
-                    is HomeContract.SideEffect.NavigateToJobList -> {
-                        navigateToJobList()
                     }
 
                     is HomeContract.SideEffect.NavigateToJobDetail -> {
@@ -106,7 +94,6 @@ fun HomeRoute(
     HomeScreen(
         uiState = uiState,
         onRefresh = viewModel::onRefresh,
-        onProfileClick = viewModel::onProfileClick,
         onSearchBarClick = viewModel::onSearchBarClick,
         onBannerClick = viewModel::onBannerClick,
         onFilterClick = { viewModel.updateSelectedChips(it) },
@@ -131,7 +118,6 @@ fun HomeRoute(
 private fun HomeScreen(
     uiState: HomeContract.State,
     onRefresh: () -> Unit,
-    onProfileClick: () -> Unit,
     onSearchBarClick: () -> Unit,
     onBannerClick: (String?) -> Unit,
     onFilterClick: (String) -> Unit,
@@ -148,11 +134,12 @@ private fun HomeScreen(
             .background(color = HapHapTheme.colors.white),
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            HomeTopBar(
-                point = 100, //Todo: 추후 마이페이지 개발 후 연결
-                onPointClick = {},
-                onProfileClick = onProfileClick,
-                isPointLoading = uiState.isInitialLoading,
+            Image(
+                painter = painterResource(id = R.drawable.img_text_logo),
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(horizontal = 20.dp, vertical = 11.dp)
+                    .height(20.dp),
             )
 
             if (uiState.isBannerLoading) {
@@ -228,20 +215,6 @@ private fun HomeScreen(
                                 onFilterClick = onFilterClick,
                                 onFilterIconClick = onFilterIconClick,
                                 onPopularCardClick = onPopularCardClick,
-                            )
-                        }
-                    }
-
-                    item {
-                        if (uiState.isInitialLoading) {
-                            HomeBottomBannerSkeleton()
-                        } else {
-                            Image(
-                                painter = painterResource(id = R.drawable.img_home_banner), //Todo: 추후 핸드오프 예정, 커뮤니티 화면으로 연결
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 20.dp, vertical = 12.dp),
                             )
                         }
 
@@ -369,7 +342,6 @@ private fun HomeScreenPreview() {
                 isPopularJobLoading = false,
             ),
             onRefresh = {},
-            onProfileClick = {},
             onSearchBarClick = {},
             onBannerClick = {},
             onFilterClick = {},
@@ -389,7 +361,6 @@ private fun HomeScreenInitialLoadingPreview() {
         HomeScreen(
             uiState = HomeContract.State(),
             onRefresh = {},
-            onProfileClick = {},
             onSearchBarClick = {},
             onBannerClick = {},
             onFilterClick = {},
@@ -415,7 +386,6 @@ private fun HomeScreenPopularCardLoadingPreview() {
                 isPopularJobCardLoading = true,
             ),
             onRefresh = {},
-            onProfileClick = {},
             onSearchBarClick = {},
             onBannerClick = {},
             onFilterClick = {},

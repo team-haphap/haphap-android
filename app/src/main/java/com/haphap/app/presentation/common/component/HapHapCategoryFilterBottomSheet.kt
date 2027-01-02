@@ -31,7 +31,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.haphap.app.R
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.chip.FilterChipContent
@@ -163,8 +162,8 @@ private fun CategoryFilterBottomSheetContent(
 
                 Text(
                     text = "중복 선택",
-                    style = HapHapTheme.typography.caption.b12.copy(fontSize = 11.sp, lineHeight = 16.sp),
-                    color = HapHapTheme.colors.primary500,
+                    style = HapHapTheme.typography.caption.b12,
+                    color = HapHapTheme.colors.primary100,
                     modifier = Modifier
                         .background(
                             color = HapHapTheme.colors.sub100,
