@@ -88,9 +88,7 @@ private fun LeaveNoticeItem(
         
         Spacer(modifier = Modifier.width(4.dp))
 
-        Column(
-            modifier = Modifier.weight(1f),
-        ) {
+        Column {
             Text(
                 text = title,
                 style = HapHapTheme.typography.body.sb13,
