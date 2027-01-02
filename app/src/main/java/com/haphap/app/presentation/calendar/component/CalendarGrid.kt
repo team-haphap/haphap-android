@@ -46,12 +46,9 @@ fun CalendarGrid(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         weeks.forEach { week ->
-            HorizontalDivider(
-                thickness = 1.dp,
-                color = HapHapTheme.colors.gray100,
-            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 val weekWithType = week.map { day ->
                     val likelihood = likelihoodByDate[day] ?: PresentChanceType.NONE

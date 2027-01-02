@@ -86,8 +86,6 @@ fun HapHapCustomCalendar(
             )
         }
 
-        Spacer(modifier = Modifier.height(2.dp))
-
         CalendarBottom()
     }
 

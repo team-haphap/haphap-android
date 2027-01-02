@@ -4,11 +4,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,9 +32,9 @@ import com.haphap.app.data.model.calendar.CalendarPostingModel
 import com.haphap.app.presentation.calendar.CalendarContract.SideEffect.NavigateToJobDetail
 import com.haphap.app.presentation.calendar.component.CalendarListCardComponent
 import com.haphap.app.presentation.calendar.component.HapHapCustomCalendar
+import kotlinx.collections.immutable.persistentListOf
 import java.time.LocalDate
 import java.time.YearMonth
-import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun CalendarRoute(
@@ -78,6 +82,33 @@ private fun CalendarScreen(
             onMonthChange = onCalendarMonthChange,
         )
 
+        HorizontalDivider(
+            thickness = 10.dp,
+            color = HapHapTheme.colors.gray100
+        )
+
+        uiState.selectedDate?.let { date ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(color = HapHapTheme.colors.white)
+                    .padding(start = 20.dp, top = 20.dp, end = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = "${date.monthValue}월 ${date.dayOfMonth}일 발표 예상",
+                    style = HapHapTheme.typography.body.sb16,
+                    color = HapHapTheme.colors.gray700,
+                )
+
+                Text(
+                    text = uiState.calendarCardList.size.toString(),
+                    style = HapHapTheme.typography.body.sb16,
+                    color = HapHapTheme.colors.primary500,
+                )
+            }
+        }
+
         if (uiState.calendarCardList.isEmpty()) {
             HapHapIconEmpty(
                 text = "발표 예상 공고가 없습니다",
@@ -86,26 +117,31 @@ private fun CalendarScreen(
                     .background(color = HapHapTheme.colors.white),
             )
         } else {
-            val listState = rememberSaveable(uiState.selectedDate, saver = LazyListState.Saver) { LazyListState() }
+            val listState = rememberSaveable(
+                uiState.selectedDate,
+                saver = LazyListState.Saver
+            ) { LazyListState() }
 
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(color = HapHapTheme.colors.gray100)
+                    .background(color = HapHapTheme.colors.white)
                     .padding(horizontal = 20.dp),
                 state = listState,
-                contentPadding = PaddingValues(vertical = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(top = 8.dp, bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(
                     items = uiState.calendarCardList,
                     key = { it.id },
                 ) { card ->
                     CalendarListCardComponent(
-                        titleText = card.title,
+                        title = card.title,
                         stage = card.stageName,
-                        participantCount = card.participantCount,
                         imageUrl = card.logoImageUrl,
+                        //Todo: 서버 구현 후 실제 데이터로 수정
+                        companyName = "카카오",
+                        category = "개발/데이터",
                         onClick = { onCalendarCardClick(card.id) }
                     )
                 }
@@ -121,6 +157,7 @@ private fun CalendarScreenPreview() {
     HapHapTheme {
         CalendarScreen(
             uiState = CalendarContract.State(
+                selectedDate = LocalDate.now(),
                 calendarCardList = persistentListOf(
                     CalendarPostingModel(
                         id = 1,
