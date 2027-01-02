@@ -1,13 +1,14 @@
 package com.haphap.app.presentation.passcertification.detail.component
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,6 +25,7 @@ import kotlinx.collections.immutable.persistentListOf
 @Composable
 fun PassCertificationImageSection(
     imageUrls: ImmutableList<String>,
+    maxImageCount: Int,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -42,9 +44,19 @@ fun PassCertificationImageSection(
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(100.dp)
-                        .clip(shape = RoundedCornerShape(6.dp)),
-                )
+                        .weight(1f)
+                        .aspectRatio(1f)
+                        .clip(shape = RoundedCornerShape(6.dp))
+                        .border(
+                            width = 1.dp,
+                            color = HapHapTheme.colors.gray200,
+                            shape = RoundedCornerShape(6.dp),
+                        ),
+                    )
+            }
+
+            repeat(maxImageCount - imageUrls.size) {
+                Spacer(modifier = Modifier.weight(1f))
             }
         }
     }
@@ -56,6 +68,7 @@ private fun PassCertificationImageSectionPreview() {
     HapHapTheme {
         PassCertificationImageSection(
             imageUrls = persistentListOf("", ""),
+            maxImageCount = 3,
             modifier = Modifier.padding(horizontal = 20.dp),
         )
     }

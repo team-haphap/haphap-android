@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -14,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,30 +25,29 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import com.haphap.app.R
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
+import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.designsystem.type.ButtonSize
 import com.haphap.app.core.designsystem.type.ButtonType
-import com.haphap.app.core.extensions.noRippleClickable
 import com.haphap.app.core.extensions.toastBottomInset
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.NavigateToHome
 import com.haphap.app.presentation.passcard.detail.PassCardDetailContract.SideEffect.OnShowToast
@@ -108,13 +107,9 @@ fun PassCardDetailScreen(
         containerColor = HapHapTheme.colors.white,
         contentWindowInsets = WindowInsets(0),
         topBar = {
-            Icon(
-                imageVector = ImageVector.vectorResource(id = R.drawable.ic_back_30),
-                contentDescription = null,
-                tint = Color.Unspecified,
-                modifier = Modifier
-                    .padding(horizontal = 20.dp, vertical = 10.dp)
-                    .noRippleClickable(onClick = onBackClick),
+            HapHapTopBar(
+                onBackClick = onBackClick,
+                modifier = Modifier.padding(horizontal = 20.dp),
             )
         },
         bottomBar = {
@@ -160,11 +155,12 @@ fun PassCardDetailScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp),
         ) {
-            Spacer(modifier = Modifier.height(12.dp))
 
             if (uiState.isInitialLoading) {
                 PassCardDetailTitleSkeleton()
             } else {
+                Spacer(modifier = Modifier.height(12.dp))
+
                 Text(
                     text = "${uiState.userName}님의 합격을 축하드려요!",
                     style = HapHapTheme.typography.subtitle.b22,
@@ -190,14 +186,23 @@ fun PassCardDetailScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 20.dp)
-                        .aspectRatio(296f / 524f)
+                        .aspectRatio(296f / 500f)
+                        .dropShadow(
+                            shape = RoundedCornerShape(20.dp),
+                            shadow = Shadow(
+                                radius = 24.dp,
+                                spread = 0.dp,
+                                offset = DpOffset(x = 0.dp, y = 8.dp),
+                                color = HapHapTheme.colors.sub400.copy(alpha = 0.1f),
+                            ),
+                        )
                         .drawWithContent {
                             graphicsLayer.record {
                                 this@drawWithContent.drawContent()
                             }
                             drawLayer(graphicsLayer)
                         }
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(20.dp))
                 ) {
                     UrlImage(
                         url = uiState.backgroundImageUrl,
@@ -211,16 +216,18 @@ fun PassCardDetailScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(start = 22.dp, end = 22.dp, top = 26.dp),
+                            .padding(horizontal = 24.dp),
                         horizontalAlignment = Alignment.Start,
                     ) {
+                        Spacer(modifier = Modifier.fillMaxHeight(302f / 500f))
+
                         UrlImage(
                             url = uiState.logoUrl,
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
                             crossfade = false,
                             onSuccess = onLogoLoaded,
-                            modifier = Modifier.height(44.dp),
+                            modifier = Modifier.height(31.dp),
                         )
 
                         Spacer(modifier = Modifier.height(12.dp))
@@ -228,7 +235,7 @@ fun PassCardDetailScreen(
                         Text(
                             text = "${uiState.companyName} ${uiState.recruitName}",
                             style = HapHapTheme.typography.body.b18,
-                            color = HapHapTheme.colors.primary100,
+                            color = HapHapTheme.colors.gray800,
                             textAlign = TextAlign.Start,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,

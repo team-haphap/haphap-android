@@ -18,18 +18,18 @@ fun PassCardDetailTitleSkeleton(
 ) {
     Column(
         modifier = modifier.padding(
-            top = 6.dp,
-            bottom = 3.dp,
+            top = 8.dp,
+            bottom = 1.dp,
         ),
     ) {
         HapHapSkeletonBox(
-            modifier = Modifier.size(width = 296.dp, height = 19.dp),
+            modifier = Modifier.size(width = 262.dp, height = 19.dp),
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(11.dp))
 
         HapHapSkeletonBox(
-            modifier = Modifier.size(width = 203.dp, height = 11.dp),
+            modifier = Modifier.size(width = 184.dp, height = 12.dp),
         )
     }
 }

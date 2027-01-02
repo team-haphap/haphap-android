@@ -25,13 +25,13 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
+import com.haphap.app.core.designsystem.component.empty.HapHapRegisterEmpty
 import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.passcard.PassCardStorageModel
 import com.haphap.app.presentation.passcard.storage.PassCardStorageContract.SideEffect.NavigateBack
 import com.haphap.app.presentation.passcard.storage.PassCardStorageContract.SideEffect.NavigateToPassCardDetail
 import com.haphap.app.presentation.passcard.storage.PassCardStorageContract.SideEffect.NavigateToRegister
-import com.haphap.app.presentation.passcard.storage.component.PassCardStorageEmptyComponent
 import com.haphap.app.presentation.passcard.storage.component.PassCardStorageItem
 import kotlinx.collections.immutable.persistentListOf
 
@@ -116,9 +116,15 @@ fun PassCardStorageScreen(
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState()),
                     ) {
-                        Spacer(modifier = Modifier.height(101.dp))
+                        Spacer(modifier = Modifier.weight(227f))
 
-                        PassCardStorageEmptyComponent(onRegisterClick = onRegisterClick)
+                        HapHapRegisterEmpty(
+                            title = "등록된 합격이 없어요.",
+                            description = "탭에서 합격 결과를 공유해보세요!",
+                            onRegisterClick = onRegisterClick,
+                        )
+
+                        Spacer(modifier = Modifier.weight(345f))
                     }
                 } else {
                     LazyColumn(
