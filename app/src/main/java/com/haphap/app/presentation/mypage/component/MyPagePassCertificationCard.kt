@@ -65,7 +65,7 @@ fun MyPagePassCertificationCard(
             color = HapHapTheme.colors.gray500,
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         Text(
             text = type.buttonText,
@@ -83,7 +83,7 @@ fun MyPagePassCertificationCard(
                         if (isActive) onEnabledButtonClick() else onDisabledButtonClick(type)
                     }
                 )
-                .padding(7.dp),
+                .padding(9.dp),
         )
     }
 }

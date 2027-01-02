@@ -10,7 +10,6 @@ sealed interface MyPageContract {
     data class State(
         val profileUrl: String = "",
         val nickNameText: String = "",
-        val point: Int = 0,
         val alarmCount: Int = 0,
         val rejectedCertificationCount: Int = 0,
         val approvedCertificationCount: Int = 0,

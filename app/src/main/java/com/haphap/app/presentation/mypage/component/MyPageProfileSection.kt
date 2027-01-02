@@ -1,6 +1,5 @@
 package com.haphap.app.presentation.mypage.component
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.vectorResource
@@ -32,9 +30,7 @@ import com.haphap.app.core.extensions.noRippleClickable
 fun MyPageProfileSection(
     profileImageUrl: String,
     nickName: String,
-    point: Int,
     onProfileEditClick: () -> Unit,
-    onPointClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -67,47 +63,25 @@ fun MyPageProfileSection(
 
             Spacer(modifier = Modifier.height(2.dp))
 
-            Text(
-                text = "프로필 수정하러 가기",
-                style = HapHapTheme.typography.caption.m12,
-                color = HapHapTheme.colors.gray400,
+            Row(
                 modifier = Modifier.noRippleClickable(onClick = onProfileEditClick),
-            )
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "프로필 수정하러 가기",
+                    style = HapHapTheme.typography.caption.m12,
+                    color = HapHapTheme.colors.gray400,
+                )
+
+                Spacer(modifier = Modifier.width(2.dp))
+
+                Icon(
+                    imageVector = ImageVector.vectorResource(R.drawable.ic_arrow_right_20),
+                    contentDescription = null,
+                    tint = HapHapTheme.colors.gray500,
+                )
+            }
         }
-
-        PointChip(
-            point = point,
-            modifier = Modifier.noRippleClickable(onClick = onPointClick),
-        )
-    }
-}
-
-@Composable
-private fun PointChip(
-    point: Int,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier
-            .clip(shape = CircleShape)
-            .background(color = HapHapTheme.colors.gray100)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = ImageVector.vectorResource(R.drawable.ic_home_point_14),
-            contentDescription = null,
-            tint = Color.Unspecified,
-            modifier = Modifier.size(14.dp),
-        )
-
-        Spacer(modifier = Modifier.width(4.dp))
-
-        Text(
-            text = "%,dP".format(point),
-            style = HapHapTheme.typography.body.m14,
-            color = HapHapTheme.colors.gray400,
-        )
     }
 }
 
@@ -118,9 +92,7 @@ private fun MyPageProfileSectionPreview() {
         MyPageProfileSection(
             profileImageUrl = "",
             nickName = "익명의 조르디",
-            point = 300,
             onProfileEditClick = {},
-            onPointClick = {},
         )
     }
 }
