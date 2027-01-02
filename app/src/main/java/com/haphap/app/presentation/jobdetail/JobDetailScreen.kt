@@ -34,6 +34,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.haphap.app.core.designsystem.component.button.HapHapBasicButton
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
 import com.haphap.app.core.designsystem.component.empty.HapHapIconEmpty
+import com.haphap.app.core.designsystem.component.error.HapHapErrorView
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.component.toast.LocalToastTrigger
 import com.haphap.app.core.designsystem.theme.HapHapTheme
@@ -85,16 +86,23 @@ fun JobDetailRoute(
         }
     }
 
-    JobDetailScreen(
-        uiState = uiState,
-        onBackClick = navigateBack,
-        onScrapClick = viewModel::onScrapClick,
-        onAlarmClick = viewModel::onAlarmClick,
-        onTabClick = viewModel::updateSelectedTab,
-        onRefresh = viewModel::onRefresh,
-        onRegisterClick = viewModel::onRegisterClick,
-        modifier = modifier,
-    )
+    if (uiState.isError) {
+        HapHapErrorView(
+            onBackClick = navigateBack,
+            modifier = modifier,
+        )
+    } else {
+        JobDetailScreen(
+            uiState = uiState,
+            onBackClick = navigateBack,
+            onScrapClick = viewModel::onScrapClick,
+            onAlarmClick = viewModel::onAlarmClick,
+            onTabClick = viewModel::updateSelectedTab,
+            onRefresh = viewModel::onRefresh,
+            onRegisterClick = viewModel::onRegisterClick,
+            modifier = modifier,
+        )
+    }
 }
 
 @Composable
@@ -187,7 +195,7 @@ private fun JobDetailScreen(
 
                     item {
                         SectionTitle(title = "전형별 등록 결과")
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(13.dp))
 
                         JobResultTabRow(
                             stages = uiState.resultTabs,
@@ -195,7 +203,7 @@ private fun JobDetailScreen(
                             onStageClick = onTabClick,
                         )
 
-                        Spacer(modifier = Modifier.height(13.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
 
                         Row(
                             modifier = Modifier.padding(horizontal = 20.dp),
@@ -245,10 +253,12 @@ private fun JobDetailScreen(
                         SectionTitle(title = "실시간 전형 제보")
                     }
 
-                    item { Spacer(modifier = Modifier.height(12.dp)) }
+                    item { Spacer(modifier = Modifier.height(9.dp)) }
 
                     if (uiState.reports.isEmpty()) {
                         item {
+                            Spacer(modifier = Modifier.height(8.dp))
+
                             HapHapIconEmpty(
                                 text = "오늘은 아직 공유된 결과가 없어요",
                                 modifier = Modifier

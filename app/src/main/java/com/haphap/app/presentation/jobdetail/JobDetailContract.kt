@@ -25,7 +25,10 @@ sealed interface JobDetailContract {
         val reports: ImmutableList<JobStepReportModel> = persistentListOf(),
         val uiState: JobDetailUiState = JobDetailUiState.Idle,
         val isRefreshing: Boolean = false,
-    )
+    ) {
+        val isError: Boolean
+            get() = uiState is JobDetailUiState.Failure
+    }
 
     sealed class SideEffect {
         data class OnShowToast(
