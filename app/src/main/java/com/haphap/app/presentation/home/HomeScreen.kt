@@ -42,7 +42,6 @@ import com.haphap.app.presentation.home.component.HomeRecentJobSection
 import kotlinx.collections.immutable.persistentListOf
 import androidx.core.net.toUri
 import com.haphap.app.presentation.home.component.skeleton.HomeBannerSkeleton
-import com.haphap.app.presentation.home.component.skeleton.HomeBottomBannerSkeleton
 import com.haphap.app.presentation.home.component.skeleton.HomePopularJobSectionSkeleton
 import com.haphap.app.presentation.home.component.skeleton.HomeRecentJobSectionSkeleton
 
@@ -226,20 +225,6 @@ private fun HomeScreen(
                                 onFilterClick = onFilterClick,
                                 onFilterIconClick = onFilterIconClick,
                                 onPopularCardClick = onPopularCardClick,
-                            )
-                        }
-                    }
-
-                    item {
-                        if (uiState.isInitialLoading) {
-                            HomeBottomBannerSkeleton()
-                        } else {
-                            Image(
-                                painter = painterResource(id = R.drawable.img_home_banner), //Todo: 추후 핸드오프 예정, 커뮤니티 화면으로 연결
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 20.dp, vertical = 12.dp),
                             )
                         }
 
