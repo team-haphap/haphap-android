@@ -61,7 +61,6 @@ class MyPageViewModel @Inject constructor(
                         myPageUiState = MyPageUiState.Success,
                         profileUrl = model.profileImageUrl,
                         nickNameText = model.nickname,
-                        point = model.point,
                         rejectedCertificationCount = model.rejectedCertificationCount,
                         approvedCertificationCount = model.approvedCertificationCount,
                         recentPassCardId = model.recentPassCardId,
