@@ -59,7 +59,7 @@ fun HomePopularJobSection(
             description = "다른 사용자들의 관심 공고를 확인해보세요",
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         HapHapCategoryChipList(
             chipList = categoryChipState.chipList,

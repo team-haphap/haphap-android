@@ -3,7 +3,6 @@ package com.haphap.app.presentation.myapplication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -15,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,7 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haphap.app.core.designsystem.component.chip.FilterChipContent
 import com.haphap.app.core.designsystem.component.chip.HapHapFilterChip
 import com.haphap.app.core.designsystem.component.circular_progress_indicator.HapHapPullToRefreshBox
-import com.haphap.app.core.designsystem.component.empty.RegisterEmpty
+import com.haphap.app.core.designsystem.component.empty.HapHapRegisterEmpty
 import com.haphap.app.core.designsystem.component.topbar.HapHapTopBar
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.data.model.myapplication.MyApplicationModel
@@ -110,32 +108,26 @@ private fun MyApplicationScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(vertical = 6.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    if (uiState.isEmpty) {
+                        item {
+                            Column(modifier = Modifier.fillParentMaxSize()) {
+                                Spacer(modifier = Modifier.weight(195f))
 
-                if (uiState.applicationList.isEmpty()) {
-                    BoxWithConstraints(modifier = Modifier.weight(1f)) {
-                        Column(
-                            modifier = Modifier
-                                .verticalScroll(rememberScrollState())
-                                .height(maxHeight),
-                        ) {
-                            Spacer(modifier = Modifier.weight(197f))
+                                HapHapRegisterEmpty(
+                                    title = "지원한 내역이 없어요.",
+                                    description = "탭에서 지원 내역을 추가해보세요!",
+                                    onRegisterClick = onRegisterClick,
+                                )
 
-                            RegisterEmpty(
-                                title = "지원한 내역이 없어요.",
-                                description = "를 통해 지원 내역을 등록해보세요",
-                                onRegisterClick = onRegisterClick,
-                            )
-
-                            Spacer(modifier = Modifier.weight(318f))
+                                Spacer(modifier = Modifier.weight(318f))
+                            }
                         }
-                    }
-                } else {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(vertical = 6.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
+                    } else {
                         items(
                             items = uiState.applicationList,
                             key = { it.postingId },
@@ -207,7 +199,7 @@ private fun MyApplicationScreenPreview() {
 private fun MyApplicationScreenEmptyPreview() {
     HapHapTheme {
         MyApplicationScreen(
-            uiState = MyApplicationContract.State(),
+            uiState = MyApplicationContract.State(isLoaded = true),
             onBackClick = {},
             onFilterClick = {},
             onApplicationClick = {},

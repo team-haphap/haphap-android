@@ -33,12 +33,12 @@ fun ProfileTextField(
     val isFocused by interactionSource.collectIsFocusedAsState()
 
     val backgroundColor = when {
-        isError -> HapHapTheme.colors.subred2
+        isError -> HapHapTheme.colors.subRed
         isFocused -> HapHapTheme.colors.sub100
         else -> HapHapTheme.colors.gray50
     }
     val borderColor = when {
-        isError -> HapHapTheme.colors.subred
+        isError -> HapHapTheme.colors.red
         isFocused -> HapHapTheme.colors.primary100
         else -> HapHapTheme.colors.gray100
     }
