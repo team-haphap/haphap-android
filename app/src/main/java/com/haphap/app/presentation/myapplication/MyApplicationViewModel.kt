@@ -59,6 +59,7 @@ class MyApplicationViewModel @Inject constructor(
                             inProgressCount = response.inProgressCount,
                             closedCount = response.closedCount,
                             applicationList = response.applicationList,
+                            isLoaded = true,
                         )
                     }
                 }
