@@ -133,7 +133,7 @@ private fun MyPageApplicationCard(
             )
             .noRippleClickable(onClick = onCardClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Column(
             modifier = Modifier.weight(1f),
