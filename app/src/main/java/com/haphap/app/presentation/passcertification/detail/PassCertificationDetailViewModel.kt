@@ -168,6 +168,6 @@ class PassCertificationDetailViewModel @Inject constructor(
     companion object {
         private const val RESUBMIT_FAILED_MESSAGE = "제출이 실패했어요. 다시 시도해주세요."
         private const val MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024L
-        private val SUPPORTED_IMAGE_MIME_TYPES = setOf("image/jpeg", "image/png", "image/heic", "image/heif")
+        private val SUPPORTED_IMAGE_MIME_TYPES = setOf("image/jpeg", "image/png", "image/heic", "image/heif", "image/webp")
     }
 }

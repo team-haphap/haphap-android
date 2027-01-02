@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.haphap.app.core.designsystem.theme.HapHapTheme
 import com.haphap.app.core.extensions.toDotDateFormat
 import com.haphap.app.core.extensions.toKoreanTimeFormat
+import com.haphap.app.presentation.register.model.RegisterProofImageModel
 import com.haphap.app.presentation.register.type.PassResultStatusType
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -52,7 +53,7 @@ fun RegisterConfirmSection(
     onTermAgreeToggled: (Boolean) -> Unit,
     onInquiryClick: () -> Unit,
     modifier: Modifier = Modifier,
-    proofImages: ImmutableList<Uri> = persistentListOf()
+    proofImages: ImmutableList<RegisterProofImageModel> = persistentListOf(),
 ) {
     val inquiryLinkColor = HapHapTheme.colors.primary100
     val termText = remember(inquiryLinkColor, onInquiryClick) {
@@ -227,7 +228,13 @@ private fun RegisterConfirmSectionPassProofPreview() {
             onTermAgreeToggled = {},
             onInquiryClick = {},
             modifier = Modifier.fillMaxSize(),
-            proofImages = persistentListOf(Uri.parse("content://preview/1")),
+            proofImages = persistentListOf(
+                RegisterProofImageModel(
+                    uri = Uri.parse("content://preview/1"),
+                    fileName = "",
+                    fileSize = "",
+                ),
+            ),
         )
     }
 }

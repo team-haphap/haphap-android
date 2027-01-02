@@ -1,6 +1,5 @@
 package com.haphap.app.presentation.register
 
-import android.net.Uri
 import androidx.compose.runtime.Immutable
 import com.haphap.app.data.model.register.NotificationChannelType
 import com.haphap.app.data.model.register.RegisterDropDownItemModel
@@ -56,6 +55,9 @@ sealed interface RegisterContract {
                 RegisterStep.COMPLETE -> true
             }
 
+        val isRegistering: Boolean
+            get() = registerUiState is RegisterUiState.Loading
+
         val isContactDateTimeValid: Boolean
             get() {
                 val date = registerInfo.contactedDate?.let(LocalDate::parse) ?: return false
@@ -66,16 +68,14 @@ sealed interface RegisterContract {
         val remainingProofImageCount: Int
             get() = MAX_PROOF_IMAGE_COUNT - proofImages.count { it.error == null }
 
-        val validProofImageUris: ImmutableList<Uri>
-            get() = proofImages
-                .filter { it.isUploaded }
-                .map { it.uri }
-                .toImmutableList()
-
         val uploadedProofImageIds: ImmutableList<Long>
             get() = proofImages
-                .filter { it.isUploaded }
                 .mapNotNull { it.imageId }
+                .toImmutableList()
+
+        val confirmProofImages: ImmutableList<RegisterProofImageModel>
+            get() = proofImages
+                .filter { it.imageId != null }
                 .toImmutableList()
 
         fun toggleNotificationChannel(channel: NotificationChannelType): State =
@@ -91,10 +91,10 @@ sealed interface RegisterContract {
     }
 
     sealed class SideEffect {
-        data class OnShowToast (
+        data class OnShowToast(
             val message: String,
             val isAlarm: Boolean = true,
-        ): SideEffect()
+        ) : SideEffect()
 
         data object NavigateToHome : SideEffect()
 
@@ -113,7 +113,6 @@ sealed interface RegisterContract {
 sealed interface RegisterUiState {
     data object Idle : RegisterUiState
     data object Loading : RegisterUiState
-    data object Empty : RegisterUiState
     data object Success : RegisterUiState
-    data class Failure(val msg: String): RegisterUiState
+    data class Failure(val msg: String) : RegisterUiState
 }
