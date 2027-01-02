@@ -29,8 +29,8 @@ fun DayLabelRow(
         daysOfWeek.forEach { dayOfWeek ->
             Text(
                 text = dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.KOREAN),
-                color = if(dayOfWeek == DayOfWeek.SUNDAY) HapHapTheme.colors.subred else HapHapTheme.colors.gray600,
-                style = HapHapTheme.typography.body.sb13,
+                color = if(dayOfWeek == DayOfWeek.SUNDAY) HapHapTheme.colors.subRed else HapHapTheme.colors.gray600,
+                style = HapHapTheme.typography.caption.m12,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Center,
             )
