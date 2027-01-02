@@ -181,6 +181,7 @@ private fun RegisterScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp, vertical = 10.dp)
                     .toastBottomInset(),
+                isLoading = uiState.isRegistering,
             )
         }
     ) { innerPadding ->
@@ -240,7 +241,7 @@ private fun RegisterScreen(
                     isTermAgreed = uiState.registerInfo.anonymous,
                     onTermAgreeToggled = onTermAgreeToggled,
                     onInquiryClick = onInquiryClick,
-                    proofImages = uiState.validProofImageUris,
+                    proofImages = uiState.confirmProofImages,
                     modifier = Modifier.fillMaxSize(),
                 )
 

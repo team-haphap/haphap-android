@@ -11,15 +11,15 @@ import com.haphap.app.data.model.register.RegisterDropDownItemModel
 import com.haphap.app.data.model.register.RegisterModel
 import com.haphap.app.data.model.register.RegistrationCheckType
 import com.haphap.app.data.repository.api.register.RegisterRepository
-import com.haphap.app.presentation.register.navigation.Register
-import com.haphap.app.presentation.register.type.PassResultStatusType
-import com.haphap.app.presentation.register.RegisterContract.SideEffect.NavigateToHome
 import com.haphap.app.presentation.register.RegisterContract.SideEffect.NavigateBack
+import com.haphap.app.presentation.register.RegisterContract.SideEffect.NavigateToHome
 import com.haphap.app.presentation.register.RegisterContract.SideEffect.NavigateToJobDetail
 import com.haphap.app.presentation.register.RegisterContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.register.RegisterContract.SideEffect.OpenMultipleImagePicker
 import com.haphap.app.presentation.register.RegisterContract.SideEffect.OpenSingleImagePicker
 import com.haphap.app.presentation.register.model.RegisterProofImageModel
+import com.haphap.app.presentation.register.navigation.Register
+import com.haphap.app.presentation.register.type.PassResultStatusType
 import com.haphap.app.presentation.register.type.RegisterProofImageErrorType
 import com.haphap.app.presentation.register.type.RegisterStep
 import com.haphap.app.presentation.register.type.toResultType
@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 import java.time.LocalDate
 import java.time.LocalTime
@@ -65,8 +66,13 @@ class RegisterViewModel @Inject constructor(
 
         when (state.step) {
             RegisterStep.SELECT_PROCESS,
-            RegisterStep.CONTACT,
-            RegisterStep.PASS_PROOF -> moveToNextStep(from = state.step)
+            RegisterStep.CONTACT -> moveToNextStep(from = state.step)
+
+            RegisterStep.PASS_PROOF -> {
+                moveToNextStep(from = state.step)
+                checkProofImages()
+            }
+
             RegisterStep.RESULT -> checkRegistration()
             RegisterStep.CONFIRM -> register()
             RegisterStep.COMPLETE -> finish()
@@ -83,7 +89,7 @@ class RegisterViewModel @Inject constructor(
                 _sideEffect.send(NavigateBack)
             }
         } else {
-            _uiState.update { it.copy(step = previous) }
+            _uiState.update { it.copy(step = previous, registerUiState = RegisterUiState.Idle) }
         }
     }
 
@@ -92,7 +98,7 @@ class RegisterViewModel @Inject constructor(
     }
 
     private fun RegisterContract.State.moveToNextStep(from: RegisterStep)
-    : RegisterContract.State {
+            : RegisterContract.State {
         if (step != from) return this
         val next = step.next(selectedResult) ?: return this
         return copy(step = next)
@@ -272,7 +278,7 @@ class RegisterViewModel @Inject constructor(
         }
 
         val isBothSelected = updatedState.registerInfo.contactedDate != null &&
-            updatedState.registerInfo.contactedTime != null
+                updatedState.registerInfo.contactedTime != null
         if (isBothSelected && !updatedState.isContactDateTimeValid) {
             viewModelScope.launch {
                 _sideEffect.send(OnShowToast("현재 시간 이후로는 선택할 수 없어요", isAlarm = false))
@@ -335,6 +341,16 @@ class RegisterViewModel @Inject constructor(
         }
     }
 
+    private fun checkProofImages() {
+        viewModelScope.launch {
+            _uiState.value.confirmProofImages.forEach { image ->
+                if (imageFileInfoReader.read(image.uri) == null) {
+                    updateProofImage(image.uri) { it.copy(error = RegisterProofImageErrorType.LOAD_FAILED) }
+                }
+            }
+        }
+    }
+
     fun onRemoveImage(uri: Uri) {
         val images = _uiState.value.proofImages
         val target = images.find { it.uri == uri } ?: return
@@ -386,8 +402,10 @@ class RegisterViewModel @Inject constructor(
             error = when {
                 info.mimeType !in SUPPORTED_IMAGE_MIME_TYPES ->
                     RegisterProofImageErrorType.UNSUPPORTED_FORMAT
+
                 info.sizeBytes > MAX_IMAGE_SIZE_BYTES ->
                     RegisterProofImageErrorType.SIZE_EXCEEDED
+
                 else -> null
             },
         )
@@ -415,7 +433,11 @@ class RegisterViewModel @Inject constructor(
         viewModelScope.launch {
             val registerInfo = baseInfo.copy(verificationImageIds = state.uploadedProofImageIds)
 
-            registerRepository.postRegister(registerInfo)
+            val result = withTimeoutOrNull(REGISTER_TIMEOUT_MILLIS) {
+                registerRepository.postRegister(registerInfo)
+            } ?: Result.failure(IllegalStateException("register timeout"))
+
+            result
                 .onSuccess { registration ->
                     _uiState.update {
                         it.copy(
@@ -437,6 +459,10 @@ class RegisterViewModel @Inject constructor(
                 registerUiState = RegisterUiState.Failure(e.message ?: "상태 등록에 실패했습니다.")
             )
         }
+
+        viewModelScope.launch {
+            _sideEffect.send(OnShowToast("등록에 실패했어요. 다시 시도해주세요.", isAlarm = false))
+        }
     }
 
     private fun finish() {
@@ -452,7 +478,9 @@ class RegisterViewModel @Inject constructor(
 }
 
 private const val MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024L
-private val SUPPORTED_IMAGE_MIME_TYPES = setOf("image/jpeg", "image/png", "image/heic", "image/heif", "image/webp")
+private const val REGISTER_TIMEOUT_MILLIS = 10_000L
+private val SUPPORTED_IMAGE_MIME_TYPES =
+    setOf("image/jpeg", "image/png", "image/heic", "image/heif", "image/webp")
 
 private fun Long.toFileSizeText(): String {
     val kb = this / 1024.0
