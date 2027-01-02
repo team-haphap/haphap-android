@@ -41,7 +41,7 @@ fun HapHapCategoryChipList(
 ) {
     LazyRow(
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(vertical = 2.dp, horizontal = 20.dp),
+        contentPadding = PaddingValues(start = 20.dp, top = 4.dp, end = 20.dp, bottom = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item {

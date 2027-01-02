@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.haphap.app.R
@@ -30,7 +31,7 @@ fun AccountInfoItem(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top  = 16.dp),
+            .padding(top = 16.dp),
     ) {
         Text(
             text = label,
@@ -49,13 +50,17 @@ fun AccountInfoItem(
                     .padding(vertical = 4.dp),
                 style = HapHapTheme.typography.body.m14,
                 color = HapHapTheme.colors.gray500,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
 
             trailingImgRes?.let {
                 Image(
                     painter = painterResource(id = it),
                     contentDescription = null,
-                    modifier = Modifier.size(24.dp),
+                    modifier = Modifier
+                        .padding(2.dp)
+                        .size(24.dp),
                 )
             }
         }
