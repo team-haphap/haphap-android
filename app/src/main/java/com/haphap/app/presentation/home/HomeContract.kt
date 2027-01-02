@@ -29,9 +29,7 @@ sealed interface HomeContract {
 
     sealed interface SideEffect {
         data object NavigateToSearch : SideEffect
-        data object NavigateToJobList : SideEffect
         data class NavigateToJobDetail(val postingId: Int) : SideEffect
-        data object NavigateToMyPage : SideEffect
         data class OpenUrl(val url: String) : SideEffect
         data class ShowToast(val message: String) : SideEffect
     }

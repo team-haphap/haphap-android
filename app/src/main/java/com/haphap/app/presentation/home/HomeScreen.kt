@@ -48,10 +48,8 @@ import com.haphap.app.presentation.home.component.skeleton.HomeRecentJobSectionS
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
-    navigateToMyPage: () -> Unit,
     navigateToMyApplication: () -> Unit,
     navigateToSearch: () -> Unit,
-    navigateToJobList: () -> Unit,
     navigateToJobDetail: (Int) -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
@@ -64,16 +62,8 @@ fun HomeRoute(
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             viewModel.sideEffect.collect { sideEffect ->
                 when (sideEffect) {
-                    is HomeContract.SideEffect.NavigateToMyPage -> {
-                        navigateToMyPage()
-                    }
-
                     is HomeContract.SideEffect.NavigateToSearch -> {
                         navigateToSearch()
-                    }
-
-                    is HomeContract.SideEffect.NavigateToJobList -> {
-                        navigateToJobList()
                     }
 
                     is HomeContract.SideEffect.NavigateToJobDetail -> {
