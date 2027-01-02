@@ -39,9 +39,9 @@ fun HomeTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painter = painterResource(id = R.drawable.img_text_logo),
+            painter = painterResource(id = R.drawable.img_logo_wordmark),
             contentDescription = null,
-            modifier = Modifier.height(20.dp),
+            modifier = Modifier.size(width = 124.dp, height = 20.dp),
         )
 
         Spacer(modifier = Modifier.weight(1f))

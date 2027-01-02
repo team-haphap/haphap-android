@@ -32,7 +32,7 @@ fun PassCertificationRejectReason(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape = RoundedCornerShape(6.dp))
-            .background(color = HapHapTheme.colors.subred2)
+            .background(color = HapHapTheme.colors.subRed)
             .padding(horizontal = 10.dp, vertical = 12.dp),
     ) {
         Row(
@@ -48,7 +48,7 @@ fun PassCertificationRejectReason(
             Text(
                 text = "반려 사유",
                 style = HapHapTheme.typography.body.b14,
-                color = HapHapTheme.colors.subred,
+                color = HapHapTheme.colors.red,
             )
         }
 

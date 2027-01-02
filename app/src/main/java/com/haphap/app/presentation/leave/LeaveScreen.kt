@@ -1,6 +1,5 @@
 package com.haphap.app.presentation.leave
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -24,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -41,6 +40,7 @@ import com.haphap.app.presentation.leave.LeaveContract.SideEffect.NavigateToLeav
 import com.haphap.app.presentation.leave.LeaveContract.SideEffect.NavigateToSetting
 import com.haphap.app.presentation.leave.LeaveContract.SideEffect.OnShowToast
 import com.haphap.app.presentation.leave.component.LeaveCheckItem
+import com.haphap.app.presentation.leave.component.LeaveNoticeCard
 import com.haphap.app.presentation.leave.type.LeaveReasonType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -121,28 +121,25 @@ private fun LeaveScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .verticalScroll(scrollState),
+                .verticalScroll(scrollState)
+                .padding(top = 16.dp),
         ) {
-            Spacer(modifier = Modifier.height(16.dp))
-
             Text(
                 text = "탈퇴 유의사항",
+                style = HapHapTheme.typography.body.sb14,
+                color = HapHapTheme.colors.gray900,
+                modifier = Modifier.padding(bottom = 1.dp),
+            )
+
+            Text(
+                text = "탈퇴하기 전에 꼭 확인해주세요.",
                 style = HapHapTheme.typography.caption.m12,
                 color = HapHapTheme.colors.gray400,
             )
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // TODO: 탈퇴 유의 사항 기입
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(400.dp)
-                    .background(
-                        color = HapHapTheme.colors.gray200,
-                        shape = RoundedCornerShape(19.dp),
-                    )
-            ) {}
+            LeaveNoticeCard()
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -196,5 +193,19 @@ private fun LeaveScreen(
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun LeaveScreenPreview() {
+    HapHapTheme {
+        LeaveScreen(
+            uiState = LeaveContract.State(),
+            etcReasonState = TextFieldState(),
+            onBackClick = {},
+            onReasonClick = {},
+            onLeaveClick = {},
+        )
     }
 }

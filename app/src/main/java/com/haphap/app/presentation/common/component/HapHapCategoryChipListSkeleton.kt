@@ -20,7 +20,7 @@ fun HapHapCategoryChipListSkeleton(
 ) {
     HapHapSkeletonChipRow(
         chipWidths = chipWidths,
-        modifier = modifier.padding(vertical = 2.dp),
+        modifier = modifier.padding(top = 4.dp, bottom = 2.dp),
     )
 }
 

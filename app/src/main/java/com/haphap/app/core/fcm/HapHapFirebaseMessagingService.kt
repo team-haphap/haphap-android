@@ -93,7 +93,7 @@ class HapHapFirebaseMessagingService : FirebaseMessagingService() {
         )
 
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.img_logo)
+            .setSmallIcon(R.drawable.img_logo_symbol)
             .setContentTitle(title)
             .setContentText(body)
             .setAutoCancel(true)

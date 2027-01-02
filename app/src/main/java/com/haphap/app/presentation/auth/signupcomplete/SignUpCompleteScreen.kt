@@ -60,28 +60,28 @@ fun SignUpCompleteScreen(
             style = HapHapTheme.typography.body.m14,
             color = HapHapTheme.colors.gray500,
         )
+
         Spacer(modifier = Modifier.weight(188f))
 
         Image(
-            painter = painterResource(R.drawable.img_logo),
+            painter = painterResource(R.drawable.img_logo_symbol),
             contentDescription = null,
             modifier = Modifier
-                .size(width = 64.dp, height = 68.dp)
+                .size(48.dp)
                 .align(Alignment.CenterHorizontally),
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Image(
-            painter = painterResource(R.drawable.img_text_logo),
+            painter = painterResource(R.drawable.img_logo_wordmark),
             contentDescription = null,
             modifier = Modifier
-                .size(width = 191.dp, height = 29.dp)
+                .size(width = 206.dp, height = 34.dp)
                 .align(Alignment.CenterHorizontally),
         )
 
-
-        Spacer(modifier = Modifier.weight(265f))
+        Spacer(modifier = Modifier.weight(270f))
 
         HapHapBasicButton(
             text = "시작하기",
@@ -90,7 +90,7 @@ fun SignUpCompleteScreen(
             onClick = navigateToHome,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 10.dp)
+                .padding(vertical = 10.dp)
         )
     }
 }
