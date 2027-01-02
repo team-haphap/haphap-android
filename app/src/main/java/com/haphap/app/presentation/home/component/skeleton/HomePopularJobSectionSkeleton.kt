@@ -26,7 +26,7 @@ fun HomePopularJobSectionSkeleton(
             subtitleWidth = 199.dp,
         )
 
-        Spacer(modifier = Modifier.height(15.dp))
+        Spacer(modifier = Modifier.height(13.dp))
 
         HapHapCategoryChipListSkeleton()
 
