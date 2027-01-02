@@ -2,38 +2,41 @@ package com.haphap.app.presentation.calendar.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.haphap.app.core.designsystem.component.chip.HapHapBoxChip
+import com.haphap.app.R
+import com.haphap.app.core.designsystem.component.chip.HapHapPillChip
 import com.haphap.app.core.designsystem.component.image.UrlImage
 import com.haphap.app.core.designsystem.theme.HapHapTheme
-import com.haphap.app.core.designsystem.type.BoxChipColor
+import com.haphap.app.core.designsystem.type.PillChipSize
 import com.haphap.app.core.extensions.noRippleClickable
 
 @Composable
 fun CalendarListCardComponent(
-    titleText: String,
+    title: String,
     stage: String,
-    participantCount: Int,
     imageUrl: String,
+    companyName: String,
+    category: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -41,104 +44,106 @@ fun CalendarListCardComponent(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape = RoundedCornerShape(8.dp))
-            .background(HapHapTheme.colors.white)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-            .noRippleClickable(onClick = onClick),
+            .background(color = HapHapTheme.colors.gray100)
+            .noRippleClickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        UrlImage(
+            url = imageUrl,
+            contentDescription = null,
+            modifier = Modifier
+                .size(54.dp)
+                .clip(shape = RoundedCornerShape(6.dp))
+                .background(color = HapHapTheme.colors.white)
+                .border(
+                    width = 1.dp,
+                    color = HapHapTheme.colors.gray100,
+                    shape = RoundedCornerShape(6.dp),
+                ),
+        )
+
+        Spacer(modifier = Modifier.width(6.dp))
+
         CalendarListCardContent(
-            titleText = titleText,
+            title = title,
             stage = stage,
-            participantCount = participantCount,
+            companyName = companyName,
+            category = category,
             modifier = Modifier.weight(1f),
         )
 
-        Spacer(modifier = Modifier.width(4.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
-        CalendarListCardImage(
-            imageUrl = imageUrl,
-            modifier = Modifier.size(64.dp),
+        Icon(
+            imageVector = ImageVector.vectorResource(id = R.drawable.ic_arrow_right_20),
+            contentDescription = null,
+            tint = HapHapTheme.colors.gray500,
+            modifier = Modifier.size(20.dp),
         )
     }
 }
 
 @Composable
 private fun CalendarListCardContent(
-    titleText: String,
+    title: String,
     stage: String,
-    participantCount: Int,
+    companyName: String,
+    category: String,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier,
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(
+                text = companyName,
+                style = HapHapTheme.typography.caption.m12,
+                color = HapHapTheme.colors.gray700,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+
+            HapHapPillChip(
+                text = category,
+                size = PillChipSize.S,
+            )
+        }
+
+        Spacer(modifier = Modifier.height(2.dp))
+
         Text(
-            text = titleText,
+            text = title,
             style = HapHapTheme.typography.body.sb14,
-            color = HapHapTheme.colors.gray800,
+            color = HapHapTheme.colors.gray700,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
 
-        Spacer(modifier = Modifier.height(4.dp))
-
-        Row{
-            HapHapBoxChip(
-                text = "$stage 발표 예상",
-                color = BoxChipColor.Blue,
-            )
-
-            Spacer(modifier = Modifier.width(6.dp))
-
-            HapHapBoxChip(
-                text = "${participantCount}명 참여중",
-                color = BoxChipColor.Gray,
-            )
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
         Text(
-            text = "과거 유사 공고 흐름을 바탕으로 예상했어요!",
+            text = "[$stage] 발표 예상",
             style = HapHapTheme.typography.caption.r10,
-            color = HapHapTheme.colors.gray500,
+            color = HapHapTheme.colors.gray600,
         )
     }
 }
 
-@Composable
-private fun CalendarListCardImage(
-    imageUrl: String,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier = modifier
-            .clip(shape = RoundedCornerShape(10.dp))
-            .background(color = HapHapTheme.colors.white)
-            .border(
-                shape = RoundedCornerShape(10.dp),
-                color = HapHapTheme.colors.gray100,
-                width = 1.dp,
-            )
-    ) {
-        UrlImage(
-            url = imageUrl,
-            contentScale = ContentScale.Fit,
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-        )
-    }
-}
-
-@Preview(showBackground = true, backgroundColor = 0xFF000000)
+@Preview(showBackground = true, backgroundColor = 0xFFFFFFFF)
 @Composable
 private fun CalendarListCardComponentPreview() {
     HapHapTheme {
         CalendarListCardComponent(
-            titleText = "2026 신입 개발자 공개채용",
+            title = "2026 신입 개발자 공개채용 2026 신입 개발자 공개채용",
             stage = "서류",
-            participantCount = 32,
+            companyName = "카카오",
+            category = "개발/데이터",
             imageUrl = "",
             onClick = {},
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(20.dp),
         )
     }
 }

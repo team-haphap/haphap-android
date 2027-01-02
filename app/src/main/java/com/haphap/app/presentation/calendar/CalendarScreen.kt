@@ -1,5 +1,7 @@
 package com.haphap.app.presentation.calendar
 
+import android.R.attr.category
+import android.R.attr.onClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -78,6 +81,11 @@ private fun CalendarScreen(
             onMonthChange = onCalendarMonthChange,
         )
 
+        HorizontalDivider(
+            thickness = 10.dp,
+            color = HapHapTheme.colors.gray100
+        )
+
         if (uiState.calendarCardList.isEmpty()) {
             HapHapIconEmpty(
                 text = "발표 예상 공고가 없습니다",
@@ -102,10 +110,12 @@ private fun CalendarScreen(
                     key = { it.id },
                 ) { card ->
                     CalendarListCardComponent(
-                        titleText = card.title,
+                        title = card.title,
                         stage = card.stageName,
-                        participantCount = card.participantCount,
                         imageUrl = card.logoImageUrl,
+                        //Todo: 서버 구현 후 실제 데이터로 수정
+                        companyName = "카카오",
+                        category = "서류",
                         onClick = { onCalendarCardClick(card.id) }
                     )
                 }
