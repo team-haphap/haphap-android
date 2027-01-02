@@ -127,7 +127,7 @@ private fun SettingScreen(
                 SettingSectionTitle(text = "서비스 안내")
 
                 SettingMenuItem(
-                    text = "이용 약관",
+                    text = "이용약관",
                     onClick = onTermsClick,
                 )
 
@@ -149,7 +149,7 @@ private fun SettingScreen(
             item {
                 SettingMenuItem(
                     text = "로그아웃",
-                    textColor = HapHapTheme.colors.subred,
+                    textColor = HapHapTheme.colors.red,
                     onClick = onLogoutClick,
                 )
 

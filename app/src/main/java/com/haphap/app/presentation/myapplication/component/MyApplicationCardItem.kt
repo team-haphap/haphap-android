@@ -122,7 +122,7 @@ private fun MyApplicationInfoRow(
     ) {
         Text(
             text = label,
-            style = HapHapTheme.typography.caption.m12,
+            style = HapHapTheme.typography.caption.r12,
             color = HapHapTheme.colors.gray500,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
